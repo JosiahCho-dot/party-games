@@ -555,24 +555,34 @@ body[data-gt] .kick{color:var(--c1);font-weight:900;letter-spacing:.02em}
 .pbsvg.sm{width:110px;height:110px;background:#fff;border-radius:8px;border:2px solid var(--line)}.pbans.draw div{align-items:center}
 .pbcode{display:flex;justify-content:center;gap:10px;font-size:40px;margin:8px 0}.pbcode span{background:#0a1220;color:#ffd54a;border-radius:10px;padding:2px 10px}
 .pbkey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:8px 0;font-family:'Share Tech Mono',ui-monospace,monospace}.pbkey span{border:2px solid var(--line);border-radius:8px;text-align:center;padding:4px;font-size:18px}.pbkey b{font-size:20px}
-#moment{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px;color:#fff;text-align:center;background:radial-gradient(circle at 50% 40%,var(--mo1),var(--mo2));cursor:pointer;opacity:0;transform:scale(1.06);transition:opacity .3s,transform .3s}
+#moment{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px;color:#fff;text-align:center;background:radial-gradient(circle at 50% 40%,var(--mo1),var(--mo2));cursor:pointer}
 #moment.mbmod{display:flex;flex-direction:column;align-items:center;border:2px dashed var(--line);border-radius:12px;padding:6px 10px;margin:0 auto 26px;max-width:340px;text-align:center;background:color-mix(in srgb,var(--gt1,#ffd54a) 18%,var(--card))}.mbmod b{display:block;font-size:16px;letter-spacing:.5px}.mbmod small{display:block;font-size:12px;opacity:.85}
 .mbmod.m-double{background:#ffe08a;color:#3a2a00}.mbmod.m-allpay{background:#ffd2c8;color:#3a0d00}.mbmod.m-blind{background:#cfd6e3;color:#1b2333}.mbmod.m-split{background:#d6f2dc;color:#0d3318}.mbmod.m-second{background:#dbe7ff;color:#0d1f44}
 .mbgem{display:inline-block;width:12px;height:12px;border-radius:3px;transform:rotate(45deg);margin:0 3px;border:1px solid #0006}
 .mbbox.open.gem .mbbody{background:var(--gc)}.mbbox.open.mimic .mbbody{background:#7a1f5a}.mbbox.open.shield .mbbody{background:#5b6fb0}.mbbox.open.pouch .mbbody{background:#b8892c}
 .mbrev.akin{animation:flipIn .4s var(--d) backwards}
+.pfilter{align-items:center}.pfilter .num{min-width:48px;text-align:center}.pflab{font-weight:800;margin-right:4px}.pfnote{margin:6px 0 0}
+.gbt{display:block;font-style:normal;font-size:11px;opacity:.9}.gbest{outline:3px solid #ffd54a;outline-offset:-1px}
+.mmacts{border:2px solid color-mix(in srgb,var(--line) 30%,transparent);border-radius:14px;padding:8px 10px;margin:8px 0}.mmah{font-weight:800;margin:10px 0 4px}.mmah small{display:block;font-weight:500;font-size:12px;opacity:.8}.mmevil{color:#b3140a}
+.mmclues li.mmres{border-left-color:#d9b45a;background:color-mix(in srgb,#ffd54a 14%,var(--card))}.mmgoal{background:#fff3;border-radius:8px;padding:6px 8px}
+.mmscore td,.mmscore th{vertical-align:top;text-align:left}.mmscore tr.win td{background:color-mix(in srgb,#ffd54a 25%,transparent)}.mmsecs{margin-top:6px}
+.cpact.on{outline:3px solid var(--ink)}
+.trrooms{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.trroom{border:2px solid color-mix(in srgb,var(--line) 30%,transparent);border-radius:12px;padding:6px 8px;font-size:13px}.trroom.mine{border-color:var(--ink);background:color-mix(in srgb,#ffd54a 12%,transparent)}.trroom b{display:block;font-size:14px}.trroom span{display:block}.trroom span.ld{font-weight:800}
+.trjob{border-left:5px solid #888;border-radius:10px;padding:8px 10px;margin:8px 0;background:color-mix(in srgb,var(--card) 85%,#888);text-align:left}.trjob.blue{border-color:#2f6fd6}.trjob.red{border-color:#d63a2f}.trjob small{display:block;font-weight:800;text-transform:uppercase;font-size:11px;letter-spacing:.06em;opacity:.8}
+.trrow{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 15%,transparent);text-align:left}.trrow small{display:block;font-weight:700}.trrb{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.trrb .chip{padding:6px 9px}.trforce{border-color:#b3140a!important;color:#b3140a}
+.trinc{border:3px solid #ffd54a;border-radius:12px;padding:8px;margin:8px 0;background:#fff8dc;color:#222}.trintel{border:2px dashed #555;border-radius:12px;padding:8px;margin:8px 0}.trintel small{display:block;font-weight:800;text-transform:uppercase;font-size:11px}
 [hidden]{display:none!important}#moment.mo-in{opacity:1;transform:none}
 #moment.mo-out{opacity:0;transform:translateY(-36vh) scale(.22);transition:opacity .5s ease-in,transform .5s ease-in}
 #moment.tone-blue{--mo1:#2a5bb0;--mo2:#0b1a36}#moment.tone-red{--mo1:#a3271d;--mo2:#2a0705}#moment.tone-green{--mo1:#2e8b57;--mo2:#06200f}#moment.tone-gold{--mo1:#9a7412;--mo2:#211703}#moment.tone-purple{--mo1:#5a2d82;--mo2:#140726}#moment.tone-dark{--mo1:#3a4152;--mo2:#0a0d14}
 #moment.shake.mo-in .mo-art{animation:moShake .5s .9s 2}
 .mo-art{width:min(92vw,460px)}.mo-svg{width:100%;height:auto;display:block;overflow:visible}
-.mo-cap{font-size:clamp(26px,8vw,42px);font-weight:900;line-height:1.1;text-shadow:0 3px 0 rgba(0,0,0,.35);animation:moUp .4s .9s backwards}
-.mo-sub{font-size:17px;opacity:.9;max-width:420px;animation:moUp .4s 1.1s backwards}.mo-skip{position:absolute;bottom:18px;font-size:13px;opacity:.6}
-.mo-svg *{transform-box:fill-box;transform-origin:center}
+.mo-cap{font-size:clamp(26px,8vw,42px);font-weight:900;line-height:1.1;text-shadow:0 3px 0 rgba(0,0,0,.35);animation:moUp .4s 2.2s backwards}
+.mo-sub{font-size:17px;opacity:.9;max-width:420px;animation:moUp .4s 2.6s backwards}.mo-skip{position:absolute;bottom:18px;font-size:13px;opacity:.6}
+.mo-svg [class]{transform-box:fill-box;transform-origin:center}.mo-svg .mo-rays{transform-box:view-box;transform-origin:var(--ox,200px) var(--oy,150px)}
 .mo-ink{stroke-dasharray:1;stroke-dashoffset:1;animation:moInk .35s var(--d) forwards}
 .mo-stamp{animation:moStamp .35s 1.05s backwards}
 .mo-card{animation:moSlot .6s 1.9s forwards}
-.mo-rays{animation:moSpin 6s linear infinite,moFade .5s backwards}
+.mo-rays{animation:moSpin 6s linear infinite,moFade .5s .9s backwards}
 .mo-rise{animation:moRise .8s .2s backwards cubic-bezier(.2,1.4,.4,1)}
 .mo-half1{animation:moBreak1 .8s 1s forwards}.mo-half2{animation:moBreak2 .8s 1s forwards}
 .mo-crack{stroke-dasharray:1;stroke-dashoffset:1;animation:moInk .25s var(--d,.75s) forwards}
@@ -656,6 +666,8 @@ body[data-gt] .kick{color:var(--c1);font-weight:900;letter-spacing:.02em}
   <div class="panel" id="trPanel" hidden>
     <span class="h" style="margin:0">Extra roles</span>
     <label class="chk"><input type="checkbox" id="trDE"> Doctor (Blue) and Engineer (Red): must show their card to the President / Bomber or their team loses</label>
+    <label class="chk"><input type="checkbox" id="trSP"> Spies (multi-phone, 8+): one per team, their color share shows the other team's color</label>
+    <label class="chk"><input type="checkbox" id="trAG"> Agents (multi-phone, 8+): one per team, can force one card share</label>
     <label class="chk"><input type="checkbox" id="trGM"> Gambler (grey, used when the player count is odd): wins by guessing the winning team</label>
     <p class="note" id="trPlanNote" style="margin-top:6px"></p>
   </div>
@@ -904,11 +916,13 @@ const game=()=>GAMES.find(g=>g.id===S.game);
 
 /* ---------- SETUP UI ---------- */
 const GCATS=[['Hidden roles & deduction',['maf','sh','av','botc','tr','pb','mm']],['Word & drawing',['imp','cls','fa','cn','wl']],['Bluffing & betting',['coup','ld','mb']],['Party & co-op',['si','bomb']]];
-const PF=[['All',0,99],['2–3 players',2,3],['4–5 players',4,5],['6+ players',6,99]];
-function gtile(g){const t=GT[g.id];return `<button data-g="${g.id}" ${t?`class="gtile" style="--c1:${t.c1};--c2:${t.c2}"`:''}>${t?`<svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${t.art.replace(/id="g(\w)"/g,'id="t$1"').replace(/url\(#g(\w)\)/g,'url(#t$1)')}</svg>`:''}<span>${g.name}<em>${g.min}–${g.max}</em></span></button>`}
-function renderGames(){const f=PF[S.pf||0];const fits=g=>g.min<=f[2]&&g.max>=f[1];
-  $('games').innerHTML=`<div class="pfilter" role="group" aria-label="Filter by player count">${PF.map((x,i)=>`<button class="chip ${(S.pf||0)===i?'on':''}" data-pf="${i}" aria-pressed="${(S.pf||0)===i}">${x[0]}</button>`).join('')}</div>`+
-    GCATS.map(([name,ids])=>{const gs=ids.map(id=>GAMES.find(g=>g.id===id)).filter(g=>g&&fits(g));return gs.length?`<h3 class="gcat">${name}</h3><div class="ggrid">${gs.map(gtile).join('')}</div>`:''}).join('');
+const BEST={imp:[5,12],cls:[4,10],fa:[5,10],maf:[7,15],sh:[7,10],av:[6,10],botc:[8,15],wl:[4,10],ld:[3,6],bomb:[2,4],tr:[10,20],cn:[4,8],mb:[4,6],coup:[3,6],pb:[5,8],si:[4,8],mm:[5,8]};
+const isBest=(g,n)=>{const b=BEST[g.id];return b&&n>=b[0]&&n<=b[1]};
+function gtile(g){const t=GT[g.id],b=BEST[g.id],pc=S.pc||0,hot=pc&&isBest(g,pc);return `<button data-g="${g.id}" class="${t?'gtile':''} ${hot?'gbest':''}" ${t?`style="--c1:${t.c1};--c2:${t.c2}"`:''}>${t?`<svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${t.art.replace(/id="g(\w)"/g,'id="t$1"').replace(/url\(#g(\w)\)/g,'url(#t$1)')}</svg>`:''}<span>${g.name}<em>${g.min}–${g.max} players</em>${b?`<em class="gbt">${hot?'★ ':''}Best ${b[0]}–${b[1]}</em>`:''}</span></button>`}
+function renderGames(){const pc=S.pc||0;const fits=g=>!pc||(g.min<=pc&&g.max>=pc);
+  const nb=pc?GAMES.filter(g=>fits(g)&&isBest(g,pc)).length:0,nf=GAMES.filter(fits).length;
+  $('games').innerHTML=`<div class="pfilter" role="group" aria-label="Filter by player count"><span class="pflab">How many players?</span><div class="step"><button data-pc="-1" aria-label="Fewer players">−</button><span class="num">${pc||'Any'}</span><button data-pc="1" aria-label="More players">+</button></div>${pc?`<button class="chip" data-pc="0">Show all</button>`:''}</div>${pc?`<p class="note pfnote">${nf} game${nf===1?'':'s'} work with ${pc}. <b>★ ${nb}</b> ${nb===1?'is':'are'} at ${nb===1?'its':'their'} best.</p>`:''}`+
+    GCATS.map(([name,ids])=>{const gs=ids.map(id=>GAMES.find(g=>g.id===id)).filter(g=>g&&fits(g)).sort((a,b)=>pc?(isBest(b,pc)-isBest(a,pc)):0);return gs.length?`<h3 class="gcat">${name}</h3><div class="ggrid">${gs.map(gtile).join('')}</div>`:''}).join('');
   document.querySelectorAll('#games [data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===S.game))}
 renderGames();
 $('cat').innerHTML=['Any',...Object.keys(CATS)].map(c=>`<option>${esc(c)}</option>`).join('');
@@ -986,7 +1000,7 @@ function render(){
     note='Everyone bids secretly on each mystery box. Highest bid wins it and pays. Boxes hold treasure, junk, traps or special powers. Some players get a private hint. Most points wins; leftover coins count a little.';}
   if(id==='cn'){split=S.p>=4?'<span class="pill">Red team</span><span class="pill">Blue team</span>':'<span class="pill">Co-op: one team</span>';
     note=S.p>=4?'Two teams, one spymaster each. Spymasters see the secret key and give one-word clues; their team taps the matching words. Avoid the assassin.':'Co-op for 2–3: one spymaster, everyone else guesses. Find all 9 agents within 9 clues without hitting the assassin.';}
-  if(id==='tr'){S.tr=S.tr||{};$('trDE').checked=!!S.tr.de;$('trGM').checked=!!S.tr.gm;const t=trSetup(S.p,true),c=x=>t.ro.filter(r=>TRR[r].team===x).length,pl=trPlan(S.p);
+  if(id==='tr'){S.tr=S.tr||{};$('trDE').checked=!!S.tr.de;$('trGM').checked=!!S.tr.gm;$('trSP').checked=!!S.tr.sp;$('trAG').checked=!!S.tr.ag;const t=trSetup(S.p,true),c=x=>t.ro.filter(r=>TRR[r].team===x).length,pl=trPlan(S.p);
     split=`<span class="pill">${c('blue')} Blue</span><span class="pill">${c('red')} Red</span>${c('grey')?'<span class="pill">1 Gambler</span>':''}`;
     $('trPlanNote').textContent=`${pl.mins.length} rounds (${pl.mins.join(', ')} min), sending ${pl.hos.join(', ')} hostage${pl.hos.some(h=>h>1)?'s':''} each round. Best with multi-phone so everyone can show their card.`;
     note='Split into two rooms. Blue protects the President, Red wants the Bomber in the President\'s room. Leaders trade hostages each round. Needs two spaces.';}
@@ -1001,7 +1015,7 @@ function render(){
   $('split').innerHTML=split;$('gNote').textContent=note;$('namesChk').checked=S.names;$('namesNote').hidden=!S.names;
   try{localStorage.setItem('pr-setup2',JSON.stringify(S))}catch(e){}
 }
-$('games').onclick=e=>{const p=e.target.closest('[data-pf]');if(p){S.pf=+p.dataset.pf;renderGames();return}const b=e.target.closest('[data-g]');if(!b)return;S.game=b.dataset.g;$('err').textContent='';render()};
+$('games').onclick=e=>{const p=e.target.closest('[data-pc]');if(p){const d=+p.dataset.pc;S.pc=d===0?0:Math.max(0,Math.min(30,(S.pc||(d>0?1:3))+d));if(S.pc===1)S.pc=d>0?2:0;{const g=GAMES.find(x=>x.id===S.game);if(S.pc&&g&&S.pc>=g.min&&S.pc<=g.max&&S.p!==S.pc){S.p=S.pc;try{render()}catch(_){}}}try{localStorage.setItem('pr-setup2',JSON.stringify(S))}catch(_){}renderGames();return}const b=e.target.closest('[data-g]');if(!b)return;S.game=b.dataset.g;if(S.pc){const g=GAMES.find(x=>x.id===S.game);if(g&&S.pc>=g.min&&S.pc<=g.max)S.p=S.pc}$('err').textContent='';render()};
 document.querySelectorAll('[data-wm]').forEach(b=>b.onclick=()=>{S.wm[S.game]=b.dataset.wm;render()});
 document.querySelectorAll('.showChk').forEach(c=>c.onchange=()=>{const t=c.checked?'text':'password';['w1','w2','oc','ow'].forEach(i=>$(i).type=t);document.querySelectorAll('.showChk').forEach(o=>o.checked=c.checked)});
 $('cat').onchange=e=>{S.cat=e.target.value;render()};
@@ -1024,7 +1038,7 @@ $('wild').onchange=e=>{S.wild=e.target.checked;render()};
 document.querySelectorAll('[data-pbs]').forEach(b=>b.onclick=()=>{S.pb=S.pb||{};const cur=S.pb.min||Math.max(8,Math.min(14,S.p+4));S.pb.min=Math.max(4,Math.min(20,cur+ +b.dataset.pbs*2));render()});$('pbHack').onchange=e=>{S.pb=S.pb||{};S.pb.hack=e.target.checked;render()};
 $('moChk').checked=S.moments!==false;$('moChk').onchange=e=>{S.moments=e.target.checked;try{localStorage.setItem('pr-setup2',JSON.stringify(S))}catch(_){}};
 $('coupRef').onchange=e=>{S.coup=S.coup||{};S.coup.ref=e.target.checked;render()};$('coupInq').onchange=e=>{S.coup=S.coup||{};S.coup.inq=e.target.checked;render()};
-$('trDE').onchange=e=>{S.tr=S.tr||{};S.tr.de=e.target.checked;render()};$('trGM').onchange=e=>{S.tr=S.tr||{};S.tr.gm=e.target.checked;render()};
+$('trDE').onchange=e=>{S.tr=S.tr||{};S.tr.de=e.target.checked;render()};$('trGM').onchange=e=>{S.tr=S.tr||{};S.tr.gm=e.target.checked;render()};$('trSP').onchange=e=>{S.tr=S.tr||{};S.tr.sp=e.target.checked;render()};$('trAG').onchange=e=>{S.tr=S.tr||{};S.tr.ag=e.target.checked;render()};
 $('mpToggle').onchange=e=>{S.mpOn=S.mpOn||{};S.mpOn[S.game]=e.target.checked;render()};
 $('suggest').onclick=()=>{S.r=suggested(S.p);$('err').textContent='';render()};
 
@@ -1162,11 +1176,11 @@ const moNm=(mp,s)=>k=>esc(mp?((s.seats[k]||[])[1]||'?'):nm(k));
 function moSig(g,s,mp){if(!s)return null;
   const E=mp?(s.ph==='end'?1:0):(s.phase==='end'||s.ph==='end'?1:0);
   if(g==='sh')return {L:s.lib,F:s.fas,D:(s.dead||[]).length,E};
-  if(g==='av')return {Q:mp?s.res.length:s.results.length,E};
+  if(g==='av')return {Q:mp?s.res.length+(s.ph==='mres'?1:0):s.results.length+(s.phase==='result'?1:0),E};
   if(g==='cn')return {A:[...(s.k||'')].some((c,i)=>c==='a'&&s.rv[i]==='1')?1:0,E};
   if(g==='coup'&&mp)return {O:s.hand.filter(h=>h.every(c=>c.up)).length,E};
   if(g==='mb')return {B:s.bx+((mp?s.ph:s.ph)==='open'?1:0),E};
-  if(g==='tr')return {R:mp?s.r:(s.r||0),E};
+  if(g==='tr')return {R:mp?s.r+(s.ph==='swap'||s.ph==='gamble'||s.ph==='end'?1:0):(s.r||0),E};
   if(g==='pb'&&mp)return {V:s.btn.filter(x=>x).length,E};
   if(g==='mm'&&mp)return {E};
   if(g==='si'&&mp)return {R:s.rd+(s.ph==='res'||s.ph==='end'?1:0)};
@@ -1185,13 +1199,13 @@ const MOA={
   const circ=xs.map((x,k)=>`<circle cx="${x}" cy="252" r="24" fill="${k<i?(res[k]?'#2f6fd6':'#c0392b'):'rgba(255,255,255,.08)'}" stroke="#d9b45a" stroke-width="3"/>`).join('');
   const sword=`<g><rect x="194" y="40" width="12" height="120" rx="3" fill="#dfe6ee" stroke="#8a97a6" stroke-width="2"/><polygon points="194,40 206,40 200,22" fill="#dfe6ee" stroke="#8a97a6" stroke-width="2"/></g>`;
   const hilt=`<rect x="172" y="160" width="56" height="10" rx="4" fill="#b8892c"/><rect x="195" y="170" width="10" height="26" rx="3" fill="#6b4a1e"/><circle cx="200" cy="200" r="7" fill="#d9b45a"/>`;
-  const art=ok?`<g class="mo-rays">${[...Array(12)].map((_,k)=>`<rect x="198" y="-10" width="4" height="70" fill="#ffd54a" opacity=".55" transform="rotate(${k*30} 200 110)"/>`).join('')}</g><g class="mo-rise">${sword}${hilt}</g>`
+  const art=ok?`<g class="mo-rays" style="--ox:200px;--oy:112px">${[...Array(12)].map((_,k)=>`<rect x="198" y="2" width="4" height="60" fill="#ffd54a" opacity=".55" transform="rotate(${k*30} 200 112)"/>`).join('')}</g><g class="mo-rise">${sword}${hilt}</g>`
    :`<g class="mo-half1"><clipPath id="moc1"><polygon points="150,0 260,0 260,96 150,108"/></clipPath><g clip-path="url(#moc1)">${sword}</g></g><g class="mo-half2"><clipPath id="moc2"><polygon points="150,108 260,96 260,220 150,220"/></clipPath><g clip-path="url(#moc2)">${sword}</g>${hilt}</g><polyline class="mo-crack" points="188,108 198,100 203,106 212,96" fill="none" stroke="#fff" stroke-width="3" pathLength="1"/>`;
   return `<svg viewBox="0 0 400 300" class="mo-svg">${art}${circ}<circle class="mo-token" cx="${xs[i]}" cy="252" r="18" fill="${ok?'#2f6fd6':'#c0392b'}" stroke="#fff" stroke-width="3"/><text class="mo-token" x="${xs[i]}" y="259" text-anchor="middle" font-size="18" fill="#fff">${ok?'✓':'✕'}</text></svg>`},
  skull(){return `<svg viewBox="0 0 400 300" class="mo-svg"><g class="mo-drop"><path d="M200 40c-52 0-84 34-84 80 0 28 14 46 30 56v34h108v-34c16-10 30-28 30-56 0-46-32-80-84-80z" fill="#eee" stroke="#222" stroke-width="5"/><circle cx="168" cy="130" r="20" fill="#222"/><circle cx="232" cy="130" r="20" fill="#222"/><path d="M200 152l-12 22h24z" fill="#222"/>${[170,190,210,230].map(x=>`<rect x="${x-5}" y="196" width="10" height="16" fill="#222"/>`).join('')}</g></svg>`},
  grid(s,hi){const C={r:'#d63a2f',b:'#2f6fd6',n:'#d8c9a3',a:'#111'};return `<svg viewBox="0 0 400 300" class="mo-svg">${[...Array(25)].map((_,i)=>{const x=60+(i%5)*58,y=10+Math.floor(i/5)*56,r=s.rv[i]==='1';return `<g class="${i===hi?'mo-flip':''}"><rect x="${x}" y="${y}" width="52" height="50" rx="6" fill="${r?C[s.k[i]]:'#f4ead2'}" stroke="#333" stroke-width="2"/>${i===hi?`<text x="${x+26}" y="${y+34}" text-anchor="middle" font-size="26">💀</text>`:''}</g>`}).join('')}</svg>`},
  cards(cs){return `<svg viewBox="0 0 400 300" class="mo-svg">${cs.map((c,i)=>{const x=110+i*100;return `<g class="mo-crackcard" style="--d:${i*.2}s"><rect x="${x}" y="50" width="80" height="120" rx="8" fill="#5a2d82" stroke="#d9b45a" stroke-width="3"/><text x="${x+40}" y="118" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">${esc(c)}</text><polyline class="mo-crack" style="--d:${.6+i*.2}s" points="${x+10},60 ${x+34},100 ${x+50},96 ${x+70},160" fill="none" stroke="#fff" stroke-width="3" pathLength="1"/></g>`}).join('')}</svg>`},
- crown(){return `<svg viewBox="0 0 400 300" class="mo-svg"><g class="mo-rays">${[...Array(12)].map((_,k)=>`<rect x="198" y="0" width="4" height="80" fill="#ffd54a" opacity=".5" transform="rotate(${k*30} 200 140)"/>`).join('')}</g><g class="mo-drop"><path d="M120 200l-10-110 50 50 40-70 40 70 50-50-10 110z" fill="#ffd54a" stroke="#8a6400" stroke-width="5"/><circle cx="200" cy="170" r="10" fill="#d63a2f"/></g></svg>`},
+ crown(){return `<svg viewBox="0 0 400 300" class="mo-svg"><g class="mo-rays" style="--ox:200px;--oy:140px">${[...Array(12)].map((_,k)=>`<rect x="198" y="0" width="4" height="80" fill="#ffd54a" opacity=".5" transform="rotate(${k*30} 200 140)"/>`).join('')}</g><g class="mo-drop"><path d="M120 200l-10-110 50 50 40-70 40 70 50-50-10 110z" fill="#ffd54a" stroke="#8a6400" stroke-width="5"/><circle cx="200" cy="170" r="10" fill="#d63a2f"/></g></svg>`},
  box(t,v){const inside=t==='treasure'||t==='gem'||t==='pouch'?[...Array(9)].map((_,k)=>`<circle class="mo-coin" style="--x:${(k-4)*26}px;--y:${-(70+(4-Math.abs(k-4))*22)}px;--d:${.7+k*.05}s" cx="200" cy="150" r="11" fill="#ffd54a" stroke="#8a6400" stroke-width="3"/>`).join('')
    :t==='trap'||t==='mimic'?`<g class="mo-pop"><polygon points="150,150 165,90 180,150 195,80 210,150 225,90 240,150" fill="#c0392b" stroke="#300" stroke-width="3"/></g>`
    :t==='thief'?`<g class="mo-pop"><circle cx="200" cy="100" r="30" fill="#333"/><rect x="172" y="92" width="56" height="12" rx="6" fill="#111"/><circle cx="188" cy="98" r="4" fill="#fff"/><circle cx="212" cy="98" r="4" fill="#fff"/></g>`
@@ -1207,21 +1221,24 @@ const MOA={
   <g class="mo-float"><circle cx="110" cy="130" r="20" fill="${alien?'#5ad16a':'#ffd2a8'}" stroke="#222" stroke-width="3"/>${alien?'<ellipse cx="102" cy="128" rx="5" ry="8" fill="#111"/><ellipse cx="118" cy="128" rx="5" ry="8" fill="#111"/>':'<circle cx="103" cy="128" r="3" fill="#111"/><circle cx="117" cy="128" r="3" fill="#111"/>'}<rect x="94" y="150" width="32" height="44" rx="10" fill="${alien?'#2e8b57':'#2f6fd6'}" stroke="#222" stroke-width="3"/></g></svg>`},
  button(){return `<svg viewBox="0 0 400 300" class="mo-svg"><ellipse cx="200" cy="200" rx="110" ry="40" fill="#333"/><g class="mo-press"><ellipse cx="200" cy="170" rx="90" ry="34" fill="#d63a2f" stroke="#600" stroke-width="5"/></g><g class="mo-dim"><ellipse cx="200" cy="170" rx="90" ry="34" fill="#555"/><text x="200" y="178" text-anchor="middle" font-size="22" font-weight="900" fill="#bbb">USED</text></g></svg>`},
  gavel(guilty){return `<svg viewBox="0 0 400 300" class="mo-svg"><rect x="120" y="220" width="160" height="30" rx="6" fill="#6b4a1e"/><g class="mo-gavel"><rect x="180" y="40" width="120" height="44" rx="10" fill="#8a5a2b" stroke="#3a2410" stroke-width="4"/><rect x="232" y="84" width="16" height="110" rx="6" fill="#a86f38" stroke="#3a2410" stroke-width="3"/></g><g class="mo-stamp"><rect x="70" y="110" width="260" height="70" rx="10" fill="#fff" stroke="${guilty?'#2e8b57':'#c0392b'}" stroke-width="6" transform="rotate(-8 200 145)"/><text x="200" y="160" text-anchor="middle" font-size="40" font-weight="900" fill="${guilty?'#2e8b57':'#c0392b'}" transform="rotate(-8 200 145)">${guilty?'GUILTY':'INNOCENT'}</text></g></svg>`},
- trophy(){return `<svg viewBox="0 0 400 300" class="mo-svg"><g class="mo-rays">${[...Array(12)].map((_,k)=>`<rect x="198" y="0" width="4" height="80" fill="#ffd54a" opacity=".45" transform="rotate(${k*30} 200 130)"/>`).join('')}</g><g class="mo-rise"><path d="M150 60h100v40c0 40-22 64-50 64s-50-24-50-64z" fill="#ffd54a" stroke="#8a6400" stroke-width="5"/><path d="M150 72h-26c0 30 14 44 34 46M250 72h26c0 30-14 44-34 46" fill="none" stroke="#8a6400" stroke-width="6"/><rect x="190" y="164" width="20" height="30" fill="#d9b45a"/><rect x="160" y="194" width="80" height="18" rx="4" fill="#8a6400"/></g></svg>`},
+ trophy(){return `<svg viewBox="0 0 400 300" class="mo-svg"><g class="mo-rays" style="--oy:130px">${[...Array(12)].map((_,k)=>`<rect x="198" y="0" width="4" height="80" fill="#ffd54a" opacity=".45" transform="rotate(${k*30} 200 130)"/>`).join('')}</g><g class="mo-rise"><path d="M150 60h100v40c0 40-22 64-50 64s-50-24-50-64z" fill="#ffd54a" stroke="#8a6400" stroke-width="5"/><path d="M150 72h-26c0 30 14 44 34 46M250 72h26c0 30-14 44-34 46" fill="none" stroke="#8a6400" stroke-width="6"/><rect x="190" y="164" width="20" height="30" fill="#d9b45a"/><rect x="160" y="194" width="80" height="18" rx="4" fill="#8a6400"/></g></svg>`},
  dial(tg,gs){const pt=v=>{const a=Math.PI*(1-v/100);return [200+Math.cos(a)*150,240-Math.sin(a)*150]},[nx,ny]=pt(gs),w=a=>{const [x1,y1]=pt(Math.max(0,a-4)),[x2,y2]=pt(Math.min(100,a+4));return `M200 240L${x1} ${y1}A150 150 0 0 1 ${x2} ${y2}Z`};
   return `<svg viewBox="0 0 400 300" class="mo-svg"><path d="M50 240A150 150 0 0 1 350 240Z" fill="#14324d"/><g class="mo-wedge"><path d="${w(tg)}" fill="#ffd54a"/></g><line class="mo-needle" x1="200" y1="240" x2="${nx}" y2="${ny}" stroke="#ff4a3a" stroke-width="6" stroke-linecap="round"/><circle cx="200" cy="240" r="12" fill="#ff4a3a"/></svg>`}
 };
 function moSpec(g,p,c,s,mp){const N=moNm(mp,s),endT=!mp&&c.E&&!p.E?esc(s.endTitle||''):'';
   if(g==='sh'){if(c.L>p.L||c.F>p.F){const lib=c.L>p.L,n=lib?c.L:c.F;return {art:MOA.policy(lib,n),cap:lib?'Liberal policy enacted':'Fascist policy enacted',sub:endT||(mp&&s.win?(s.win==='lib'?'Liberals win!':'Fascists win!'):`${n} of ${lib?5:6} on the ${lib?'Liberal':'Fascist'} track`),tone:lib?'blue':'red'}}
     if(c.D>p.D){const d=(s.dead||[])[c.D-1];return {art:MOA.skull(),cap:`${d!=null?N(d):'A player'} was executed`,sub:endT||'',tone:'red'}}}
-  if(g==='av'&&c.Q>p.Q){const res=mp?[...s.res].map(x=>x==='S'):s.results,ok=res[c.Q-1];return {art:MOA.quest(ok,c.Q-1,res),cap:`Quest ${c.Q} ${ok?'succeeded':'failed'}`,sub:endT||(mp&&s.ph==='end'?'':`Good ${res.filter(x=>x).length} · Evil ${res.filter(x=>!x).length}`),tone:ok?'blue':'red'}}
+  if(g==='av'&&c.Q>p.Q){let res,ok,fails;if(mp){res=[...s.res].map(x=>x==='S');if(s.ph==='mres'){ok=!!s.mok;fails=(s.mr||[0,0])[1];res=[...res,ok]}else{ok=res[c.Q-1];fails=null}}
+    else{res=[...s.results];if(s.phase==='result'){fails=s.plays.filter(x=>!x).length;ok=fails<(S.p>=7&&s.mission===3?2:1);res.push(ok)}else{ok=res[c.Q-1];fails=null}}
+    const g2=res.filter(x=>x).length,e2=res.filter(x=>x===false).length;
+    return {art:MOA.quest(ok,c.Q-1,res),cap:`Quest ${c.Q} ${ok?'succeeded':'failed'}`,sub:(fails!=null?`${fails} fail card${fails===1?'':'s'} played · `:'')+`Good ${g2} · Evil ${e2}`,tone:ok?'blue':'red'}}
   if(g==='cn'){if(c.A>p.A){const i=[...s.k].findIndex((x,j)=>x==='a'&&s.rv[j]==='1');return {art:MOA.grid(s,i),cap:'The assassin!',sub:s.why?esc(s.why):endT,tone:'dark',shake:1}}
     if(c.E>p.E){const t=s.win;return {art:MOA.grid(s,-1),cap:t==='r'?'Red team wins!':t==='b'?'Blue team wins!':t==='win'?'Mission complete!':'Out of time',sub:s.why?esc(s.why):'',tone:t==='r'?'red':'blue'}}}
   if(g==='coup'){if(c.O>p.O){const k=s.hand.findIndex((h,j)=>h.every(x=>x.up)&&!(MO.cpOut||[]).includes(j));MO.cpOut=[...(MO.cpOut||[]),k];return {art:MOA.cards(k>=0?s.hand[k].map(x=>(CPC[x.c]||{}).n||x.c):['?','?']),cap:`${k>=0?N(k):'A player'} is out`,sub:s.win!=null?`${N(s.win)} wins!`:'Both influences lost',tone:'purple'}}
     if(c.E>p.E&&s.win!=null)return {art:MOA.crown(),cap:`${N(s.win)} rules!`,sub:'Last player with influence',tone:'gold'}}
   if(g==='mb'&&c.B>p.B){const b=s.boxes[s.bx],r=s.res||{};return {art:MOA.box(b.t,b.v),cap:mbLabel(b),sub:r.eff?esc(String(r.eff)):'',tone:b.t==='treasure'||b.t==='gem'||b.t==='pouch'?'gold':mbBad(b)?'red':'dark',esc:1}}
-  if(g==='tr'){if(c.E>p.E){const red=mp?s.win==='red':/red/i.test(endT);return {art:red?MOA.boom():MOA.crown(),cap:mp?(s.win==='red'?'Red wins!':'Blue wins!'):endT,sub:red?'The Bomber reached the President.':'The President is safe.',tone:red?'red':'blue',shake:red}}
-    if(c.R>p.R)return {art:MOA.rooms(),cap:`Round ${c.R} over`,sub:'Swap the hostages!',tone:'dark'}}
+  if(g==='tr'){if(c.E>p.E){const red=mp?s.win==='red':/red/i.test(endT);return {art:red?MOA.boom():MOA.crown(),cap:mp?(s.win==='red'?'Red wins!':s.win==='blue'?'Blue wins!':'Nobody wins'):endT,sub:mp?esc(s.why||''):red?'The Bomber reached the President.':'The President is safe.',tone:red?'red':'blue',shake:red}}
+    if(c.R>p.R){const hp=mp&&s.hp?s.hp:null;return {art:MOA.rooms(),cap:`Round ${c.R} hostages`,sub:hp?`Room 1 → ${hp[0].map(N).join(', ')||'nobody'} · Room 2 → ${hp[1].map(N).join(', ')||'nobody'}`:'Swap the hostages!',tone:'dark'}}}
   if(g==='pb'){if(c.E>p.E&&s.nom){const al=s.win==='humans';return {art:MOA.airlock(al),cap:`${s.nom.map(N).join(' & ')} ejected`,sub:al?'Alien caught! Humans win.':'Wrong crew member… aliens win.',tone:al?'blue':'green'}}
     if(c.V>p.V)return {art:MOA.button(),cap:'Vote failed',sub:s.last?esc(s.last):'',tone:'red'}}
   if(g==='mm'&&c.E>p.E){const gu=s.win==='inn';return {art:MOA.gavel(gu),cap:s.acc!=null?`${N(s.acc)} accused`:'No one accused',sub:gu?'The killer is caught!':'The killer got away!',tone:gu?'green':'red'}}
@@ -1237,7 +1254,7 @@ document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.cl
 function moPlay(sp){MO.q.push(sp);if(MO.q.length>3)MO.q.splice(0,MO.q.length-3);if(!MO.on)moNext()}
 function moNext(){const sp=MO.q.shift();const el=$('moment');if(!sp){MO.on=false;el.hidden=true;return}MO.on=true;
   el.className='tone-'+(sp.tone||'dark')+(sp.shake?' shake':'');el.innerHTML=`<div class="mo-art">${sp.art}</div><div class="mo-cap">${sp.esc?esc(sp.cap):sp.cap}</div>${sp.sub?`<div class="mo-sub">${sp.sub}</div>`:''}<div class="mo-skip">Tap to continue</div>`;el.hidden=false;
-  void el.offsetWidth;el.classList.add('mo-in');clearTimeout(MO.t);MO.t=setTimeout(moClose,3300)}
+  void el.offsetWidth;el.classList.add('mo-in');clearTimeout(MO.t);MO.t=setTimeout(moClose,4600)}
 function moClose(){const el=$('moment');if(!MO.on||el.classList.contains('mo-out'))return;clearTimeout(MO.t);el.classList.add('mo-out');setTimeout(()=>{el.classList.remove('mo-out','mo-in');moNext()},520)}
 const AKS=new Set();let AKB=null;
 /* Replace a region's HTML but keep what the player was doing: open dropdowns, typed text, and the focused box. */
@@ -1975,11 +1992,15 @@ const TRR={P:{team:'blue',name:'President',desc:'You are the target. Blue wins i
   D:{team:'blue',name:'Doctor',desc:'Blue team. You must card share with the President before the last round ends, or Blue loses.'},
   E:{team:'red',name:'Engineer',desc:'Red team. You must card share with the Bomber before the last round ends, or Red loses.'},
   G:{team:'grey',name:'Gambler',desc:'No team. At the end of the last round, before anyone reveals, say out loud which team you think won. You win if you\'re right.'},
-  b:{team:'blue',name:'Blue agent',desc:'Protect the President: keep them in a different room from the Bomber.'},
-  r:{team:'red',name:'Red agent',desc:'Help the Bomber end up in the same room as the President.'}};
+  b:{team:'blue',name:'Blue team',desc:'Protect the President: keep them in a different room from the Bomber.'},
+  r:{team:'red',name:'Red team',desc:'Help the Bomber end up in the same room as the President.'},
+  X:{team:'blue',name:'Blue Spy',spy:1,desc:'Blue team. When you color share, the other person sees RED. Only a card share shows the truth. Get Red to trust you.'},
+  Y:{team:'red',name:'Red Spy',spy:1,desc:'Red team. When you color share, the other person sees BLUE. Only a card share shows the truth. Get Blue to trust you.'},
+  U:{team:'blue',name:'Blue Agent',ag:1,desc:'Blue team. Once per game, force someone in your room to card share with you. They can\'t say no.'},
+  V:{team:'red',name:'Red Agent',ag:1,desc:'Red team. Once per game, force someone in your room to card share with you. They can\'t say no.'}};
 const TRCOL={blue:'#2f6fd6',red:'#d63a2f',grey:'#8a8a8a'};
 function trPlan(n){return n<=10?{mins:[3,2,1],hos:[1,1,1]}:n<=21?{mins:[5,4,3,2,1],hos:[2,2,2,1,1]}:{mins:[5,4,3,2,1],hos:[3,3,2,2,1]}}
-function trSetup(n,dry){const o=S.tr||{},ro=['P','B'];if(o.de)ro.push('D','E');if(o.gm&&n%2===1)ro.push('G');
+function trSetup(n,dry,mp){const o=S.tr||{},ro=['P','B'];if(o.de)ro.push('D','E');if(o.gm&&n%2===1)ro.push('G');if(mp&&o.sp&&n>=8)ro.push('X','Y');if(mp&&o.ag&&n>=8)ro.push('U','V');
   let blue=ro.filter(r=>TRR[r].team==='blue').length,red=ro.filter(r=>TRR[r].team==='red').length;
   while(ro.length<n){if(blue<red||(blue===red&&(dry?ro.length%2===0:Math.random()<.5))){ro.push('b');blue++}else{ro.push('r');red++}}
   if(dry)return {ro,room:[]};const deck=shuffle(ro),rooms=shuffle(deck.map((_,k)=>k%2));return {ro:deck,room:rooms}}
@@ -2313,53 +2334,143 @@ const SI_Q=["How do you feel about your morning routine?", "What's the best thin
 const SI_F=[["video", "Video title", "▶"], ["review", "Product being reviewed", "★☆☆☆☆"], ["news", "News headline", "BREAKING"], ["dating", "Dating profile headline", "♥"], ["chat", "Group chat name", "Group chat"], ["recipe", "Recipe name", "Recipe"], ["job", "Job interview question", "Interview"], ["apology", "What the public apology is for", "Apology"], ["forum", "Help forum question", "Forum"], ["ad", "Product ad slogan", "Ad"]];
 const MM_SET=[{"scene": "A dinner party at a snowy mountain lodge", "victim": "Lord Ashford, the host", "rooms": ["Kitchen", "Library", "Ballroom", "Wine cellar", "Greenhouse", "Study", "Billiard room"]}, {"scene": "An overnight train crossing the desert", "victim": "Madame Rousseau, a famous jeweler", "rooms": ["Dining car", "Sleeper car", "Luggage car", "Observation deck", "Kitchen car", "Lounge car", "Engine room"]}, {"scene": "A rainy night at a seaside hotel", "victim": "Mr. Blackwood, the hotel owner", "rooms": ["Lobby", "Rooftop", "Pool", "Restaurant", "Laundry room", "Gym", "Boiler room"]}, {"scene": "A birthday party at a spooky old mansion", "victim": "Aunt Mildred, the birthday girl", "rooms": ["Attic", "Parlor", "Conservatory", "Cellar", "Dining room", "Gallery", "Chapel"]}];
 const MM_CH=["The Chef", "The Butler", "The Heiress", "The Gardener", "The Novelist", "The Old Friend", "The Business Partner", "The Doctor", "The Musician", "The Nephew"];
-const MM_SEC=["You secretly borrowed money from the victim and never paid it back.", "You argued loudly with the victim earlier tonight.", "You snuck a look at the victim's will.", "You broke something expensive and hid the pieces.", "You have a secret crush on another guest.", "You lied about your job to get invited tonight.", "You pocketed a ring from the victim's desk.", "You were trying to sell the victim's secrets to a newspaper.", "You were secretly planning to quit and leave town.", "You're not who you say you are: you used a fake name tonight."];
 const MM_COL=["red","blue","green","yellow","black","white","purple"];
 const MM_TYP=["scarf","hat","coat","gloves","boots","tie","bow tie"];
 const MM_WEP=["a candlestick","poisoned tea","a rope","a fireplace poker","a heavy book","a letter opener"];
 /* ===== Murder Mystery ===== */
 const MMT='11:00 PM';
-function mmNew(n){const S1=pick(MM_SET),rooms=shuffle([...S1.rooms]),mroom=rooms[0],chars=shuffle([...MM_CH]).slice(0,n),secs=shuffle([...MM_SEC]).slice(0,n);
+/* [secret, the evidence it leaves behind, short label for guessing] */
+const MM_SX=[["You borrowed money from the victim and never paid it back.","a torn IOU signed by the victim","Owed the victim money"],
+ ["You had a screaming argument with the victim earlier tonight.","a crumpled, angry note to the victim","Fought with the victim tonight"],
+ ["You snuck into the victim's room and read their private diary.","a torn diary page","Read the victim's diary"],
+ ["You broke something expensive and hid the pieces.","shards of a broken antique vase","Broke something and hid it"],
+ ["You have a secret crush on another guest.","an unsigned love letter","Has a secret crush"],
+ ["You lied about your job to get invited tonight.","a fake business card","Lied about their job"],
+ ["You pocketed a ring from the victim's desk.","the victim's missing ring","Stole a ring"],
+ ["You were selling the victim's secrets to a newspaper.","a reporter's phone number on a napkin","Selling secrets to the press"],
+ ["You were planning to skip town tomorrow.","a packed suitcase and a train ticket","Planning to skip town"],
+ ["You came under a fake name.","an ID card with a different name","Using a fake name"]];
+const MM_GOALS={keep:['Keep your secret','Nobody correctly guesses your secret in the final vote.',3],expose:['Expose a secret','Correctly guess {t}\'s secret in the final vote.',3],find:['Find the will','The victim\'s will is hidden somewhere. Search the room it\'s in.',3],rival:['Settle a score','Make sure {t} gets at least 2 votes in the final vote.',3],clean:['Stay above suspicion','Get 1 vote or fewer in the final vote.',2]};
+function mmNew(n){const S1=pick(MM_SET),rm=shuffle([...S1.rooms]),chars=shuffle([...MM_CH]).slice(0,n),secs=shuffle([...MM_SX.keys()]).slice(0,n);
   const combos=shuffle(MM_COL.flatMap(c=>MM_TYP.map(t=>[c,t])));const items=[];for(const c of combos){if(items.length>=n)break;items.push(c)}
-  const M=rnd(n);/* make sure the killer's colour is shared by someone else when possible, so one clue alone isn't enough */
-  if(n>=3){const other=(M+1)%n;const alt=MM_TYP.find(t=>t!==items[M][1]&&!items.some(([c,tt])=>c===items[M][0]&&tt===t));if(alt)items[other]=[items[M][0],alt]}
-  const inn=[...Array(n).keys()].filter(k=>k!==M),loc=Array(n).fill(null);inn.forEach((k,i)=>loc[k]=rooms[1+(i%(rooms.length-1))]);
+  const M=rnd(n);if(n>=3){const other=(M+1)%n;const alt=MM_TYP.find(t=>t!==items[M][1]&&!items.some(([c,tt])=>c===items[M][0]&&tt===t));if(alt)items[other]=[items[M][0],alt]}
+  const A=n>=6?pick([...Array(n).keys()].filter(k=>k!==M)):-1;
+  const inn=[...Array(n).keys()].filter(k=>k!==M),loc=Array(n).fill(0);inn.forEach((k,i)=>loc[k]=1+(i%(rm.length-1)));loc[M]=0;
+  const ev=[...Array(n)].map((_,k)=>k===M?1+rnd(rm.length-1):loc[k]);
   let der;do{der=shuffle([...inn])}while(inn.length>1&&der.some((x,i)=>x===inn[i]));
   const clues=[[],[],[]].map(()=>Array(n).fill(null).map(()=>[]));const give=(r,k,t)=>clues[r][k].push(t);
-  const al=inn.map((k,i)=>({by:k,of:der[i]}));const half=Math.ceil(al.length/2);
-  al.forEach((a,i)=>{if(a.by===a.of)return;give(i<half?0:1,a.by,'a'+a.of)});
-  const W=pick(MM_WEP),[kc,kt]=items[M];const hold=inn.length?shuffle([...inn]):[];const h=i=>hold[i%Math.max(1,hold.length)];
-  if(hold.length){give(1,h(0),'c');give(2,h(1),'t');give(2,h(2),'w')}
+  const al=inn.map((k,i)=>({by:k,of:der[i]})),half=Math.ceil(al.length/2);al.forEach((a,i)=>{if(a.by!==a.of&&a.by!==A)give(i<half?0:1,a.by,'a'+a.of)});
+  const hold=shuffle(inn.filter(k=>k!==A));if(hold.length){give(1,hold[0],'c');give(2,hold[1%hold.length],'w')}
   for(let r=0;r<3;r++)inn.forEach(k=>{if(!clues[r][k].length)give(r,k,'f'+rnd(5))});
-  clues[0][M].push('k');clues[1][M].push('k');clues[2][M].push('k');
-  return {set:MM_SET.indexOf(S1),mroom,r2:rooms[2],chars,secs:secs.map(x=>MM_SEC.indexOf(x)),items,M,loc,W:MM_WEP.indexOf(W),clues,r:0,votes:null,win:null}}
-function mmClue(st,code,r){const M=st.M,[kc,kt]=st.items[M],W=MM_WEP[st.W],c=code[0],a=+code.slice(1);
-  if(c==='a')return `At ${MMT}, you saw ${st.seats[a]?esc(st.seats[a][1]):'someone'} (${st.chars[a]}) in the ${st.loc[a]}.`;
-  if(c==='c')return `A witness saw someone with a ${kc} item hurrying away from the ${st.mroom}.`;
-  if(c==='t')return `Something from a ${kt} was found next to the body.`;
-  if(c==='w')return `The weapon was ${W}.`;
-  if(c==='f')return [`You heard a door slam around ${MMT}.`,`The lights flickered just before ${MMT}.`,`You smelled something strange near the ${st.r2}.`,`Someone's footsteps went past your door around ${MMT}.`,`You noticed the clock in the hall had stopped.`][a]||'';
-  if(c==='k')return r===0?`You killed the victim in the ${st.mroom} at ${MMT} with ${W}. Make up an alibi: say you were somewhere else and saw someone.`:r===1?`Careful: a witness may have seen your ${kc} ${kt}. ${st.items.some(([cc],j)=>j!==M&&cc===kc)?'Someone else wears '+kc+' too: point suspicion their way.':'Try to cast doubt on the witness.'}`:'Last round. Stay calm, poke holes in other stories, and make sure the vote lands on someone else.';
+  for(let r=0;r<3;r++){clues[r][M].unshift('k');if(A>=0)clues[r][A].unshift('A')}
+  /* personal goals */
+  const goal=Array(n).fill(null),others=k=>[...Array(n).keys()].filter(j=>j!==k);let finders=0;
+  shuffle([...Array(n).keys()]).forEach(k=>{if(k===M){goal[k]=['keep',-1];return}const opts=['keep','expose','expose','clean'];if(finders<2)opts.push('find','find');if(n>=4)opts.push('rival');
+    const g=pick(opts);if(g==='find')finders++;goal[k]=[g,g==='expose'||g==='rival'?pick(others(k).filter(j=>g!=='rival'||j!==M)):-1]});
+  return {set:MM_SET.indexOf(S1),rm,chars,secs,items,M,A,loc,ev,wr:1+rnd(rm.length-1),W:MM_WEP.indexOf(pick(MM_WEP)),clues,goal,pool:['w','c','t'],seen:Array(n).fill(''),res:[[],[],[]],log:[[],[],[]],r:0,votes:null,gs:null,win:null}}
+const mmRoom=(st,i)=>st.rm[i]||'?';
+const mmHome=(st,k)=>k===st.M?st.ev[k]:st.loc[k];
+function mmItemTxt(st,code){const c=code[0],a=+code.slice(1),[kc,kt]=st.items[st.M];
+  if(c==='w')return `the weapon: ${MM_WEP[st.W]}`;if(c==='c')return `a ${kc} thread snagged on the door frame`;if(c==='t')return `a button torn from a ${kt}`;
+  if(c==='p')return `a ${st.items[a]?st.items[a][0]:'?'} thread snagged on the door frame`;
+  if(c==='e')return MM_SX[st.secs[a]][1];if(c==='W')return "<b>the victim's will</b>, hidden under a loose floorboard";
+  if(c==='l')return `muddy footprints that match ${esc(st.seats[a]?st.seats[a][1]:'someone')}'s shoes`;return ''}
+function mmClue(st,code,r){const M=st.M,[kc,kt]=st.items[M],W=MM_WEP[st.W],c=code[0],a=+code.slice(1),mr=mmRoom(st,0);
+  if(c==='a')return `At ${MMT}, you saw ${st.seats[a]?esc(st.seats[a][1]):'someone'} (${st.chars[a]}) in the ${mmRoom(st,st.loc[a])}.`;
+  if(c==='c')return `A witness says someone with a ${kc} item hurried away from the ${mr}.`;
+  if(c==='w')return `You overheard: the weapon was ${W}.`;
+  if(c==='f')return [`You heard a door slam around ${MMT}.`,`The lights flickered just before ${MMT}.`,`You smelled something strange near the ${mmRoom(st,2)}.`,`Someone's footsteps went past your door around ${MMT}.`,`You noticed the clock in the hall had stopped.`][a]||'';
+  if(c==='k')return r===0?`You killed the victim in the ${mr} at ${MMT} with ${W}, wearing your ${kc} ${kt}. Evidence is still in the ${mr}. Make up an alibi, and use <b>Tamper</b> to plant a fake clue or clean up a real one.`:r===1?`Anyone who searches the ${mr} finds one clue at a time. ${st.items.some(([cc],j)=>j!==M&&cc===kc)?'Someone else wears '+kc+' too: point suspicion their way.':'Plant a clue that points at someone else.'}`:'Last round. Poke holes in other stories and make sure the vote lands on someone else.';
+  if(c==='A')return r===0?`You are the <b>Accomplice</b>. The killer is <b>${esc(st.seats[M][1])}</b>. Protect them: you can Tamper with the ${mr} too, and you win if they escape.`:`Keep the heat off ${esc(st.seats[M][1])}.`;
   return ''}
+function mmResTxt(st,code,me){if(!code)return '';const t=code[0],x=code.slice(1);
+  if(t==='h')return 'You stayed put in your room. Nobody could search it or snoop on you this round.';
+  if(t==='s'){const [ri,items]=x.split(':');const R=mmRoom(st,+ri);if(items==='g')return `You tried to search the ${R}, but someone was standing guard in the doorway.`;
+    if(!items)return `You searched the ${R} and found nothing${+ri===0?' new':''}.`;return `You searched the ${R} and found: ${items.split(',').map(i=>mmItemTxt(st,i)).join('; ')}.`}
+  if(t==='n'){const [y,it]=x.split(':'),Y=st.seats[+y]?esc(st.seats[+y][1]):'?';if(it==='g')return `You tried to snoop on ${Y}, but they stayed put and kept a close eye on their things.`;return `You snooped on ${Y} and spotted ${MM_SX[st.secs[+y]][1]} in their things.`}
+  if(t==='t'){if(x[0]==='p'){const y=+x.slice(1);return `You planted a ${st.items[y][0]} thread at the scene to frame ${esc(st.seats[y][1])}.`}return x==='c0'?'You tried to clean up, but there was nothing left to remove.':`You cleaned up the scene and got rid of ${mmItemTxt(st,x.slice(1))}.`}
+  return ''}
+function mmResolve(st,n,acts){const r=st.r,guard=new Set();acts.forEach((a,k)=>{if(a==='h')guard.add(k)});
+  /* tampering happens first */
+  acts.forEach((a,k)=>{if(!a||a[0]!=='t'||(k!==st.M&&k!==st.A))return;if(a[1]==='p'){const y=+a.slice(2);st.pool.push('p'+y);st.res[r][k]='tp'+y}
+    else{const i=st.pool.findIndex(c=>c==='c'||c==='t'||c==='w');if(i>=0){const c=st.pool.splice(i,1)[0];st.res[r][k]='tc'+c}else st.res[r][k]='tc0'}});
+  acts.forEach((a,k)=>{if(!a||a[0]==='t')return;if(a==='h'){st.res[r][k]='h';return}
+    if(a[0]==='s'){const ri=+a.slice(1),own=[...Array(n).keys()].filter(j=>j!==k&&guard.has(j)&&mmHome(st,j)===ri);
+      if(ri!==0&&own.length){st.res[r][k]='s'+ri+':g';return}
+      let found=[];if(ri===0){const nx=st.pool.find(c=>!st.seen[k].split(',').includes(c));if(nx){found=[nx];st.seen[k]+=(st.seen[k]?',':'')+nx}}
+      else{for(let j=0;j<n;j++)if(st.ev[j]===ri&&j!==k)found.push('e'+j);if(st.wr===ri)found.push('W');if(r===0)for(let j=0;j<n;j++)if(st.loc[j]===ri&&j!==k&&j!==st.M)found.push('l'+j)}
+      st.res[r][k]='s'+ri+':'+found.join(',');if(found.includes('W'))st.fw=[...(st.fw||[]),k];return}
+    if(a[0]==='n'){const y=+a.slice(1);st.res[r][k]='n'+y+':'+(guard.has(y)?'g':'e')}})}
+function mmScore(st){const n=st.seats.length,v=st.votes||[],cnt=Array(n).fill(0);v.forEach(x=>x!=null&&cnt[x]++);const gs=st.gs||[];
+  const caught=st.win==='inn',rows=[];
+  for(let k=0;k<n;k++){const [g,t]=st.goal[k]||['keep',-1],evil=k===st.M||k===st.A;let pts=0;const why=[];
+    if(evil){if(!caught){pts+=5;why.push('+5 the killer escaped')}}else{if(caught){pts+=3;why.push('+3 killer caught')}if(v[k]===st.M){pts+=2;why.push('+2 you voted for the killer')}}
+    const exposed=gs.some((x,j)=>j!==k&&x&&x[0]===k&&x[1]===st.secs[k]);
+    let done=false;if(g==='keep')done=!exposed;else if(g==='expose')done=!!(gs[k]&&gs[k][0]===t&&gs[k][1]===st.secs[t]);else if(g==='find')done=(st.fw||[]).includes(k);else if(g==='rival')done=cnt[t]>=2;else if(g==='clean')done=cnt[k]<=1;
+    const gp=MM_GOALS[g][2];if(done){pts+=gp;why.push(`+${gp} goal: ${MM_GOALS[g][0]}`)}else why.push(`✗ goal: ${MM_GOALS[g][0]}`);
+    if(gs[k]&&gs[k][1]===st.secs[gs[k][0]]&&g!=='expose'){pts+=1;why.push('+1 guessed a secret')}
+    rows.push({k,pts,why,done,exposed})}
+  return rows}
+function mmGoalTxt(st,k){const [g,t]=st.goal[k]||['keep',-1],G=MM_GOALS[g];return `<b>${G[0]}</b> (+${G[2]}): ${G[1].replace('{t}',t>=0?esc(st.seats[t][1]):'')}`}
 function mmItem(st,k){const [c,t]=st.items[k];return `${c} ${t}`}
-GM.mm={name:'Murder Mystery',min:3,max:10,after:'rd',auto:[],lobbyNote:'Each game is a new mystery. One of you is the killer.',
+GM.mm={name:'Murder Mystery',min:3,max:10,after:'act',auto:[],lobbyNote:'Each game is a new mystery. One of you is the killer (plus an Accomplice at 6+). Everyone has a secret that leaves evidence lying around, and a personal goal worth points.',
  start(st,n){Object.assign(st,mmNew(n));return 'roles'},
- tick(c){const {st,inOf,next,n,same}=c;if(st.ph!=='vote')return;const v=[];for(let k=0;k<n;k++){const x=inOf(k);v[k]=x&&Number.isInteger(x.v)&&x.v>=0&&x.v<n&&x.v!==k?x.v:null}
-  const vd=v.map(x=>x==null?0:1);if(!same(vd,st.vd)){st.vd=vd;c.changed()}
-  if(v.every(x=>x!=null)){st.votes=v;const cnt=Array(n).fill(0);v.forEach(x=>cnt[x]++);const mx=Math.max(...cnt),top=cnt.map((x,k)=>x===mx?k:-1).filter(k=>k>=0);st.acc=top.length===1?top[0]:null;st.win=st.acc===st.M?'inn':'kill';next('end')}},
- cont(st,n,next){if(st.ph==='rd'){if(st.r>=2)return next('vote');st.r++;next('rd')}},
- bot(st,k){if(st.ph==='vote'){const n=st.seats.length;return {v:k!==st.M&&Math.random()<.6?st.M:pick([...Array(n).keys()].filter(j=>j!==k))}}return null},
- spoil(st){return st.chars?`<dt>Killer</dt><dd>${esc(st.seats[st.M][1])}</dd>`:''},
- roleCard(st,me){if(me<0||!st.chars)return '';const K=me===st.M;return `<div class="mmcard ${K?'killer':''}"><small>Your character</small><b>${st.chars[me]}</b><p>You're wearing a <b>${mmItem(st,me)}</b> (everyone can see it).</p><p><b>Secret:</b> ${MM_SEC[st.secs[me]]}</p>${K?'<p class="mmk">You are the KILLER. Only you can lie about the murder.</p>':'<p>You are innocent. Tell the truth about the murder (you may hide your secret).</p>'}</div>`},
- head(st,n,x){const S1=MM_SET[st.set];return `<div class="mmscene"><b>${S1.scene}.</b> ${S1.victim}, was found dead in the <b>${st.mroom}</b> at ${MMT}.</div><div class="mmcast">${st.seats.map((_,j)=>`<span>${x.nm(j)} <i>${st.chars[j]} · ${mmItem(st,j)}</i></span>`).join('')}</div>`},
- body(st,n,x){const {me,isHost,nm}=x;if(me<0)return '';const S1=MM_SET[st.set];
-  if(st.ph==='end'){const K=st.M,inn=st.win==='inn';return `<div class="first" style="color:${inn?'#2f6fd6':'#b3140a'}">${inn?'The killer is caught!':'The killer got away!'}</div><p>${st.acc!=null?`The group accused ${nm(st.acc)}.`:'The vote was tied, so nobody was arrested.'}</p><div class="mmstory" data-ak="ms"><p><b>What really happened:</b> ${nm(K)} (${st.chars[K]}) killed ${S1.victim} in the ${st.mroom} at ${MMT} with ${MM_WEP[st.W]}, wearing a ${mmItem(st,K)}.</p><p>${st.seats.map((_,j)=>j===K?'':`${nm(j)} was really in the ${st.loc[j]}.`).join(' ')}</p></div>`+(isHost?'<button class="big" data-m="again">Back to the lobby</button>':'<p class="note">The host can start another game.</p>')}
-  if(st.ph==='rd'){const mine=[0,1,2].slice(0,st.r+1).map(r=>st.clues[r][me].map((t,ci)=>`<li class="${r===st.r?'new':''}" data-ak="mc${r}_${ci}" style="--d:${ci*.2}s"><small>Round ${r+1}</small>${mmClue(st,t,r)}</li>`).join('')).join('');
-    return `<div class="kick">Round ${st.r+1} of 3</div><p>Read your clues privately. Share, hide, or bend them. Then question each other out loud.</p><ul class="mmclues">${mine}</ul><details class="brld"><summary>My character</summary>${this.roleCard(st,me)}</details>${isHost?`<button class="big" data-m="cont">${st.r>=2?'Time to vote':'Next round: new clues'}</button>`:'<p class="note">The host moves to the next round.</p>'}`}
-  if(st.ph==='vote'){const mine=curIn(st);if(mine&&mine.s===st.step&&mine.v!=null){const w=st.seats.map((_,k)=>k).filter(k=>!(st.vd&&st.vd[k]));return `<p class="news">Vote in.${w.length?' Waiting for: '+w.map(nm).join(', '):''}</p>`}
-    return `<div class="kick">Who is the killer?</div><div class="cpacts">${st.seats.map((_,j)=>j===me?'':`<button class="cpact" data-m="mmV" data-v="${j}"><b>${nm(j)}</b><small>${st.chars[j]} · ${mmItem(st,j)}</small></button>`).join('')}</div>`}
+ tick(c){const {st,inOf,next,n,same}=c;
+  if(st.ph==='act'){const acts=[];for(let k=0;k<n;k++){const x=inOf(k);let a=x&&typeof x.ac==='string'?x.ac:null;
+      if(a&&!/^(h|s[0-6]|n\d+|tp\d+|tc)$/.test(a))a=null;if(a&&a[0]==='n'&&(+a.slice(1)>=n||+a.slice(1)===k))a=null;if(a&&a[0]==='t'&&k!==st.M&&k!==st.A)a=null;if(a&&a.startsWith('tp')&&+a.slice(2)>=n)a=null;acts[k]=a}
+    const vd=acts.map(a=>a?1:0);if(!same(vd,st.vd)){st.vd=vd;c.changed()}
+    if(acts.every(Boolean)){st.log[st.r]=acts;mmResolve(st,n,acts);next('talk')}}
+  if(st.ph==='vote'){const v=[],g=[];for(let k=0;k<n;k++){const x=inOf(k);v[k]=x&&Number.isInteger(x.v)&&x.v>=0&&x.v<n&&x.v!==k?x.v:null;
+      g[k]=x&&Array.isArray(x.g)&&Number.isInteger(x.g[0])&&x.g[0]>=0&&x.g[0]<n&&x.g[0]!==k&&Number.isInteger(x.g[1])?[x.g[0],x.g[1]]:null}
+    const vd=v.map(x=>x==null?0:1);if(!same(vd,st.vd)){st.vd=vd;c.changed()}
+    if(v.every(x=>x!=null)){st.votes=v;st.gs=g;const cnt=Array(n).fill(0);v.forEach(x=>cnt[x]++);const mx=Math.max(...cnt),top=cnt.map((x,k)=>x===mx?k:-1).filter(k=>k>=0);st.acc=top.length===1?top[0]:null;st.win=st.acc===st.M?'inn':'kill';next('end')}}},
+ cont(st,n,next){if(st.ph==='talk'){if(st.r>=2)return next('vote');st.r++;next('act')}},
+ bot(st,k){const n=st.seats.length;
+  if(st.ph==='act'){if((k===st.M||k===st.A)&&Math.random()<.6)return {ac:Math.random()<.6?'tp'+pick([...Array(n).keys()].filter(j=>j!==st.M&&j!==st.A)):'tc'};
+    const r=Math.random();if(r<.15)return {ac:'h'};if(r<.45)return {ac:'n'+pick([...Array(n).keys()].filter(j=>j!==k))};return {ac:'s'+(Math.random()<.4?0:1+rnd(st.rm.length-1))}}
+  if(st.ph==='vote'){const others=[...Array(n).keys()].filter(j=>j!==k),y=pick(others);return {v:k!==st.M&&k!==st.A&&Math.random()<.6?st.M:pick(others.filter(j=>j!==st.M)),g:Math.random()<.7?[y,st.secs[y]]:null}}
+  return null},
+ spoil(st){return st.chars?`<dt>Killer</dt><dd>${esc(st.seats[st.M][1])}${st.A>=0?` · Accomplice: ${esc(st.seats[st.A][1])}`:''}</dd>`:''},
+ roleCard(st,me){if(me<0||!st.chars)return '';const K=me===st.M,Acc=me===st.A;
+  return `<div class="mmcard ${K||Acc?'killer':''}"><small>Your character</small><b>${st.chars[me]}</b><p>You're wearing a <b>${mmItem(st,me)}</b> (everyone can see it).</p>
+   <p><b>Your secret:</b> ${MM_SX[st.secs[me]][0]} It left behind <b>${MM_SX[st.secs[me]][1]}</b> in the ${mmRoom(st,st.ev[me])}. If someone finds it or snoops on you, they'll know.</p>
+   <p class="mmgoal">🎯 ${mmGoalTxt(st,me)}</p>
+   ${K?'<p class="mmk">You are the KILLER. You win (+5) if the vote lands on anyone else. You may lie about anything.</p>':Acc?`<p class="mmk">You are the ACCOMPLICE. The killer is ${esc(st.seats[st.M][1])}. You win (+5) if they escape.</p>`:'<p>You are innocent: +3 if the killer is caught, +2 more if you vote for them. Tell the truth about the murder, but you can lie to protect your secret.</p>'}</div>`},
+ head(st,n,x){const S1=MM_SET[st.set];return `<div class="mmscene"><b>${S1.scene}.</b> ${S1.victim}, was found dead in the <b>${mmRoom(st,0)}</b> at ${MMT}.</div><div class="mmcast">${st.seats.map((_,j)=>`<span>${x.nm(j)} <i>${st.chars[j]} · ${mmItem(st,j)}</i></span>`).join('')}</div>`},
+ body(st,n,x){const {me,isHost,nm}=x;if(me<0)return '';const S1=MM_SET[st.set],ui=MP.ui;if(ui.mmstep!==st.step){ui.mmstep=st.step;ui.mmA=null;ui.mmV=null;ui.mmGP=null;ui.mmGS=null}
+  const notes=r0=>[0,1,2].slice(0,r0+1).map(r=>[...st.clues[r][me].map((t,ci)=>`<li class="${r===st.r?'new':''}" data-ak="mc${r}_${ci}" style="--d:${ci*.2}s"><small>Round ${r+1} · clue</small>${mmClue(st,t,r)}</li>`),
+     ...(st.res[r][me]&&(r<st.r||st.ph!=='act')?[`<li class="mmres ${r===st.r?'new':''}" data-ak="mr${r}"><small>Round ${r+1} · your action</small>${mmResTxt(st,st.res[r][me],me)}</li>`]:[])].join('')).join('');
+  const card=`<details class="brld"><summary>My character, secret &amp; goal</summary>${this.roleCard(st,me)}</details>`;
+  if(st.ph==='end'){const K=st.M,inn=st.win==='inn',rows=mmScore(st).sort((a,b)=>b.pts-a.pts),best=rows[0].pts;
+    const actTxt=(a,k)=>!a?'—':a==='h'?'stayed put':a[0]==='s'?'searched the '+mmRoom(st,+a.slice(1)):a[0]==='n'?'snooped on '+nm(+a.slice(1)):a.startsWith('tp')?'planted a clue to frame '+nm(+a.slice(2)):'cleaned up the scene';
+    return `<div class="first" style="color:${inn?'#2f6fd6':'#b3140a'}">${inn?'The killer is caught!':'The killer got away!'}</div><p>${st.acc!=null?`The group accused ${nm(st.acc)}.`:'The vote was tied, so nobody was arrested.'}</p>
+    <div class="mmstory" data-ak="ms"><p><b>What really happened:</b> ${nm(K)} (${st.chars[K]}) killed ${S1.victim} in the ${mmRoom(st,0)} at ${MMT} with ${MM_WEP[st.W]}, wearing a ${mmItem(st,K)}.${st.A>=0?` ${nm(st.A)} was the Accomplice.`:''}</p><p>${st.seats.map((_,j)=>j===K?'':`${nm(j)} was really in the ${mmRoom(st,st.loc[j])}.`).join(' ')}</p></div>
+    <div class="kick">Scores</div><table class="mbt mmscore"><tr><th>Player</th><th>Pts</th><th>How</th></tr>${rows.map(r=>`<tr class="${r.pts===best?'win':''}"><td>${r.pts===best?'🏆 ':''}${nm(r.k)}</td><td><b>${r.pts}</b></td><td><small>${r.why.join('<br>')}</small></td></tr>`).join('')}</table>
+    <details class="brld"><summary>Everyone's secrets &amp; goals</summary>${st.seats.map((_,j)=>`<p><b>${nm(j)}</b>: ${MM_SX[st.secs[j]][2]}${st.gs&&st.gs.some((g,i)=>i!==j&&g&&g[0]===j&&g[1]===st.secs[j])?' <i>(exposed)</i>':''}<br><small>🎯 ${mmGoalTxt(st,j)}</small></p>`).join('')}</details>
+    <details class="brld"><summary>Round by round</summary>${[0,1,2].map(r=>`<p><b>Round ${r+1}</b><br>${st.seats.map((_,j)=>`${nm(j)} ${actTxt((st.log[r]||[])[j],j)}`).join(' · ')}</p>`).join('')}</details>`+(isHost?'<button class="big" data-m="again">Back to the lobby</button>':'<p class="note">The host can start another game.</p>')}
+  if(st.ph==='act'){const mine=curIn(st),locked=mine&&mine.s===st.step&&mine.ac,evil=me===st.M||me===st.A,wait=st.seats.map((_,k)=>k).filter(k=>!(st.vd&&st.vd[k]));
+    const sel=ui.mmA||'';
+    const acts=locked?`<p class="news">Action locked. Waiting for: ${wait.map(nm).join(', ')}</p>`:`<div class="kick">Round ${st.r+1}: pick your action</div>
+     <div class="mmacts"><div class="mmah">🔍 Search a room <small>Find what's hidden there. The ${mmRoom(st,0)} gives one clue per search.</small></div><div class="chips">${st.rm.map((R,i)=>`<button class="chip ${sel==='s'+i?'on':''}" data-m="mmA" data-v="${100+i}">${i===0?'🩸 ':''}${R}</button>`).join('')}</div>
+     <div class="mmah">👀 Snoop on a player <small>See what they're hiding (their secret's evidence).</small></div><div class="chips">${st.seats.map((_,j)=>j===me?'':`<button class="chip ${sel==='n'+j?'on':''}" data-m="mmA" data-v="${200+j}">${nm(j)}</button>`).join('')}</div>
+     <div class="mmah">🚪 Stay put <small>Guard your own room (the ${mmRoom(st,mmHome(st,me))}) and your things: nobody can search it or snoop on you this round.</small></div><div class="chips"><button class="chip ${sel==='h'?'on':''}" data-m="mmA" data-v="1">Stay put</button></div>
+     ${evil?`<div class="mmah mmevil">🩸 Tamper <small>Plant a thread that matches someone's color, or clean up one real clue in the ${mmRoom(st,0)}.</small></div><div class="chips">${st.seats.map((_,j)=>j===st.M||j===st.A?'':`<button class="chip ${sel==='tp'+j?'on':''}" data-m="mmA" data-v="${300+j}">Frame ${nm(j)}</button>`).join('')}<button class="chip ${sel==='tc'?'on':''}" data-m="mmA" data-v="2">Clean up a clue</button></div>`:''}</div>
+     <button class="big" data-m="mmGo" ${sel?'':'disabled'}>Lock in action</button>`;
+    return `<div class="kick">Round ${st.r+1} of 3</div><ul class="mmclues">${notes(st.r)}</ul>${acts}${card}`}
+  if(st.ph==='talk')return `<div class="kick">Round ${st.r+1} of 3: discuss</div><p>Here's what you learned. Share it, hide it, or bend it. Question each other out loud.</p><ul class="mmclues">${notes(st.r)}</ul>${card}${isHost?`<button class="big" data-m="cont">${st.r>=2?'Time for the final vote':'Next round'}</button>`:'<p class="note">The host moves to the next round.</p>'}`;
+  if(st.ph==='vote'){const mine=curIn(st);if(mine&&mine.s===st.step&&mine.v!=null){const w=st.seats.map((_,k)=>k).filter(k=>!(st.vd&&st.vd[k]));return `<p class="news">Vote in.${w.length?' Waiting for: '+w.map(nm).join(', '):''}</p>${card}`}
+    const labs=[...st.secs].sort((a,b)=>MM_SX[a][2].localeCompare(MM_SX[b][2]));
+    return `<div class="kick">1. Who is the killer?</div><div class="cpacts">${st.seats.map((_,j)=>j===me?'':`<button class="cpact ${ui.mmV===j?'on':''}" data-m="mmV" data-v="${j}"><b>${nm(j)}</b><small>${st.chars[j]} · ${mmItem(st,j)}</small></button>`).join('')}</div>
+     <div class="kick">2. Guess one secret (optional)</div><p class="note">Pick a player, then the secret you think is theirs. ${st.goal[me][0]==='expose'?'<b>Your goal depends on this!</b>':'+1 if you\'re right.'}</p>
+     <div class="chips">${st.seats.map((_,j)=>j===me?'':`<button class="chip ${ui.mmGP===j?'on':''}" data-m="mmGP" data-v="${j}">${nm(j)}</button>`).join('')}</div>
+     ${ui.mmGP!=null?`<div class="chips mmsecs">${labs.map(i=>`<button class="chip ${ui.mmGS===i?'on':''}" data-m="mmGS" data-v="${i}">${MM_SX[i][2]}</button>`).join('')}</div>`:''}
+     <button class="big" data-m="mmGo2" ${ui.mmV!=null?'':'disabled'}>Lock in my vote</button>${card}`}
   return ''},
- click(a,v){if(a==='mmV')return {v}}};
+ click(a,v,st){const ui=MP.ui;
+  if(a==='mmA'){ui.mmA=v===1?'h':v===2?'tc':v>=300?'tp'+(v-300):v>=200?'n'+(v-200):'s'+(v-100);return 'render'}
+  if(a==='mmGo')return ui.mmA?{ac:ui.mmA}:null;
+  if(a==='mmV'){ui.mmV=v;return 'render'}if(a==='mmGP'){ui.mmGP=ui.mmGP===v?null:v;ui.mmGS=null;return 'render'}if(a==='mmGS'){ui.mmGS=v;return 'render'}
+  if(a==='mmGo2')return ui.mmV!=null?{v:ui.mmV,g:ui.mmGP!=null&&ui.mmGS!=null?[ui.mmGP,ui.mmGS]:null}:null}};
 /* ===== Survive the Internet ===== */
 function siDer(n){let p;do{p=shuffle([...Array(n).keys()])}while(p.some((x,i)=>x===i));return p}
 const siClean=(v,m)=>String(v||'').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2064\ufeff]/g,'').replace(/\s+/g,' ').trim().slice(0,m);
@@ -2703,30 +2814,102 @@ GM.cn={name:'Codenames',min:2,max:20,auto:[],lobbyNote:'4+ players: seat 1 is th
     if(st.w.some(i=>CN_WORDS[i].toLowerCase()===w.toLowerCase())){if(e)e.textContent="That word is on the board.";return null}return {c:{w,n:MP.ui.cn??1}}}
   if(a==='cnG'){if(MP.ui.sstep!==st.step||MP.ui.sel!==v){MP.ui.sstep=st.step;MP.ui.sel=v;return 'render'}MP.ui.sel=null;return {g:v}}
   if(a==='cnEnd')return {e:1}}};
-GM.tr={name:'Two Rooms and a Boom',min:6,max:30,after:'lead',auto:[],lobbyNote:'Rooms are assigned on each card. Extra roles come from the setup screen.',
- start(st,n){const {ro,room}=trSetup(n);Object.assign(st,{ro:ro.join(''),room,r:0,end:0,win:null});return 'roles'},
- tick(c){const {st,inOf,next,n}=c;
-  if(st.ph==='run'&&Date.now()>=st.end)next('swap');
-  if(st.ph==='final')for(let k=0;k<n;k++){const x=inOf(k);if(x&&(x.w==='red'||x.w==='blue')){st.win=x.w;next('end');break}}},
+GM.tr={name:'Two Rooms and a Boom',min:6,max:30,after:'elect',auto:[],lobbyNote:'Split into two real rooms (the room is on your card). The app runs leader votes, shares, hostages and the final reveal.',
+ start(st,n){const {ro,room}=trSetup(n,false,true);Object.assign(st,{ro:ro.join(''),room,r:0,end:0,win:null,lead:[-1,-1],req:[],sh:[],rv:[],ag:[],qn:{},hp:null,mv:[],why:''});return 'roles'},
+ inRoom(st,k){return st.room[k]},
+ tick(c){const {st,inOf,next,n,same}=c,now=Date.now();let ch=false;
+  if(st.ph==='elect'){const v=[];for(let k=0;k<n;k++){const x=inOf(k);v[k]=x&&Number.isInteger(x.ld)&&x.ld>=0&&x.ld<n&&st.room[x.ld]===st.room[k]?x.ld:null}
+    const vd=v.map(x=>x==null?0:1);if(!same(vd,st.vd)){st.vd=vd;c.changed()}
+    if(v.every(x=>x!=null)){for(const R of [0,1]){const cnt={};v.forEach((x,k)=>{if(st.room[k]===R)cnt[x]=(cnt[x]||0)+1});const mx=Math.max(0,...Object.values(cnt)),top=Object.keys(cnt).filter(j=>cnt[j]===mx).map(Number);st.lead[R]=top.length?pick(top):st.room.indexOf(R)}
+      st.end=now+trPlan(n).mins[0]*60000;return next('run')}}
+  if(st.ph==='run'){
+    for(let k=0;k<n;k++){const x=inOf(k);if(!x)continue;
+      if(Array.isArray(x.q)&&x.q[2]!==st.qn['q'+k]){st.qn['q'+k]=x.q[2];const [t,ty]=x.q;if(Number.isInteger(t)&&t>=0&&t<n&&t!==k&&st.room[t]===st.room[k]&&(ty===1||ty===2)&&!(ty===2&&trShy(st,k))){st.req=st.req.filter(q=>q[0]!==k);st.req.push([k,t,ty,x.q[2]]);ch=true}}
+      if(Array.isArray(x.ok)&&x.ok[1]!==st.qn['o'+k]){st.qn['o'+k]=x.ok[1];const i=st.req.findIndex(q=>q[0]===x.ok[0]&&q[1]===k&&q[3]===x.ok[1]);if(i>=0){const q=st.req.splice(i,1)[0];if(st.room[q[0]]===st.room[k])st.sh.push([q[0],k,q[2],st.r]);ch=true}}
+      if(Array.isArray(x.no)&&x.no[1]!==st.qn['n'+k]){st.qn['n'+k]=x.no[1];const i=st.req.findIndex(q=>q[0]===x.no[0]&&q[1]===k&&q[3]===x.no[1]);if(i>=0){st.req.splice(i,1);ch=true}}
+      if(Number.isInteger(x.fc)&&TRR[st.ro[k]].ag&&!st.ag.includes(k)&&x.fc!==k&&x.fc>=0&&x.fc<n&&st.room[x.fc]===st.room[k]){st.ag.push(k);st.sh.push([k,x.fc,3,st.r]);ch=true}
+      if(x.rv===1&&!st.rv.includes(k)){st.rv.push(k);ch=true}}
+    /* replace a leader: a majority of the room points at the same person */
+    for(const R of [0,1]){const mem=[...Array(n).keys()].filter(k=>st.room[k]===R),cnt={};mem.forEach(k=>{const x=inOf(k);if(x&&Number.isInteger(x.us)&&st.room[x.us]===R&&x.us!==st.lead[R])cnt[x.us]=(cnt[x.us]||0)+1});
+      for(const j in cnt)if(cnt[j]*2>mem.length){st.lead[R]=+j;st.mv=[...(st.mv||[]),'u'+R+'.'+j].slice(-6);ch=true;break}}
+    st.req=st.req.filter(q=>st.room[q[0]]===st.room[q[1]]).slice(-24);if(st.sh.length>80)st.sh=st.sh.slice(-80);
+    if(ch)c.changed();
+    if(now>=st.end){st.req=[];st.hp=[null,null];return next('pick')}}
+  if(st.ph==='pick'){const h=trPlan(n).hos[st.r];for(const R of [0,1]){const L=st.lead[R],x=inOf(L);if(st.hp[R]==null&&st.room.filter(z=>z===R).length<=1){st.hp[R]=[];c.changed();continue}if(st.hp[R]==null&&x&&Array.isArray(x.h)){const ids=[...new Set(x.h)].filter(j=>Number.isInteger(j)&&st.room[j]===R&&j!==L);if(ids.length===Math.min(h,st.room.filter(r=>r===R).length-1)){st.hp[R]=ids;c.changed()}}}
+    if(st.hp[0]&&st.hp[1]){st.hp.forEach((ids,R)=>ids.forEach(j=>st.room[j]=1-R));st.sw=[...(st.sw||[]),st.hp.map(a=>a.join('.')).join('|')];return next('swap')}}
+  if(st.ph==='gamble'){const g=st.ro.indexOf('G'),x=inOf(g);if(x&&(x.g===1||x.g===2)){st.gb=x.g;this.finish(st,n);return next('end')}}},
+ finish(st,n){const P=st.ro.indexOf('P'),B=st.ro.indexOf('B'),D=st.ro.indexOf('D'),E=st.ro.indexOf('E');
+  const cs=(a,b)=>st.sh.some(s=>s[2]>=2&&((s[0]===a&&s[1]===b)||(s[0]===b&&s[1]===a)));
+  const dOK=D<0||cs(D,P),eOK=E<0||cs(E,B),same=st.room[P]===st.room[B];
+  if(!dOK&&!eOK){st.win='none';st.why='The Doctor never treated the President and the Engineer never armed the bomb. Nobody wins.'}
+  else if(!dOK){st.win='red';st.why='The Doctor never card-shared with the President, so the President didn\'t survive.'}
+  else if(!eOK){st.win='blue';st.why='The Engineer never card-shared with the Bomber, so the bomb was a dud.'}
+  else{st.win=same?'red':'blue';st.why=same?`The Bomber ended in Room ${st.room[B]+1} with the President. BOOM.`:`The President (Room ${st.room[P]+1}) is safe from the Bomber (Room ${st.room[B]+1}).`}},
  cont(st,n,next){const pl=trPlan(n);
-  if(st.ph==='lead'){st.end=Date.now()+pl.mins[st.r]*60000;next('run')}
-  else if(st.ph==='run')next('swap');
-  else if(st.ph==='swap'){if(st.r>=pl.mins.length-1)return next('final');st.r++;st.end=Date.now()+pl.mins[st.r]*60000;next('run')}},
- bot(){return null},
- spoil(st){return st.seats.map((x,j)=>`<dt>${esc(x[1])}</dt><dd>${TRR[st.ro[j]].name}</dd>`).join('')},
+  if(st.ph==='run'){st.end=Date.now();return}
+  if(st.ph==='pick'){for(const R of [0,1])if(!st.hp[R]){const L=st.lead[R],h=Math.min(pl.hos[st.r],st.room.filter(r=>r===R).length-1);st.hp[R]=shuffle([...Array(n).keys()].filter(j=>st.room[j]===R&&j!==L)).slice(0,h)}return}
+  if(st.ph==='swap'){if(st.r>=pl.mins.length-1){if(st.ro.includes('G'))return next('gamble');this.finish(st,n);return next('end')}st.r++;st.end=Date.now()+pl.mins[st.r]*60000;next('run')}},
+ bot(st,k){const n=st.seats.length,mem=[...Array(n).keys()].filter(j=>st.room[j]===st.room[k]&&j!==k);
+  if(st.ph==='elect')return {ld:Math.random()<.5?k:pick(mem)};
+  if(st.ph==='run'){const o={};const inc=st.req.find(q=>q[1]===k);if(inc)o.ok=[inc[0],inc[3]];if(mem.length&&Math.random()<.3)o.q=[pick(mem),Math.random()<.5?1:2,rnd(1e6)];return Object.keys(o).length?o:null}
+  if(st.ph==='pick'&&st.lead.includes(k)){const R=st.room[k];return {h:shuffle(mem).slice(0,Math.min(trPlan(n).hos[st.r],mem.length))}}
+  if(st.ph==='gamble'&&st.ro[k]==='G')return {g:1+rnd(2)};return null},
+ spoil(st){return st.seats.map((x,j)=>`<dt>${esc(x[1])}</dt><dd>${TRR[st.ro[j]].name} · Room ${st.room[j]+1}</dd>`).join('')},
  roleCard(st,me){return me>=0&&st.ro?trCardHTML(st.ro[me],st.room[me]):''},
- head(st,n){const pl=trPlan(n),r=st.r;return `<div class="trrounds">${pl.mins.map((m,i)=>`<span class="${i<r||(i===r&&['swap','final','end'].includes(st.ph))?'done':i===r&&st.ph!=='roles'?'cur':''}">R${i+1} · ${m} min · ${pl.hos[i]}</span>`).join('')}</div>`},
- body(st,n,x){const {me,isHost,cont}=x,pl=trPlan(n),r=st.r,last=r>=pl.mins.length-1;
-  const sh=me>=0&&st.ro?(MP.ui.trs?`<div class="trfull ${MP.ui.trs==='color'?TRR[st.ro[me]].team:''}">${MP.ui.trs==='color'?`<div class="trcolor ${TRR[st.ro[me]].team}"><b>${TRR[st.ro[me]].team==='grey'?'GREY':TRR[st.ro[me]].team.toUpperCase()}</b></div>`:trCardHTML(st.ro[me],null)}<button class="big" data-m="trShare" data-v="0">Done sharing</button></div>`:
-    `<div class="trbtns"><button class="ghost" data-m="trShare" data-v="1">Color share</button><button class="ghost" data-m="trShare" data-v="2">Card share</button></div>`):'';
+ head(st,n,x){const pl=trPlan(n),r=st.r;const rooms=[0,1].map(R=>`<div class="trroom ${me1(st,x)===R?'mine':''}"><b>Room ${R+1}</b>${[...Array(n).keys()].filter(j=>st.room[j]===R).map(j=>`<span class="${st.lead[R]===j?'ld':''}">${st.lead[R]===j?'👑 ':''}${x.nm(j)}${st.rv.includes(j)?` <i style="color:${TRCOL[TRR[st.ro[j]].team]}">(${TRR[st.ro[j]].name})</i>`:''}</span>`).join('')}</div>`).join('');
+  return `<div class="trrounds">${pl.mins.map((m,i)=>`<span class="${i<r||(i===r&&['swap','gamble','end'].includes(st.ph))?'done':i===r&&!['roles','elect'].includes(st.ph)?'cur':''}">R${i+1} · ${m} min · ${pl.hos[i]}</span>`).join('')}</div>${st.ph!=='roles'?`<div class="trrooms">${rooms}</div>`:''}`},
+ body(st,n,x){const {me,isHost,nm}=x,pl=trPlan(n),r=st.r,ui=MP.ui;if(me<0)return '';const R=st.room[me],mem=[...Array(n).keys()].filter(j=>st.room[j]===R&&j!==me),role=st.ro[me],T=TRR[role];
+  if(ui.trstep!==st.step){ui.trstep=st.step;ui.trH=[]}
+  const ci=curIn(st),base=()=>{const b=ci&&ci.s===st.step?{...ci}:{};delete b.s;return b};
+  const job=`<div class="trjob ${T.team}"><small>Your job right now · ${T.name}</small>${trJob(st,me)}</div>`;
+  const dossier=trDossier(st,me,nm);
+  const log=st.sh.length?`<details class="brld"><summary>Share log (${st.sh.length})</summary>${st.sh.slice().reverse().map(s=>`<p class="note" style="margin:2px 0">R${s[3]+1}: ${nm(s[0])} ${s[2]===3?'forced a card share with':'⇄'} ${nm(s[1])} · ${s[2]===1?'color':'card'}</p>`).join('')}</details>`:'';
   const hostBtn=t=>isHost?`<button class="big" data-m="cont">${t}</button>`:'<p class="note">The host starts the next step.</p>';
-  if(st.ph==='lead')return `<div class="kick">Round ${r+1}</div><p>${r===0?'Go to the room on your card. ':''}Each room picks a leader (point on 3).</p>${hostBtn(`Start round ${r+1} (${pl.mins[r]} min)`)}${sh}`;
-  if(st.ph==='run')return `<div class="kick">Round ${r+1} · ${pl.hos[r]} hostage${pl.hos[r]>1?'s':''} at the end</div><div class="trtime" id="trT">${trFmt(st.end-hostNow())}</div>${sh}${isHost?'<button class="ghost" data-m="cont">End round now</button>':''}`;
-  if(st.ph==='swap')return `<div class="trtime up" data-ak="tu${typeof st!=='undefined'&&st&&st.r!=null?st.r:B.r}">Time's up!</div><p style="font-size:18px">Each leader sends <b>${pl.hos[r]} hostage${pl.hos[r]>1?'s':''}</b> to the other room.</p>${hostBtn(last?'Go to the reveal':`Start round ${r+2} (${pl.mins[r+1]} min)`)}${sh}`;
-  if(st.ph==='final')return `<div class="kick">The reveal</div><p>${st.ro.includes('G')?'<b>Gambler:</b> say which team you think won before anyone reveals. ':''}${st.ro.includes('D')?'<b>Doctor &amp; Engineer:</b> if you never card shared with your President / Bomber, your team loses. ':''}Everyone shows their card. Then anyone taps the result:</p><button class="big" style="background:${TRCOL.red}" data-m="trWin" data-v="1">Bomber is in the President's room: Red wins</button><button class="big" style="background:${TRCOL.blue}" data-m="trWin" data-v="2">Different rooms: Blue wins</button>${sh}`;
-  if(st.ph==='end')return `<div class="first" style="color:${TRCOL[st.win]||'inherit'}">${st.win==='red'?'Red wins!':'Blue wins!'}</div><div class="trall">${st.seats.map((s2,j)=>`<span class="pill" style="border-color:${TRCOL[TRR[st.ro[j]].team]};color:${TRCOL[TRR[st.ro[j]].team]}">${esc(s2[1])}: ${TRR[st.ro[j]].name}</span>`).join('')}</div>`+(isHost?'<button class="big" data-m="again">Back to the lobby</button>':'<p class="note">The host can start another game.</p>');
+  if(st.ph==='elect'){const mine=ci&&ci.s===st.step&&ci.ld!=null;return `<div class="kick">Round 1 · Room ${R+1}: elect a leader</div><p>Go to Room ${R+1}. The leader picks who gets sent away as a hostage each round, so choose someone you trust (or yourself).</p>${job}<div class="chips">${[me,...mem].map(j=>`<button class="chip ${mine&&ci.ld===j?'on':''}" data-m="trL" data-v="${j}">${j===me?'Me':nm(j)}</button>`).join('')}</div>${mine?'<p class="news">Vote in. Waiting for the others.</p>':''}`}
+  if(st.ph==='run'){const inc=st.req.filter(q=>q[1]===me),out=st.req.find(q=>q[0]===me),isL=st.lead[R]===me;
+    const rows=mem.map(j=>{const known=trKnow(st,me,j);return `<div class="trrow"><span><b>${nm(j)}</b>${st.lead[R]===j?' 👑':''}${known?`<small style="color:${TRCOL[known.team]}">${known.txt.replace(' · ','')}</small>`:''}</span><span class="trrb"><button class="chip" data-m="trQ" data-v="${j*10+1}" ${out&&out[1]===j?'disabled':''}>Color</button><button class="chip" data-m="trQ" data-v="${j*10+2}" ${trShy(st,me)||(out&&out[1]===j)?'disabled':''}>Card</button>${T.ag&&!st.ag.includes(me)?`<button class="chip trforce" data-m="trF" data-v="${j}">Force</button>`:''}${st.lead[R]!==j?`<button class="chip ${ci&&ci.s===st.step&&ci.us===j?'on':''}" data-m="trU" data-v="${j}">👑?</button>`:''}</span></div>`}).join('');
+    return `<div class="kick">Round ${r+1} · Room ${R+1}${isL?' · you lead':''}</div><div class="trtime" id="trT">${trFmt(st.end-hostNow())}</div>${job}
+     ${inc.map(q=>`<div class="trinc" data-ak="ti${q[0]}_${q[3]}"><b>${nm(q[0])}</b> wants to ${q[2]===1?'color':'card'} share with you.<div class="trbtns"><button class="big" data-m="trOk" data-v="${q[0]}">Share</button><button class="ghost" data-m="trNo" data-v="${q[0]}">No</button></div></div>`).join('')}
+     ${out?`<p class="note">Waiting for ${nm(out[1])} to accept your ${out[2]===1?'color':'card'} share…</p>`:''}
+     <div class="kick" style="margin-top:10px">People in your room</div><p class="note" style="margin:0 0 4px">Color/Card: ask to share (both of you see each other). 👑?: vote to make them leader (a majority of the room replaces the leader).</p>${rows||'<p class="note">Nobody else is here.</p>'}
+     ${!st.rv.includes(me)?`<button class="ghost" data-m="trRv">Reveal my card to everyone (once)</button>`:''}${dossier}${log}${isHost?'<button class="ghost" data-m="cont">End round now</button>':''}`}
+  if(st.ph==='pick'){const L=st.lead[R],h=Math.min(pl.hos[r],st.room.filter(z=>z===R).length-1);
+    if(L!==me)return `<div class="trtime up" data-ak="tu${r}">Time's up!</div><p style="font-size:18px">${nm(L)} is choosing ${h} hostage${h>1?'s':''} to send to the other room. Make your case!</p>${job}${dossier}${isHost?`<button class="ghost" data-m="cont">Pick randomly for leaders who haven't chosen</button>`:''}`;
+    if(st.hp[R])return `<p class="news">Hostages chosen. Waiting for the other leader.</p>${isHost?`<button class="ghost" data-m="cont">Pick randomly for the other leader</button>`:''}`;
+    const cnt={blue:0,red:0,grey:0};st.room.forEach((z,j)=>{if(z===R)cnt[TRR[st.ro[j]].team]++});
+    return `<div class="trtime up" data-ak="tu${r}">Time's up!</div><div class="trintel" data-ak="tin${r}"><small>Leader's intel · secret</small>Your room right now: <b style="color:${TRCOL.blue}">${cnt.blue} Blue</b> · <b style="color:${TRCOL.red}">${cnt.red} Red</b>${cnt.grey?` · <b>${cnt.grey} Grey</b>`:''}</div>
+     <div class="kick">Pick ${h} hostage${h>1?'s':''} to send to Room ${2-R}</div><div class="chips">${mem.map(j=>`<button class="chip ${ui.trH.includes(j)?'on':''}" data-m="trH" data-v="${j}">${nm(j)}</button>`).join('')}</div><button class="big" data-m="trHgo" ${ui.trH.length===h?'':'disabled'}>Send them</button>${dossier}`}
+  if(st.ph==='swap'){const last=r>=pl.mins.length-1,ids=st.hp||[[],[]];return `<div class="kick">Hostages swapped</div><p>Room 1 sent <b>${ids[0].map(nm).join(', ')||'nobody'}</b> · Room 2 sent <b>${ids[1].map(nm).join(', ')||'nobody'}</b>.</p>${st.room[me]!==R?'':''}<p>You are now in <b>Room ${st.room[me]+1}</b>.${ids.flat().includes(me)?' Walk over now!':''}</p>${job}${hostBtn(last?'Go to the reveal':`Start round ${r+2} (${pl.mins[r+1]} min)`)}`}
+  if(st.ph==='gamble'){const g=st.ro.indexOf('G');return g===me?`<div class="kick">Gambler: call it before the reveal</div><div class="trbtns"><button class="big" style="background:${TRCOL.red}" data-m="trG" data-v="1">Red won</button><button class="big" style="background:${TRCOL.blue}" data-m="trG" data-v="2">Blue won</button></div>`:`<p class="news">The Gambler is guessing who won…</p>`}
+  if(st.ph==='end'){const W=st.win;return `<div class="first" style="color:${TRCOL[W]||'inherit'}">${W==='red'?'Red wins!':W==='blue'?'Blue wins!':'Nobody wins!'}</div><p>${esc(st.why)}</p>${st.gb?`<p>The Gambler guessed ${st.gb===1?'Red':'Blue'}: ${(st.gb===1?'red':'blue')===W?'right, they win too!':'wrong.'}</p>`:''}<div class="trall">${st.seats.map((s2,j)=>`<span class="pill" style="border-color:${TRCOL[TRR[st.ro[j]].team]};color:${TRCOL[TRR[st.ro[j]].team]}">${esc(s2[1])}: ${TRR[st.ro[j]].name} · R${st.room[j]+1}</span>`).join('')}</div>${log}`+(isHost?'<button class="big" data-m="again">Back to the lobby</button>':'<p class="note">The host can start another game.</p>')}
   return ''},
- click(a,v,st){if(a==='trShare'){MP.ui.trs=v===1?'color':v===2?'card':null;return 'render'}if(a==='trWin')return {w:v===1?'red':'blue'}}};
+ click(a,v,st){const ui=MP.ui,ci=curIn(st),b=ci&&ci.s===st.step?{...ci}:{};delete b.s;const n=st.seats.length;
+  if(a==='trL')return {ld:v};
+  if(a==='trQ')return {...b,q:[Math.floor(v/10),v%10,rnd(1e9)]};
+  if(a==='trOk'){const q=st.req.find(z=>z[0]===v&&z[1]===trMe(st));return q?{...b,ok:[v,q[3]]}:null}
+  if(a==='trNo'){const q=st.req.find(z=>z[0]===v&&z[1]===trMe(st));return q?{...b,no:[v,q[3]]}:null}
+  if(a==='trF')return {...b,fc:v};if(a==='trU')return {...b,us:b.us===v?null:v};if(a==='trRv')return {...b,rv:1};
+  if(a==='trH'){const i=ui.trH.indexOf(v);if(i>=0)ui.trH.splice(i,1);else ui.trH.push(v);return 'render'}
+  if(a==='trHgo')return {h:[...ui.trH]};if(a==='trG')return {g:v};
+  if(a==='trShare'){MP.ui.trs=v===1?'color':v===2?'card':null;return 'render'}}};
+function me1(st,x){return x&&x.me>=0?st.room[x.me]:-1}
+function trMe(st){return MP.proxy!=null&&MP.proxyOpen?MP.proxy:st.seats.findIndex(s=>s[0]===MP.id)}
+const trShy=(st,k)=>TRR[st.ro[k]].shy;
+/* what k has learned about j from the share log (spies show the wrong color on color shares) */
+function trKnow(st,k,j){let best=null;for(const s of st.sh){const other=s[0]===k?s[1]:s[1]===k?s[0]:-1;if(other!==j)continue;const R=TRR[st.ro[j]];
+    if(s[2]>=2)return {team:R.team,txt:` · card: ${R.name}`};const t=R.spy?(R.team==='blue'?'red':'blue'):R.team;best={team:t,txt:` · color: ${t}`}}
+  if(st.rv.includes(j)){const R=TRR[st.ro[j]];return {team:R.team,txt:` · revealed: ${R.name}`}}return best}
+function trDossier(st,me,nm){const n=st.seats.length,rows=[...Array(n).keys()].filter(j=>j!==me).map(j=>[j,trKnow(st,me,j)]).filter(z=>z[1]);
+  return rows.length?`<details class="brld" open><summary>My dossier (${rows.length})</summary>${rows.map(([j,k])=>`<p style="margin:2px 0"><b>${nm(j)}</b> <span style="color:${TRCOL[k.team]}">${k.txt.replace(' · ','')}</span> · Room ${st.room[j]+1}</p>`).join('')}</details>`:''}
+function trJob(st,me){const role=st.ro[me],P=st.ro.indexOf('P'),B=st.ro.indexOf('B'),D=st.ro.indexOf('D'),E=st.ro.indexOf('E'),last=st.r>=trPlan(st.seats.length).mins.length-1;
+  const cs=(a,b)=>st.sh.some(s=>s[2]>=2&&((s[0]===a&&s[1]===b)||(s[0]===b&&s[1]===a)));const T=TRR[role];
+  if(role==='P')return `Stay away from the Bomber. Find Blue players you can trust (card shares are proof) and make sure your room's leader won't send you over.${D>=0?(cs(me,D)?' ✓ The Doctor has treated you.':' <b>You must card share with the Doctor before the end.</b>'):''}`;
+  if(role==='B')return `Get into the President's room. Find out where they are (dossier, reveals, room counts) and get your leader to send you over, or bring them to you.${E>=0?(cs(me,E)?' ✓ Your bomb is armed.':' <b>You must card share with the Engineer before the end.</b>'):''}`;
+  if(role==='D')return cs(me,P)?'✓ You treated the President. Now help keep them away from the Bomber.':'<b>Card share with the President before the end</b>, or Blue loses. They may be in the other room: get one of you sent over.';
+  if(role==='E')return cs(me,B)?'✓ The bomb is armed. Now help the Bomber reach the President.':'<b>Card share with the Bomber before the end</b>, or the bomb is a dud. They may be in the other room.';
+  if(role==='G')return 'You win if you correctly call the winning team at the end. Gather intel from both sides.';
+  const extra=T.spy?' You are a <b>Spy</b>: your color share shows the other team\'s color. Use it to get trusted by them.':T.ag?' You are an <b>Agent</b>: once per game, Force someone in your room to card share.':T.shy?' You are <b>Shy</b>: you can only color share.':'';
+  return (T.team==='blue'?'Find the President and keep them away from the Bomber. Get a Blue leader elected in your room, and send suspected Reds (or the Bomber) away.':'Find the President and the Bomber. Get a Red leader in charge so hostages bring the Bomber and President together.')+extra+(last?' <b>Last round!</b>':'')}
 
 /* ===== public tracker (who is doing what) + office screens ===== */
 const SKULLI=`<svg viewBox="0 0 40 40" aria-hidden="true">${SKULL}</svg>`;
