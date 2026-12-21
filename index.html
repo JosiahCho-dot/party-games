@@ -477,7 +477,8 @@ button.mcard:disabled{opacity:.35}
 .games button.gtile{position:relative;overflow:hidden;padding:0;display:flex;align-items:flex-end;min-height:72px;background:var(--c2);color:#fff;border-color:var(--line);text-align:left;transition:transform .15s,box-shadow .15s}
 .games button.gtile svg{position:absolute;inset:0;width:100%;height:100%;opacity:.85;transition:transform .4s}
 .games button.gtile span{position:relative;display:block;width:100%;padding:16px 6px 5px;background:linear-gradient(transparent,rgba(0,0,0,.78) 55%);font-size:13px;line-height:1.1;text-shadow:0 1px 2px #000}
-.games button.gtile:hover svg{transform:scale(1.08)}.games button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+@media(hover:hover){.games button.gtile:hover svg{transform:scale(1.08)}}
+.gtile svg *,.backart svg *,.strip svg *{animation:none!important}.games button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
 .games button.gtile[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:2px;transform:translateY(-2px);background:var(--c2);color:#fff}.games button.gtile[aria-pressed=true] svg{opacity:1}
 .cover{position:relative;border:4px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:6px 6px 0 var(--line);margin:0 0 16px;aspect-ratio:16/7;background:var(--c2);animation:covIn .45s cubic-bezier(.2,1.2,.4,1)}
 .cover svg{position:absolute;inset:0;width:100%;height:100%}
@@ -505,13 +506,103 @@ body[data-gt] .kick{color:var(--c1);font-weight:900;letter-spacing:.02em}
 .first{animation:winPop .6s cubic-bezier(.2,1.6,.4,1) both;text-shadow:0 3px 0 color-mix(in srgb,var(--line) 15%,transparent)}@keyframes winPop{0%{opacity:0;transform:scale(.5) rotate(-4deg)}100%{opacity:1;transform:none}}
 .stage .card{animation:dealIn .45s cubic-bezier(.2,1.2,.4,1)}@keyframes dealIn{from{opacity:0;transform:translateX(40px) rotate(4deg)}to{opacity:1}}
 .pill,.chip{transition:transform .12s}.chip:active{transform:scale(.95)}
-.trcard,.mmcard,.pbcard,.cpcard,.sipost,.cnw.rv,.mbbox.open{animation:popIn .35s cubic-bezier(.2,1.4,.4,1) both}@keyframes popIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.trfull .trcard,.trpeek .trcard{animation:popIn .35s cubic-bezier(.2,1.4,.4,1) both}@keyframes popIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:cfall 2.4s cubic-bezier(.2,.6,.4,1) forwards}@keyframes cfall{to{transform:translateY(110vh) rotate(720deg);opacity:.6}}
-@media(prefers-reduced-motion:reduce){.fl,.fl2,.cover *,.panel,.first,.stage .card,.trcard,.mmcard,.pbcard,.cpcard,.sipost,.cnw.rv,.mbbox.open,.cover,.games button.gtile svg{animation:none!important;transition:none!important}.confetti{display:none}}
+@media(prefers-reduced-motion:reduce){.akin,.akin *,.trtime.hurry,.fl,.fl2,.cover *,.panel,.first,.stage .card,.trcard,.cover,.games button.gtile svg{animation:none!important;transition:none!important}.confetti{display:none}}
 .backart{width:calc(100% + 16px);margin:-14px -8px 14px;aspect-ratio:16/7;border-radius:20px;overflow:hidden;border:3px solid rgba(255,255,255,.35);box-shadow:0 6px 18px rgba(0,0,0,.3);flex:none}.backart:empty{display:none}.backart svg{display:block;width:100%;height:100%}
 .strip{position:relative;display:block;width:100%;align-self:stretch;height:78px;border:4px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:5px 5px 0 var(--line);margin-bottom:14px;animation:covIn .4s ease}.strip:empty{display:none}.strip svg{position:absolute;inset:0;width:100%;height:100%}
 .strip b{position:absolute;left:12px;bottom:8px;color:#fff;font-size:22px;font-weight:900;text-shadow:0 2px 4px #000,0 0 12px rgba(0,0,0,.6)}
 .games button em{display:block;font-style:normal;font-size:11px;font-weight:700;opacity:.8;margin-top:2px}
+
+/* ===== in-game animations (play once per event) ===== */
+@keyframes slam{0%{transform:scale(2.2) translateY(-30px) rotate(-8deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes stampIn{0%{transform:scale(3) rotate(-18deg);opacity:0}70%{transform:scale(.92) rotate(-4deg);opacity:1}100%{transform:rotate(-4deg);opacity:1}}
+@keyframes flipIn{0%{transform:perspective(500px) rotateY(90deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes bump{0%,100%{transform:none}35%{transform:scale(1.55)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes dropIn{0%{transform:translateY(-70px);opacity:0}70%{transform:translateY(4px);opacity:1}100%{transform:none;opacity:1}}
+@keyframes lidPop{0%{transform:none}100%{transform:translateY(-14px) rotate(-12deg)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes glowIn{0%{box-shadow:0 0 0 0 #f4c400}40%{box-shadow:0 0 0 10px #f4c40055}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes alarm{0%,100%{filter:none;transform:none}25%,75%{filter:brightness(1.35);transform:scale(1.03)}50%{filter:brightness(.8)}}
+@keyframes ledPop{0%{transform:scale(2.6)}100%{transform:none}}
+@keyframes widen{from{transform:scaleX(0);opacity:0}to{transform:none;opacity:1}}
+@keyframes hurry{50%{transform:scale(1.07)}}
+.pslot.akin{animation:slam .6s cubic-bezier(.2,1.4,.4,1)  backwards}
+.stamp.akin{animation:stampIn .55s cubic-bezier(.2,1.5,.4,1)  backwards}
+.pols.akin .mcard{animation:flipIn .5s  backwards}.pols.akin .mcard:nth-child(2){animation-delay:.35s}.pols.akin .mcard:nth-child(3){animation-delay:.7s}.pols.akin .mcard:nth-child(4){animation-delay:1.05s}.pols.akin .mcard:nth-child(5){animation-delay:1.4s}
+.banner.akin{animation:widen .5s  backwards;animation-delay:var(--d,0s)}
+.quest.akin{animation:popIn .55s cubic-bezier(.2,1.6,.4,1)  backwards}
+.cnw.akin{animation:flipIn .45s  backwards}
+.cpc.akin,.cpcard.akin{animation:flipIn .5s  backwards}.cpcoin.akin{animation:bump .5s}
+.cplog p.akin,.cpclaim.akin{animation:slideIn .4s  backwards}
+.mbbox.akin:not(.open){animation:dropIn .6s cubic-bezier(.2,1.4,.4,1)  backwards}
+.mbbox.open.akin .mblid{animation:lidPop .6s  backwards}.mbbox.open.trap.akin{animation:shake .5s .35s}.mbbox.open.treasure.akin .mbbody b,.mbbox.open.thief.akin .mbbody b{animation:bump .6s .4s}
+.mbpriv.akin{animation:glowIn 1.2s}
+.pbalarm.akin{animation:alarm .5s 3}
+.pbans div.akin,.siwrap.akin,.mmclues li.akin{animation:slideIn .45s  backwards;animation-delay:var(--d,0s)}
+.mmstory.akin{animation:popIn .6s  backwards}
+.trtime.up.akin{animation:shake .6s}.trtime.hurry{color:#d63a2f;animation:hurry 1s ease-in-out infinite}
+.sled.ok.akin{animation:ledPop .6s}
+.ttsw{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:8px}.tth{font-weight:800;font-size:13px;margin-right:2px}
+.cptres{font-weight:800;margin-bottom:6px}.cpfac{font-size:11px;font-weight:800;border-radius:99px;padding:1px 7px;color:#fff}.cpfac.f0{background:#2b4f7a}.cpfac.f1{background:#b5651d}.cpfac.akin{animation:bump .5s}
+.cD,.cpc.cD{background:#7b3fa0}.cI,.cpc.cI{background:#8a6d1e}.cpact.cI{color:#fff;border-color:transparent}
+.pbtop{display:flex;justify-content:space-between;align-items:center;font-weight:800}.pbclock{font-family:'Share Tech Mono',ui-monospace,monospace;font-size:22px;background:#0a1220;color:#7f9bff;border-radius:8px;padding:2px 10px}.pbclock.hurry{color:#ff4a3a;animation:hurry 1s infinite}
+.pbbtns .cap{background:var(--ink);color:var(--card)}
+.pbtypes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:6px 0 10px}.pbtype{text-align:left;padding:10px;border-radius:10px}.pbtype b{display:block}.pbtype small{font-size:12px;opacity:.8}.pbtype.on{background:var(--ink);color:var(--card)}
+.pbhack{border:2px dashed #5ad16a;border-radius:12px;padding:10px;margin-top:8px;background:#0f2a18;color:#dfffe6}.pbhack p{margin:4px 0 8px}
+.pbpad{border:3px solid var(--line);border-radius:14px;background:#fff;touch-action:none;margin:6px 0;aspect-ratio:1;max-width:340px;margin-inline:auto}.pbsvg{display:block;width:100%;height:100%;fill:none;stroke:#1a1a1a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.pbsvg circle{fill:#1a1a1a}
+.pbsvg.sm{width:110px;height:110px;background:#fff;border-radius:8px;border:2px solid var(--line)}.pbans.draw div{align-items:center}
+.pbcode{display:flex;justify-content:center;gap:10px;font-size:40px;margin:8px 0}.pbcode span{background:#0a1220;color:#ffd54a;border-radius:10px;padding:2px 10px}
+.pbkey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:8px 0;font-family:'Share Tech Mono',ui-monospace,monospace}.pbkey span{border:2px solid var(--line);border-radius:8px;text-align:center;padding:4px;font-size:18px}.pbkey b{font-size:20px}
+#moment{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px;color:#fff;text-align:center;background:radial-gradient(circle at 50% 40%,var(--mo1),var(--mo2));cursor:pointer;opacity:0;transform:scale(1.06);transition:opacity .3s,transform .3s}
+#moment.mbmod{display:flex;flex-direction:column;align-items:center;border:2px dashed var(--line);border-radius:12px;padding:6px 10px;margin:0 auto 26px;max-width:340px;text-align:center;background:color-mix(in srgb,var(--gt1,#ffd54a) 18%,var(--card))}.mbmod b{display:block;font-size:16px;letter-spacing:.5px}.mbmod small{display:block;font-size:12px;opacity:.85}
+.mbmod.m-double{background:#ffe08a;color:#3a2a00}.mbmod.m-allpay{background:#ffd2c8;color:#3a0d00}.mbmod.m-blind{background:#cfd6e3;color:#1b2333}.mbmod.m-split{background:#d6f2dc;color:#0d3318}.mbmod.m-second{background:#dbe7ff;color:#0d1f44}
+.mbgem{display:inline-block;width:12px;height:12px;border-radius:3px;transform:rotate(45deg);margin:0 3px;border:1px solid #0006}
+.mbbox.open.gem .mbbody{background:var(--gc)}.mbbox.open.mimic .mbbody{background:#7a1f5a}.mbbox.open.shield .mbbody{background:#5b6fb0}.mbbox.open.pouch .mbbody{background:#b8892c}
+.mbrev.akin{animation:flipIn .4s var(--d) backwards}
+[hidden]{display:none!important}#moment.mo-in{opacity:1;transform:none}
+#moment.mo-out{opacity:0;transform:translateY(-36vh) scale(.22);transition:opacity .5s ease-in,transform .5s ease-in}
+#moment.tone-blue{--mo1:#2a5bb0;--mo2:#0b1a36}#moment.tone-red{--mo1:#a3271d;--mo2:#2a0705}#moment.tone-green{--mo1:#2e8b57;--mo2:#06200f}#moment.tone-gold{--mo1:#9a7412;--mo2:#211703}#moment.tone-purple{--mo1:#5a2d82;--mo2:#140726}#moment.tone-dark{--mo1:#3a4152;--mo2:#0a0d14}
+#moment.shake.mo-in .mo-art{animation:moShake .5s .9s 2}
+.mo-art{width:min(92vw,460px)}.mo-svg{width:100%;height:auto;display:block;overflow:visible}
+.mo-cap{font-size:clamp(26px,8vw,42px);font-weight:900;line-height:1.1;text-shadow:0 3px 0 rgba(0,0,0,.35);animation:moUp .4s .9s backwards}
+.mo-sub{font-size:17px;opacity:.9;max-width:420px;animation:moUp .4s 1.1s backwards}.mo-skip{position:absolute;bottom:18px;font-size:13px;opacity:.6}
+.mo-svg *{transform-box:fill-box;transform-origin:center}
+.mo-ink{stroke-dasharray:1;stroke-dashoffset:1;animation:moInk .35s var(--d) forwards}
+.mo-stamp{animation:moStamp .35s 1.05s backwards}
+.mo-card{animation:moSlot .6s 1.9s forwards}
+.mo-rays{animation:moSpin 6s linear infinite,moFade .5s backwards}
+.mo-rise{animation:moRise .8s .2s backwards cubic-bezier(.2,1.4,.4,1)}
+.mo-half1{animation:moBreak1 .8s 1s forwards}.mo-half2{animation:moBreak2 .8s 1s forwards}
+.mo-crack{stroke-dasharray:1;stroke-dashoffset:1;animation:moInk .25s var(--d,.75s) forwards}
+.mo-token{animation:moDrop .45s 1.6s backwards cubic-bezier(.3,1.5,.5,1)}
+.mo-drop{animation:moDrop .6s .2s backwards cubic-bezier(.3,1.5,.5,1)}
+.mo-flip{animation:moFlip .6s .3s backwards}
+.mo-crackcard{animation:moCardOut .7s calc(var(--d) + 1.2s) forwards}
+.mo-lid{animation:moLid .7s .5s forwards}.mo-coin{opacity:0;animation:moCoin 1s var(--d) forwards}.mo-pop{animation:moPop .5s .8s backwards cubic-bezier(.3,1.6,.5,1)}
+.mo-swapR{animation:moSwapR 1.2s .4s forwards}.mo-swapL{animation:moSwapL 1.2s .4s forwards}
+.mo-burst{animation:moBurst .6s 1s backwards}.mo-fuse{animation:moGone .1s 1s forwards}
+.mo-snip{animation:moSnipL .6s .8s forwards}.mo-snip2{animation:moSnipR .6s .8s forwards}
+.mo-door{animation:moDoor .7s .4s forwards}.mo-float{animation:moFloat 2s 1s forwards}
+.mo-press{animation:moPress .3s .5s forwards}.mo-dim{opacity:0;animation:moShow .4s 1s forwards}@keyframes moShow{to{opacity:1}}
+.mo-gavel{transform-origin:100% 100%;animation:moGavel .5s .3s backwards}
+.mo-wedge{animation:moFade .6s .6s backwards}.mo-needle{transform-origin:0 100%}
+@keyframes moInk{to{stroke-dashoffset:0}}@keyframes moStamp{from{transform:scale(3) rotate(-20deg);opacity:0}}
+@keyframes moSlot{to{transform:translate(var(--tx),var(--ty)) scale(.433)}}
+@keyframes moSpin{to{transform:rotate(360deg)}}@keyframes moFade{from{opacity:0}}@keyframes moRise{from{transform:translateY(90px);opacity:0}}
+@keyframes moBreak1{to{transform:translate(-40px,70px) rotate(-35deg);opacity:.25}}@keyframes moBreak2{to{transform:translate(30px,40px) rotate(20deg);opacity:.5}}
+@keyframes moDrop{from{transform:translateY(-160px);opacity:0}}@keyframes moFlip{from{transform:scaleX(0)}}
+@keyframes moCardOut{to{transform:translateY(40px) rotate(12deg);opacity:.25}}
+@keyframes moLid{to{transform:translate(70px,-90px) rotate(40deg)}}@keyframes moCoin{0%{opacity:0;transform:none}20%{opacity:1}100%{opacity:1;transform:translate(var(--x),var(--y))}}
+@keyframes moPop{from{transform:translateY(60px) scale(.2);opacity:0}}
+@keyframes moSwapR{50%{transform:translate(105px,-30px)}to{transform:translate(210px,0)}}@keyframes moSwapL{50%{transform:translate(-105px,30px)}to{transform:translate(-210px,0)}}
+@keyframes moBurst{from{transform:scale(0);opacity:0}}@keyframes moGone{to{opacity:0}}
+@keyframes moSnipL{to{transform:translate(-14px,14px) rotate(-12deg)}}@keyframes moSnipR{to{transform:translate(14px,14px) rotate(12deg)}}
+@keyframes moDoor{to{transform:translateY(-150px);opacity:.3}}@keyframes moFloat{to{transform:translate(240px,-40px) rotate(260deg) scale(.6)}}
+@keyframes moPress{to{transform:translateY(16px) scaleY(.7)}}@keyframes moGavel{0%{transform:rotate(-40deg)}70%{transform:rotate(8deg)}100%{transform:none}}
+@keyframes moShake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}@keyframes moUp{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){#moment *{animation-duration:.01s!important;animation-delay:0s!important}#moment,#moment.mo-out{transition:none}}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
@@ -536,6 +627,7 @@ body[data-gt] .kick{color:var(--c1);font-weight:900;letter-spacing:.02em}
     <p class="note" id="gNote"></p>
     <button class="ghost" id="suggest" hidden>Use suggested roles</button>
     <label class="chk" id="mpToggleRow" hidden style="border-top:2px dashed color-mix(in srgb,var(--line) 25%,transparent);padding-top:12px"><input type="checkbox" id="mpToggle"> 📱 Multi-phone: everyone plays on their own phone</label>
+    <label class="chk" style="border-top:2px dashed color-mix(in srgb,var(--line) 25%,transparent);padding-top:12px"><input type="checkbox" id="moChk" checked> 🎬 Board moments: after big events (a policy passed, a quest, a box opened…) the board plays a short fullscreen replay, then shrinks back</label>
     <div id="namesWrap"><label class="chk" style="border-top:2px dashed color-mix(in srgb,var(--line) 25%,transparent);padding-top:12px"><input type="checkbox" id="namesChk"> Players type their names (for games where roles name other players, names are collected first)</label>
     <p class="note" id="namesNote" hidden>Names are remembered by player number for the next round. <button id="clearNames" style="min-height:32px;padding:2px 10px;font-size:13px;margin-left:4px">Clear names</button></p></div>
   </div>
@@ -550,6 +642,16 @@ body[data-gt] .kick{color:var(--c1);font-weight:900;letter-spacing:.02em}
     <span class="h" style="margin:0">Special characters</span>
     <p class="note" style="margin-top:2px">Merlin and the Assassin are always in. Add more for a trickier game.</p>
     <div id="avRows"></div>
+  </div>
+  <div class="panel" id="pbPanel" hidden>
+    <span class="h" style="margin:0">Mission clock</span>
+    <div class="stepper"><button data-pbs="-1" aria-label="Less time">−</button><b id="pbMin"></b><button data-pbs="1" aria-label="More time">+</button></div>
+    <label class="chk"><input type="checkbox" id="pbHack" checked> Aliens can hack (each alien may secretly give one human tester the alien prompt)</label>
+  </div>
+  <div class="panel" id="coupPanel" hidden>
+    <span class="h" style="margin:0">Expansion: Reformation</span>
+    <label class="chk"><input type="checkbox" id="coupRef"> Factions &amp; Treasury: Loyalists vs. Reformists can't attack their own side, plus Convert and Embezzle. Needed for 7–10 players.</label>
+    <label class="chk"><input type="checkbox" id="coupInq"> Inquisitor replaces the Ambassador: exchange 1 card, or examine another player's card and force a swap.</label>
   </div>
   <div class="panel" id="trPanel" hidden>
     <span class="h" style="margin:0">Extra roles</span>
@@ -699,7 +801,7 @@ const GAMES=[
  {id:'tr',name:'Two Rooms and a Boom',min:6,max:30},
  {id:'cn',name:'Codenames',min:2,max:20},
  {id:'mb',name:'Mystery Box Auction',min:2,max:8},
- {id:'coup',name:'Coup',min:2,max:6},
+ {id:'coup',name:'Coup',min:2,max:10},
  {id:'pb',name:'Push the Button',min:4,max:10},
  {id:'si',name:'Survive the Internet',min:3,max:8},
  {id:'mm',name:'Murder Mystery',min:3,max:10}];
@@ -834,7 +936,7 @@ function render(){
   S.p=Math.min(g.max,Math.max(g.min,S.p));
   document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===id));
   $('pNum').textContent=S.p;$('pMinus').disabled=S.p<=g.min;$('pPlus').disabled=S.p>=g.max;
-  $('xRows').hidden=!g.x;$('mafPanel').hidden=id!=='maf';$('suggest').hidden=id!=='maf';$('avPanel').hidden=id!=='av';$('trPanel').hidden=id!=='tr';
+  $('xRows').hidden=!g.x;$('mafPanel').hidden=id!=='maf';$('suggest').hidden=id!=='maf';$('avPanel').hidden=id!=='av';$('trPanel').hidden=id!=='tr';$('coupPanel').hidden=id!=='coup';$('pbPanel').hidden=id!=='pb';if(id==='pb'){S.pb=S.pb||{};$('pbMin').textContent=(S.pb.min?S.pb.min+' min':'Auto ('+Math.max(8,Math.min(14,S.p+4))+' min)');$('pbHack').checked=S.pb.hack!==false}
   $('wordPanel').hidden=id!=='imp';$('catPanel').hidden=!(id==='cls'||id==='fa');
   $('pRow').hidden=id==='bomb';const mpOK=['av','sh','ld','wl','tr','cn','mb','coup','pb','si','mm'].includes(id);S.mpOn=S.mpOn||{};const mpOn=mpOK&&(['coup','pb','si','mm'].includes(id)||!!S.mpOn[id]);
   $('mpToggleRow').hidden=!mpOK||['coup','pb','si','mm'].includes(id);$('mpToggle').checked=mpOn;$('mpPanel').hidden=!mpOn;$('start').hidden=mpOn;$('bbPanel').hidden=id!=='bomb';$('wlPanel').hidden=id!=='wl';$('ldPanel').hidden=id!=='ld';$('bombPanel').hidden=id!=='bomb';
@@ -877,8 +979,8 @@ function render(){
   if(id==='si'){split='<span class="pill">3 rounds</span><span class="pill">Best with 4+</span>';
     note='Multi-phone only. Answer an innocent question, then someone else puts your answer into a fake post that makes it look terrible. Vote for the most ruined post.';}
   if(id==='pb'){split='<span class="pill">Humans</span><span class="pill">1–2 Aliens</span>';
-    note='Multi-phone only. Everyone answers the same tests, but aliens secretly get a slightly different question. Push the button to vote someone off the ship. Everyone must agree.';}
-  if(id==='coup'){split='<span class="pill">2 cards each</span><span class="pill">2 coins each</span>';
+    note='Multi-phone only. Each round a captain picks a test (write, rate, point, draw, brainstorm or decode) and who takes it. Aliens get a slightly different prompt and can hack a human. Push the button to eject suspects; everyone else must agree.';}
+  if(id==='coup'){S.coup=S.coup||{};$('coupRef').checked=!!S.coup.ref;$('coupInq').checked=!!S.coup.inq;split='<span class="pill">2 cards each</span><span class="pill">2 coins each</span>'+(S.coup.ref?'<span class="pill">Reformation</span>':'')+(S.coup.inq?'<span class="pill">Inquisitor</span>':'');
     note='Multi-phone only: your two influence cards stay hidden on your phone. Claim any character, bluff, challenge, and be the last one with influence.';}
   if(id==='mb'){split='<span class="pill">100 coins each</span><span class="pill">8 boxes</span>';
     note='Everyone bids secretly on each mystery box. Highest bid wins it and pays. Boxes hold treasure, junk, traps or special powers. Some players get a private hint. Most points wins; leftover coins count a little.';}
@@ -919,6 +1021,9 @@ function bstep(k,d){const[a,b]=BLIM[k];S[k]=Math.max(a,Math.min(b,(S[k]??BDEF[k]
 const bsLabel=k=>k==='bombMin'?(S.bombMin??5)+' min':k==='bombMods'?(S.bombMods??3)+' module'+((S.bombMods??3)===1?'':'s'):(S.bombHints??2)+' hint'+((S.bombHints??2)===1?'':'s');
 document.querySelectorAll('[data-bstep]').forEach(b=>b.onclick=()=>{const[k,d]=b.dataset.bstep.split(':');bstep(k,+d);render()});
 $('wild').onchange=e=>{S.wild=e.target.checked;render()};
+document.querySelectorAll('[data-pbs]').forEach(b=>b.onclick=()=>{S.pb=S.pb||{};const cur=S.pb.min||Math.max(8,Math.min(14,S.p+4));S.pb.min=Math.max(4,Math.min(20,cur+ +b.dataset.pbs*2));render()});$('pbHack').onchange=e=>{S.pb=S.pb||{};S.pb.hack=e.target.checked;render()};
+$('moChk').checked=S.moments!==false;$('moChk').onchange=e=>{S.moments=e.target.checked;try{localStorage.setItem('pr-setup2',JSON.stringify(S))}catch(_){}};
+$('coupRef').onchange=e=>{S.coup=S.coup||{};S.coup.ref=e.target.checked;render()};$('coupInq').onchange=e=>{S.coup=S.coup||{};S.coup.inq=e.target.checked;render()};
 $('trDE').onchange=e=>{S.tr=S.tr||{};S.tr.de=e.target.checked;render()};$('trGM').onchange=e=>{S.tr=S.tr||{};S.tr.gm=e.target.checked;render()};
 $('mpToggle').onchange=e=>{S.mpOn=S.mpOn||{};S.mpOn[S.game]=e.target.checked;render()};
 $('suggest').onclick=()=>{S.r=suggested(S.p);$('err').textContent='';render()};
@@ -1032,7 +1137,7 @@ const DAGGER='<path d="M20 3l3 5v16h-6V8z"/><path d="M12 24h16v3H12z"/><path d="
 const ROMAN=['I','II','III','IV','V'];
 function questBoard(sizes,res,cur,twoFail,rj,ended){
   return `<div class="qboard"><div class="qtitle">The Quests of Avalon</div><div class="quests">${sizes.map((s,i)=>{const r=res[i];
-    return `<div class="quest ${r===true?'ok':r===false?'bad':''} ${i===cur&&!ended?'cur':''}"><span class="qn">${ROMAN[i]}</span>${r==null?`<b>${s}</b><span class="qk">knights</span>`:`<svg viewBox="0 0 40 40" class="qic" aria-hidden="true">${r?CHALICE:DAGGER}</svg><span class="qk">${r?'Success':'Failed'}</span>`}${twoFail&&i===3?'<span class="q2">needs 2 fails</span>':''}</div>`}).join('')}</div>
+    return `<div class="quest ${r===true?'ok':r===false?'bad':''} ${i===cur&&!ended?'cur':''}" ${r!=null?`data-ak="q${i}"`:''}><span class="qn">${ROMAN[i]}</span>${r==null?`<b>${s}</b><span class="qk">knights</span>`:`<svg viewBox="0 0 40 40" class="qic" aria-hidden="true">${r?CHALICE:DAGGER}</svg><span class="qk">${r?'Success':'Failed'}</span>`}${twoFail&&i===3?'<span class="q2">needs 2 fails</span>':''}</div>`}).join('')}</div>
    <div class="vtrack"><span>Rejected teams</span>${[0,1,2,3,4].map(i=>`<i class="${i<rj?'on':''} ${i===4?'last':''}" title="${i===4?'5th rejection: evil wins':''}"></i>`).join('')}<span class="vt5">5 = evil wins</span></div></div>`}
 function missionCard(ok,o={}){const tag=o.attr?'button':'div';return `<${tag} class="mcard ${ok?'succ':'fail'}" ${o.attr?`${o.attr}="${o.a}" data-v="${ok?1:0}" ${o.dis?'disabled':''}`:''} style="${o.style||''}"><svg viewBox="0 0 40 40" class="mc-ic" aria-hidden="true">${ok?CHALICE:DAGGER}</svg><span class="mc-t">${ok?'Success':'Fail'}</span>${o.note?`<small>${o.note}</small>`:''}</${tag}>`}
 const SH_POW=p=>p<=6?[null,null,'peek','kill','kill']:p<=8?[null,'inv','special','kill','kill']:['inv','inv','special','kill','kill'];
@@ -1051,10 +1156,102 @@ function startBoard(){
   draw();
 }
 function stripFor(id,el){if(!el)return;if(el.dataset.id===id)return;el.dataset.id=id;const t=GT[id];el.innerHTML=t?`<svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice">${t.art.replace(/id="g(\w)"/g,'id="s$1"').replace(/url\(#g(\w)\)/g,'url(#s$1)')}</svg><b>${GAMES.find(g=>g.id===id).name}</b>`:''}
+/* ===== Board moments: big fullscreen replay of what just happened, then it shrinks back to the board ===== */
+const MO={prev:null,ref:null,q:[],on:false,t:null};
+const moNm=(mp,s)=>k=>esc(mp?((s.seats[k]||[])[1]||'?'):nm(k));
+function moSig(g,s,mp){if(!s)return null;
+  const E=mp?(s.ph==='end'?1:0):(s.phase==='end'||s.ph==='end'?1:0);
+  if(g==='sh')return {L:s.lib,F:s.fas,D:(s.dead||[]).length,E};
+  if(g==='av')return {Q:mp?s.res.length:s.results.length,E};
+  if(g==='cn')return {A:[...(s.k||'')].some((c,i)=>c==='a'&&s.rv[i]==='1')?1:0,E};
+  if(g==='coup'&&mp)return {O:s.hand.filter(h=>h.every(c=>c.up)).length,E};
+  if(g==='mb')return {B:s.bx+((mp?s.ph:s.ph)==='open'?1:0),E};
+  if(g==='tr')return {R:mp?s.r:(s.r||0),E};
+  if(g==='pb'&&mp)return {V:s.btn.filter(x=>x).length,E};
+  if(g==='mm'&&mp)return {E};
+  if(g==='si'&&mp)return {R:s.rd+(s.ph==='res'||s.ph==='end'?1:0)};
+  if(g==='wl'&&mp)return {W:s.round+(s.ph==='rev'?1:0)};
+  if(g==='bomb'&&!mp)return {E};
+  return null}
+/* ---- art ---- */
+const MOA={
+ policy(lib,n,total,chaos){const N=lib?5:6,x0=lib?54:24,cx=x0+(n-1)*60+26,tx=cx-200,ty=150,col=lib?'#2f6fd6':'#c0392b',dk=lib?'#163a73':'#5e130b';
+  const slots=[...Array(N)].map((_,i)=>`<rect x="${x0+i*60}" y="212" width="52" height="66" rx="6" fill="${i<n-1?col:'rgba(255,255,255,.08)'}" stroke="${col}" stroke-width="2"/>${i<n-1?`<text x="${x0+i*60+26}" y="252" text-anchor="middle" font-size="22" fill="#fff">${lib?'🕊':'☠'}</text>`:''}`).join('');
+  return `<svg viewBox="0 0 400 300" class="mo-svg"><rect x="10" y="200" width="380" height="90" rx="12" fill="${dk}" opacity=".85"/>${slots}
+   <g class="mo-card" style="--tx:${tx}px;--ty:${ty}px"><rect x="140" y="20" width="120" height="150" rx="8" fill="#f4ead2" stroke="${col}" stroke-width="4"/><text x="200" y="50" text-anchor="middle" font-size="13" font-weight="900" fill="${col}" letter-spacing="2">${lib?'LIBERAL':'FASCIST'}</text><text x="200" y="64" text-anchor="middle" font-size="9" font-weight="700" fill="${col}" letter-spacing="1">ARTICLE</text>
+    ${[78,92,106,120].map((y,i)=>`<line class="mo-ink" style="--d:${.25+i*.18}s" x1="156" y1="${y}" x2="${i===3?205:244}" y2="${y}" stroke="#3a3a3a" stroke-width="3" stroke-linecap="round" pathLength="1"/>`).join('')}
+    <g class="mo-stamp"><circle cx="212" cy="142" r="22" fill="none" stroke="${col}" stroke-width="4"/><text x="212" y="146" text-anchor="middle" font-size="9" font-weight="900" fill="${col}" transform="rotate(-14 212 142)">ENACTED</text></g></g></svg>`},
+ quest(ok,i,res){const xs=[...Array(5)].map((_,k)=>80+k*60);
+  const circ=xs.map((x,k)=>`<circle cx="${x}" cy="252" r="24" fill="${k<i?(res[k]?'#2f6fd6':'#c0392b'):'rgba(255,255,255,.08)'}" stroke="#d9b45a" stroke-width="3"/>`).join('');
+  const sword=`<g><rect x="194" y="40" width="12" height="120" rx="3" fill="#dfe6ee" stroke="#8a97a6" stroke-width="2"/><polygon points="194,40 206,40 200,22" fill="#dfe6ee" stroke="#8a97a6" stroke-width="2"/></g>`;
+  const hilt=`<rect x="172" y="160" width="56" height="10" rx="4" fill="#b8892c"/><rect x="195" y="170" width="10" height="26" rx="3" fill="#6b4a1e"/><circle cx="200" cy="200" r="7" fill="#d9b45a"/>`;
+  const art=ok?`<g class="mo-rays">${[...Array(12)].map((_,k)=>`<rect x="198" y="-10" width="4" height="70" fill="#ffd54a" opacity=".55" transform="rotate(${k*30} 200 110)"/>`).join('')}</g><g class="mo-rise">${sword}${hilt}</g>`
+   :`<g class="mo-half1"><clipPath id="moc1"><polygon points="150,0 260,0 260,96 150,108"/></clipPath><g clip-path="url(#moc1)">${sword}</g></g><g class="mo-half2"><clipPath id="moc2"><polygon points="150,108 260,96 260,220 150,220"/></clipPath><g clip-path="url(#moc2)">${sword}</g>${hilt}</g><polyline class="mo-crack" points="188,108 198,100 203,106 212,96" fill="none" stroke="#fff" stroke-width="3" pathLength="1"/>`;
+  return `<svg viewBox="0 0 400 300" class="mo-svg">${art}${circ}<circle class="mo-token" cx="${xs[i]}" cy="252" r="18" fill="${ok?'#2f6fd6':'#c0392b'}" stroke="#fff" stroke-width="3"/><text class="mo-token" x="${xs[i]}" y="259" text-anchor="middle" font-size="18" fill="#fff">${ok?'✓':'✕'}</text></svg>`},
+ skull(){return `<svg viewBox="0 0 400 300" class="mo-svg"><g class="mo-drop"><path d="M200 40c-52 0-84 34-84 80 0 28 14 46 30 56v34h108v-34c16-10 30-28 30-56 0-46-32-80-84-80z" fill="#eee" stroke="#222" stroke-width="5"/><circle cx="168" cy="130" r="20" fill="#222"/><circle cx="232" cy="130" r="20" fill="#222"/><path d="M200 152l-12 22h24z" fill="#222"/>${[170,190,210,230].map(x=>`<rect x="${x-5}" y="196" width="10" height="16" fill="#222"/>`).join('')}</g></svg>`},
+ grid(s,hi){const C={r:'#d63a2f',b:'#2f6fd6',n:'#d8c9a3',a:'#111'};return `<svg viewBox="0 0 400 300" class="mo-svg">${[...Array(25)].map((_,i)=>{const x=60+(i%5)*58,y=10+Math.floor(i/5)*56,r=s.rv[i]==='1';return `<g class="${i===hi?'mo-flip':''}"><rect x="${x}" y="${y}" width="52" height="50" rx="6" fill="${r?C[s.k[i]]:'#f4ead2'}" stroke="#333" stroke-width="2"/>${i===hi?`<text x="${x+26}" y="${y+34}" text-anchor="middle" font-size="26">💀</text>`:''}</g>`}).join('')}</svg>`},
+ cards(cs){return `<svg viewBox="0 0 400 300" class="mo-svg">${cs.map((c,i)=>{const x=110+i*100;return `<g class="mo-crackcard" style="--d:${i*.2}s"><rect x="${x}" y="50" width="80" height="120" rx="8" fill="#5a2d82" stroke="#d9b45a" stroke-width="3"/><text x="${x+40}" y="118" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">${esc(c)}</text><polyline class="mo-crack" style="--d:${.6+i*.2}s" points="${x+10},60 ${x+34},100 ${x+50},96 ${x+70},160" fill="none" stroke="#fff" stroke-width="3" pathLength="1"/></g>`}).join('')}</svg>`},
+ crown(){return `<svg viewBox="0 0 400 300" class="mo-svg"><g class="mo-rays">${[...Array(12)].map((_,k)=>`<rect x="198" y="0" width="4" height="80" fill="#ffd54a" opacity=".5" transform="rotate(${k*30} 200 140)"/>`).join('')}</g><g class="mo-drop"><path d="M120 200l-10-110 50 50 40-70 40 70 50-50-10 110z" fill="#ffd54a" stroke="#8a6400" stroke-width="5"/><circle cx="200" cy="170" r="10" fill="#d63a2f"/></g></svg>`},
+ box(t,v){const inside=t==='treasure'||t==='gem'||t==='pouch'?[...Array(9)].map((_,k)=>`<circle class="mo-coin" style="--x:${(k-4)*26}px;--y:${-(70+(4-Math.abs(k-4))*22)}px;--d:${.7+k*.05}s" cx="200" cy="150" r="11" fill="#ffd54a" stroke="#8a6400" stroke-width="3"/>`).join('')
+   :t==='trap'||t==='mimic'?`<g class="mo-pop"><polygon points="150,150 165,90 180,150 195,80 210,150 225,90 240,150" fill="#c0392b" stroke="#300" stroke-width="3"/></g>`
+   :t==='thief'?`<g class="mo-pop"><circle cx="200" cy="100" r="30" fill="#333"/><rect x="172" y="92" width="56" height="12" rx="6" fill="#111"/><circle cx="188" cy="98" r="4" fill="#fff"/><circle cx="212" cy="98" r="4" fill="#fff"/></g>`
+   :t==='shield'?`<g class="mo-pop"><path d="M200 70l50 18v34c0 30-22 50-50 60-28-10-50-30-50-60V88z" fill="#9fb3ff" stroke="#1b2a55" stroke-width="5"/></g>`
+   :t==='spy'?`<g class="mo-pop"><rect x="150" y="90" width="100" height="18" rx="9" fill="#b8892c" transform="rotate(-20 200 100)"/><circle cx="240" cy="84" r="14" fill="#9fd3ff" stroke="#b8892c" stroke-width="5"/></g>`
+   :`<g class="mo-pop"><circle cx="190" cy="110" r="18" fill="#9a8f7a" opacity=".7"/><circle cx="215" cy="100" r="14" fill="#9a8f7a" opacity=".6"/><circle cx="205" cy="125" r="12" fill="#9a8f7a" opacity=".5"/></g>`;
+  return `<svg viewBox="0 0 400 300" class="mo-svg">${inside}<rect x="130" y="150" width="140" height="100" rx="8" fill="#8a5a2b" stroke="#3a2410" stroke-width="5"/><rect x="190" y="150" width="20" height="100" fill="#d9b45a"/><g class="mo-lid"><rect x="122" y="128" width="156" height="28" rx="6" fill="#a86f38" stroke="#3a2410" stroke-width="5"/></g></svg>`},
+ rooms(){return `<svg viewBox="0 0 400 300" class="mo-svg"><rect x="20" y="60" width="150" height="180" rx="12" fill="#2a3550" stroke="#9fb3ff" stroke-width="3"/><rect x="230" y="60" width="150" height="180" rx="12" fill="#2a3550" stroke="#9fb3ff" stroke-width="3"/><text x="95" y="90" text-anchor="middle" fill="#cdd6ff" font-size="16" font-weight="800">ROOM A</text><text x="305" y="90" text-anchor="middle" fill="#cdd6ff" font-size="16" font-weight="800">ROOM B</text>
+  <g class="mo-swapR"><circle cx="95" cy="160" r="22" fill="#ffd54a"/><text x="95" y="167" text-anchor="middle" font-size="20">🙋</text></g><g class="mo-swapL"><circle cx="305" cy="160" r="22" fill="#ffd54a"/><text x="305" y="167" text-anchor="middle" font-size="20">🙋</text></g></svg>`},
+ boom(){return `<svg viewBox="0 0 400 300" class="mo-svg"><g class="mo-burst">${[...Array(16)].map((_,k)=>`<polygon points="200,150 ${200+Math.cos(k/16*6.283)*170},${150+Math.sin(k/16*6.283)*140} ${200+Math.cos((k+.5)/16*6.283)*90},${150+Math.sin((k+.5)/16*6.283)*75}" fill="${k%2?'#ff7a1a':'#ffd54a'}"/>`).join('')}<circle cx="200" cy="150" r="60" fill="#fff3b0"/></g><g class="mo-fuse"><circle cx="200" cy="160" r="50" fill="#222"/><rect x="190" y="100" width="20" height="16" fill="#555"/><circle cx="214" cy="96" r="6" fill="#ff7a1a"/></g></svg>`},
+ defused(){return `<svg viewBox="0 0 400 300" class="mo-svg"><circle cx="200" cy="160" r="50" fill="#222"/><rect x="190" y="100" width="20" height="16" fill="#555"/><g class="mo-snip"><path d="M60 230 C 140 200, 160 260, 200 230" stroke="#d63a2f" stroke-width="8" fill="none"/></g><g class="mo-snip2"><path d="M200 230 C 240 200, 280 260, 340 230" stroke="#d63a2f" stroke-width="8" fill="none"/></g><g class="mo-pop"><circle cx="300" cy="90" r="34" fill="#2e8b57"/><polyline points="284,90 296,102 318,78" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/></g></svg>`},
+ airlock(alien){return `<svg viewBox="0 0 400 300" class="mo-svg">${[...Array(30)].map((_,k)=>`<circle cx="${(k*73)%400}" cy="${(k*41)%300}" r="${1+k%2}" fill="#fff" opacity=".7"/>`).join('')}<rect x="40" y="60" width="140" height="180" rx="14" fill="#3a4152" stroke="#9aa3b5" stroke-width="5"/><g class="mo-door"><rect x="52" y="72" width="116" height="156" rx="8" fill="#6b7489" stroke="#2a2f3a" stroke-width="3"/><rect x="104" y="72" width="12" height="156" fill="#ffcc00" opacity=".6"/></g>
+  <g class="mo-float"><circle cx="110" cy="130" r="20" fill="${alien?'#5ad16a':'#ffd2a8'}" stroke="#222" stroke-width="3"/>${alien?'<ellipse cx="102" cy="128" rx="5" ry="8" fill="#111"/><ellipse cx="118" cy="128" rx="5" ry="8" fill="#111"/>':'<circle cx="103" cy="128" r="3" fill="#111"/><circle cx="117" cy="128" r="3" fill="#111"/>'}<rect x="94" y="150" width="32" height="44" rx="10" fill="${alien?'#2e8b57':'#2f6fd6'}" stroke="#222" stroke-width="3"/></g></svg>`},
+ button(){return `<svg viewBox="0 0 400 300" class="mo-svg"><ellipse cx="200" cy="200" rx="110" ry="40" fill="#333"/><g class="mo-press"><ellipse cx="200" cy="170" rx="90" ry="34" fill="#d63a2f" stroke="#600" stroke-width="5"/></g><g class="mo-dim"><ellipse cx="200" cy="170" rx="90" ry="34" fill="#555"/><text x="200" y="178" text-anchor="middle" font-size="22" font-weight="900" fill="#bbb">USED</text></g></svg>`},
+ gavel(guilty){return `<svg viewBox="0 0 400 300" class="mo-svg"><rect x="120" y="220" width="160" height="30" rx="6" fill="#6b4a1e"/><g class="mo-gavel"><rect x="180" y="40" width="120" height="44" rx="10" fill="#8a5a2b" stroke="#3a2410" stroke-width="4"/><rect x="232" y="84" width="16" height="110" rx="6" fill="#a86f38" stroke="#3a2410" stroke-width="3"/></g><g class="mo-stamp"><rect x="70" y="110" width="260" height="70" rx="10" fill="#fff" stroke="${guilty?'#2e8b57':'#c0392b'}" stroke-width="6" transform="rotate(-8 200 145)"/><text x="200" y="160" text-anchor="middle" font-size="40" font-weight="900" fill="${guilty?'#2e8b57':'#c0392b'}" transform="rotate(-8 200 145)">${guilty?'GUILTY':'INNOCENT'}</text></g></svg>`},
+ trophy(){return `<svg viewBox="0 0 400 300" class="mo-svg"><g class="mo-rays">${[...Array(12)].map((_,k)=>`<rect x="198" y="0" width="4" height="80" fill="#ffd54a" opacity=".45" transform="rotate(${k*30} 200 130)"/>`).join('')}</g><g class="mo-rise"><path d="M150 60h100v40c0 40-22 64-50 64s-50-24-50-64z" fill="#ffd54a" stroke="#8a6400" stroke-width="5"/><path d="M150 72h-26c0 30 14 44 34 46M250 72h26c0 30-14 44-34 46" fill="none" stroke="#8a6400" stroke-width="6"/><rect x="190" y="164" width="20" height="30" fill="#d9b45a"/><rect x="160" y="194" width="80" height="18" rx="4" fill="#8a6400"/></g></svg>`},
+ dial(tg,gs){const pt=v=>{const a=Math.PI*(1-v/100);return [200+Math.cos(a)*150,240-Math.sin(a)*150]},[nx,ny]=pt(gs),w=a=>{const [x1,y1]=pt(Math.max(0,a-4)),[x2,y2]=pt(Math.min(100,a+4));return `M200 240L${x1} ${y1}A150 150 0 0 1 ${x2} ${y2}Z`};
+  return `<svg viewBox="0 0 400 300" class="mo-svg"><path d="M50 240A150 150 0 0 1 350 240Z" fill="#14324d"/><g class="mo-wedge"><path d="${w(tg)}" fill="#ffd54a"/></g><line class="mo-needle" x1="200" y1="240" x2="${nx}" y2="${ny}" stroke="#ff4a3a" stroke-width="6" stroke-linecap="round"/><circle cx="200" cy="240" r="12" fill="#ff4a3a"/></svg>`}
+};
+function moSpec(g,p,c,s,mp){const N=moNm(mp,s),endT=!mp&&c.E&&!p.E?esc(s.endTitle||''):'';
+  if(g==='sh'){if(c.L>p.L||c.F>p.F){const lib=c.L>p.L,n=lib?c.L:c.F;return {art:MOA.policy(lib,n),cap:lib?'Liberal policy enacted':'Fascist policy enacted',sub:endT||(mp&&s.win?(s.win==='lib'?'Liberals win!':'Fascists win!'):`${n} of ${lib?5:6} on the ${lib?'Liberal':'Fascist'} track`),tone:lib?'blue':'red'}}
+    if(c.D>p.D){const d=(s.dead||[])[c.D-1];return {art:MOA.skull(),cap:`${d!=null?N(d):'A player'} was executed`,sub:endT||'',tone:'red'}}}
+  if(g==='av'&&c.Q>p.Q){const res=mp?[...s.res].map(x=>x==='S'):s.results,ok=res[c.Q-1];return {art:MOA.quest(ok,c.Q-1,res),cap:`Quest ${c.Q} ${ok?'succeeded':'failed'}`,sub:endT||(mp&&s.ph==='end'?'':`Good ${res.filter(x=>x).length} · Evil ${res.filter(x=>!x).length}`),tone:ok?'blue':'red'}}
+  if(g==='cn'){if(c.A>p.A){const i=[...s.k].findIndex((x,j)=>x==='a'&&s.rv[j]==='1');return {art:MOA.grid(s,i),cap:'The assassin!',sub:s.why?esc(s.why):endT,tone:'dark',shake:1}}
+    if(c.E>p.E){const t=s.win;return {art:MOA.grid(s,-1),cap:t==='r'?'Red team wins!':t==='b'?'Blue team wins!':t==='win'?'Mission complete!':'Out of time',sub:s.why?esc(s.why):'',tone:t==='r'?'red':'blue'}}}
+  if(g==='coup'){if(c.O>p.O){const k=s.hand.findIndex((h,j)=>h.every(x=>x.up)&&!(MO.cpOut||[]).includes(j));MO.cpOut=[...(MO.cpOut||[]),k];return {art:MOA.cards(k>=0?s.hand[k].map(x=>(CPC[x.c]||{}).n||x.c):['?','?']),cap:`${k>=0?N(k):'A player'} is out`,sub:s.win!=null?`${N(s.win)} wins!`:'Both influences lost',tone:'purple'}}
+    if(c.E>p.E&&s.win!=null)return {art:MOA.crown(),cap:`${N(s.win)} rules!`,sub:'Last player with influence',tone:'gold'}}
+  if(g==='mb'&&c.B>p.B){const b=s.boxes[s.bx],r=s.res||{};return {art:MOA.box(b.t,b.v),cap:mbLabel(b),sub:r.eff?esc(String(r.eff)):'',tone:b.t==='treasure'||b.t==='gem'||b.t==='pouch'?'gold':mbBad(b)?'red':'dark',esc:1}}
+  if(g==='tr'){if(c.E>p.E){const red=mp?s.win==='red':/red/i.test(endT);return {art:red?MOA.boom():MOA.crown(),cap:mp?(s.win==='red'?'Red wins!':'Blue wins!'):endT,sub:red?'The Bomber reached the President.':'The President is safe.',tone:red?'red':'blue',shake:red}}
+    if(c.R>p.R)return {art:MOA.rooms(),cap:`Round ${c.R} over`,sub:'Swap the hostages!',tone:'dark'}}
+  if(g==='pb'){if(c.E>p.E&&s.nom){const al=s.win==='humans';return {art:MOA.airlock(al),cap:`${s.nom.map(N).join(' & ')} ejected`,sub:al?'Alien caught! Humans win.':'Wrong crew member… aliens win.',tone:al?'blue':'green'}}
+    if(c.V>p.V)return {art:MOA.button(),cap:'Vote failed',sub:s.last?esc(s.last):'',tone:'red'}}
+  if(g==='mm'&&c.E>p.E){const gu=s.win==='inn';return {art:MOA.gavel(gu),cap:s.acc!=null?`${N(s.acc)} accused`:'No one accused',sub:gu?'The killer is caught!':'The killer got away!',tone:gu?'green':'red'}}
+  if(g==='si'&&c.R>p.R){const cnt=Array(s.seats.length).fill(0);(s.votes||[]).forEach(v=>v!=null&&cnt[v]++);const top=cnt.indexOf(Math.max(...cnt));return {art:MOA.trophy(),cap:`Round ${c.R}: ${N(top)}`,sub:'Most votes this round',tone:'gold'}}
+  if(g==='wl'&&c.W>p.W)return {art:MOA.dial(s.tg,s.gs),cap:'The reveal',sub:'',tone:'dark'};
+  if(g==='bomb'&&c.E>p.E){const b=/BOOM/.test(endT);return {art:b?MOA.boom():MOA.defused(),cap:b?'BOOM':'Defused!',sub:'',tone:b?'red':'green',shake:b}}
+  return null}
+function moCheck(g,s,mp,fresh){if(!s){MO.prev=null;return}const sig=moSig(g,s,mp);if(!sig){MO.prev=null;return}
+  const ref=mp?'mp:'+g:s;if(fresh||MO.ref!==ref||!MO.prev){MO.ref=ref;MO.prev=sig;MO.cpOut=g==='coup'?s.hand.map((h,j)=>h.every(c=>c.up)?j:-1).filter(j=>j>=0):[];return}
+  const p=MO.prev;MO.prev=sig;if(S.moments===false)return;if(!Object.keys(sig).some(k=>sig[k]>p[k]))return;
+  let sp=null;try{sp=moSpec(g,p,sig,s,mp)}catch(e){sp=null}if(sp)moPlay(sp)}
+document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('#moment'))moClose()});
+function moPlay(sp){MO.q.push(sp);if(MO.q.length>3)MO.q.splice(0,MO.q.length-3);if(!MO.on)moNext()}
+function moNext(){const sp=MO.q.shift();const el=$('moment');if(!sp){MO.on=false;el.hidden=true;return}MO.on=true;
+  el.className='tone-'+(sp.tone||'dark')+(sp.shake?' shake':'');el.innerHTML=`<div class="mo-art">${sp.art}</div><div class="mo-cap">${sp.esc?esc(sp.cap):sp.cap}</div>${sp.sub?`<div class="mo-sub">${sp.sub}</div>`:''}<div class="mo-skip">Tap to continue</div>`;el.hidden=false;
+  void el.offsetWidth;el.classList.add('mo-in');clearTimeout(MO.t);MO.t=setTimeout(moClose,3300)}
+function moClose(){const el=$('moment');if(!MO.on||el.classList.contains('mo-out'))return;clearTimeout(MO.t);el.classList.add('mo-out');setTimeout(()=>{el.classList.remove('mo-out','mo-in');moNext()},520)}
+const AKS=new Set();let AKB=null;
+/* Replace a region's HTML but keep what the player was doing: open dropdowns, typed text, and the focused box. */
+function swapHTML(el,html){if(!el)return;const opened=[...el.querySelectorAll('details')].map(d=>d.open?(d.querySelector('summary')||{}).textContent:null).filter(Boolean);
+  const ae=document.activeElement,fid=ae&&el.contains(ae)&&ae.id&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)?ae.id:null,fv=fid?ae.value:null;let ss=null,se=null;try{if(fid){ss=ae.selectionStart;se=ae.selectionEnd}}catch(e){}
+  el.innerHTML=html;
+  if(opened.length)el.querySelectorAll('details').forEach(d=>{const t=(d.querySelector('summary')||{}).textContent;if(opened.includes(t))d.open=true});
+  if(fid){const i=document.getElementById(fid);if(i&&el.contains(i)){if(i.tagName!=='SELECT'&&!i.value&&fv)i.value=fv;try{i.focus({preventScroll:true});if(ss!=null&&i.setSelectionRange)i.setSelectionRange(ss,se)}catch(e){}}}}
+function akRun(root){if(!root)return;root.querySelectorAll('[data-ak]').forEach(e=>{const k=e.dataset.ak;if(!AKS.has(k)){AKS.add(k);e.classList.add('akin')}})}
 function draw(){
+  const moFresh=B!==AKB;if(moFresh){AKS.clear();AKB=B}
   stripFor(G.board==='bomb3'?'bomb':G.board,$('bStrip'));
   const v=VIEWS[G.board]();
-  $('bHead').innerHTML=fill(v[0]);$('bHead').hidden=!v[0];$('bBody').innerHTML=fill(v[1]);if(G.board!=='botc'&&G.board!=='bomb'&&G.board!=='bomb3')window.scrollTo(0,0);if(G.board==='bomb'||(G.board==='bomb3'&&BB.role==='deaf'))flashRun();if(G.board==='bomb3')bbAfterDraw();
+  swapHTML($('bHead'),fill(v[0]));$('bHead').hidden=!v[0];swapHTML($('bBody'),fill(v[1]));akRun($('board'));try{moCheck(G.board,B,false,moFresh)}catch(e){}if(G.board!=='botc'&&G.board!=='bomb'&&G.board!=='bomb3')window.scrollTo(0,0);if(G.board==='bomb'||(G.board==='bomb3'&&BB.role==='deaf'))flashRun();if(G.board==='bomb3')bbAfterDraw();
 }
 function endGame(title,why){B.phase='end';B.endTitle=title;B.endWhy=why;draw();confetti()}
 function confetti(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}if(!GT[S.game])return;const t=GT[S.game],cols=[t.c1,t.c3,'#ffffff','#ff5a8a','#5ad16a'];
@@ -1064,8 +1261,8 @@ function endView(){return `<div class="first">${esc(B.endTitle)}</div><p style="
 /* Secret Hitler */
 function shHead(){
   const pw=SH_POW(S.p);
-  const lib=[...Array(5)].map((_,i)=>`<div class="pslot ${i<B.lib?'on pl':''}">${i<B.lib?`<svg viewBox="0 0 40 40" class="pd-ic">${LAUREL}</svg>`:''}${i===4?'<small>Win</small>':''}</div>`).join('');
-  const fas=[...Array(6)].map((_,i)=>`<div class="pslot ${i<B.fas?'on pf':''}">${i<B.fas?`<svg viewBox="0 0 40 40" class="pd-ic">${SKULL}</svg>`:''}<small>${i===5?'Win':pw[i]?POWNAME[pw[i]]:''}</small></div>`).join('');
+  const lib=[...Array(5)].map((_,i)=>`<div class="pslot ${i<B.lib?'on pl':''}" ${i<B.lib?`data-ak="pl${i}"`:''}>${i<B.lib?`<svg viewBox="0 0 40 40" class="pd-ic">${LAUREL}</svg>`:''}${i===4?'<small>Win</small>':''}</div>`).join('');
+  const fas=[...Array(6)].map((_,i)=>`<div class="pslot ${i<B.fas?'on pf':''}" ${i<B.fas?`data-ak="pf${i}"`:''}>${i<B.fas?`<svg viewBox="0 0 40 40" class="pd-ic">${SKULL}</svg>`:''}<small>${i===5?'Win':pw[i]?POWNAME[pw[i]]:''}</small></div>`).join('');
   return `<div class="trk"><b>Liberal</b><div class="pslots s5">${lib}</div></div><div class="trk"><b>Fascist</b><div class="pslots s6">${fas}</div></div>
    <div class="meta"><span>Failed elections: ${[0,1,2].map(i=>`<i class="dot ${i<B.tracker?'on':''}"></i>`).join('')}</span><span>Deck ${B.deck.length} · Discard ${B.discard.length}</span></div>
    ${B.fas>=5?'<p class="note" style="margin:6px 0 0">Veto power unlocked.</p>':''}${B.fas>=3?'<p class="note" style="margin:4px 0 0">Danger: if Hitler is elected Chancellor now, Fascists win.</p>':''}`;
@@ -1425,7 +1622,7 @@ function bombView(){const b=B;
   const solvedN=b.mods.filter(m=>m.solved).length,hasBack=b.mods.length>3;
   if(b.zoom!=null){const m=b.mods[b.zoom];
     return ['',`${note}<div class="bomb zoomed${flash}"><div class="ztop"><button class="zback" data-a="unzoom">← Bomb</button>${bombLCD(true)}${bombLEDs()}</div>
-      <div class="slot zslot"><i class="sled ${m.solved?'ok':''}"></i><div class="mname">${MNAME[m.t]}</div>${FACE[m.t](m,b.zoom,true)}</div>
+      <div class="slot zslot"><i class="sled ${m.solved?'ok':''}" ${m.solved?`data-ak="sl${b.zoom}"`:''}></i><div class="mname">${MNAME[m.t]}</div>${FACE[m.t](m,b.zoom,true)}</div>
       <div class="edge2">${sticker}${bats}</div></div><p class="note" style="margin:10px 0 0;text-align:center">${m.solved?'Module disarmed. Head back to the bomb.':MTIP[m.t]}</p>`]}
   const slot=k=>{const m=b.mods[k];if(!m)return `<div class="slot blank"><div class="plate">NO MODULE</div></div>`;
     return `<button class="slot mini ${m.solved?'done':''}" data-a="zoom" data-v="${k}" aria-label="Open ${MNAME[m.t]}"><i class="sled ${m.solved?'ok':''}"></i><div class="mname">${MNAME[m.t]}</div><div class="mface">${FACE[m.t](m,k,false)}</div></button>`};
@@ -1665,39 +1862,76 @@ const MB_PUB={treasure:['It feels heavy','Something clinks inside','The lid is s
   junk:['It feels light','Something rattles inside','It smells musty','The lid is sealed with wax','It feels heavy'],
   trap:['Something ticks inside','It feels heavy','It hums quietly','Something clinks inside','It feels warm'],
   thief:['It feels light','It hums quietly','Something rattles inside','It smells like old coins'],
-  spy:['It glows a little','It feels light','Something rattles inside','It feels warm']};
-function mbDeck(){const d=shuffle([{t:'treasure',v:30},{t:'treasure',v:50},{t:'treasure',v:80},{t:'treasure',v:40},{t:'junk',v:0},{t:'junk',v:0},{t:'trap',v:-30},{t:'trap',v:-50},{t:'thief',v:25},{t:'spy',v:0}]).slice(0,8);
-  return d.map(b=>({...b,h:pick(MB_PUB[b.t])}))}
-function mbTruths(b){const o=[];if(b.t!=='trap')o.push('This box is NOT a trap.');else o.push('This box is a trap or junk.');
-  if(b.t!=='junk')o.push('This box is NOT junk.');if(b.t==='treasure'&&b.v>=50)o.push('This box holds at least 50 points of treasure.');
-  if(!(b.t==='treasure'&&b.v>=50))o.push('There is no big treasure (50+) in this box.');if(b.t==='thief'||b.t==='spy')o.push('Something special is inside this box.');return o}
-function mbPriv(n,b,peek){const h=Array(n).fill(null);const who=[...Array(n).keys()].filter(()=>Math.random()<.45);if(!who.length)who.push(rnd(n));who.forEach(k=>h[k]=pick(mbTruths(b)));
+  spy:['It glows a little','It feels light','Something rattles inside','It feels warm'],
+  gem:['It sparkles a little','Something clinks inside','It feels light','It glows a little'],
+  shield:['It feels heavy','Something rattles inside','It hums quietly'],
+  pouch:['Something clinks inside','It smells like old coins','It feels heavy']};
+MB_PUB.mimic=MB_PUB.treasure;
+const MB_GEM={r:'Ruby',g:'Emerald',b:'Sapphire'},MB_GC={r:'#e0245e',g:'#1fa463',b:'#2f6fd6'};
+const MB_MOD={std:['Sealed bid','Highest bid wins and pays it.'],second:['Bargain','Highest bid wins, but only pays the second-highest bid.'],allpay:['Everyone pays','Every bid is paid, win or lose. Highest bid takes the box.'],double:['Double or nothing','Whatever is inside counts twice: points, coins and traps.'],blind:['Fog','No public hint, but more players get a private hint.'],split:['Partners','The top two bidders both pay and split the points inside. An item goes to the higher bid.']};
+function mbDeck(){const gems=['r','g','b'].map(c=>({t:'gem',v:10,c}));
+  const rest=shuffle([{t:'treasure',v:30},{t:'treasure',v:50},{t:'treasure',v:80},{t:'treasure',v:40},{t:'junk',v:0},{t:'trap',v:-30},{t:'trap',v:-50},{t:'mimic',v:-40},{t:'thief',v:25},{t:'spy',v:0},{t:'shield',v:0},{t:'pouch',v:40}]);
+  const pickT=t=>{const i=rest.findIndex(b=>b.t===t);return i>=0?rest.splice(i,1)[0]:null};
+  const must=[pickT('treasure'),pickT('treasure'),Math.random()<.5?pickT('trap'):pickT('mimic')].filter(Boolean);
+  const d=shuffle([...gems,...must,...rest.slice(0,8-gems.length-must.length)]);
+  const mods=['std',...[...Array(7)].map(()=>pick(['std','second','allpay','double','blind','split','second','double']))];
+  return d.map((b,i)=>({...b,h:pick(MB_PUB[b.t]),m:mods[i]}))}
+const mbBad=b=>b.t==='trap'||b.t==='mimic';
+function mbTruths(b){const o=[];o.push(mbBad(b)?'This box could cost you points.':'This box will not cost you points.');
+  if(b.t!=='junk')o.push('This box is NOT empty.');
+  o.push(b.t==='treasure'&&b.v>=50?'At least 50 points of treasure inside.':'No treasure of 50 or more inside.');
+  if(['thief','spy','shield','pouch'].includes(b.t))o.push('It holds a special item, not points.');
+  o.push(b.t==='gem'?'Something sparkles: it is part of the gem set.':'No gems in this box.');
+  if(b.t==='mimic')o.push('Not everything that clinks is gold.');
+  return o}
+function mbPriv(n,b,peek){const h=Array(n).fill(null),pr=b.m==='blind'?.75:.45;const who=[...Array(n).keys()].filter(()=>Math.random()<pr);if(!who.length)who.push(rnd(n));who.forEach(k=>h[k]=pick(mbTruths(b)));
   if(peek!=null&&peek<n)h[peek]='Spyglass: this box contains '+mbName(b)+'.';return h}
-function mbName(b){return b.t==='treasure'?`treasure worth ${b.v}`:b.t==='junk'?'junk':b.t==='trap'?`a trap (${b.v})`:b.t==='thief'?"a thief's glove":'a spyglass'}
-function mbLabel(b){return b.t==='treasure'?`Treasure: +${b.v} points`:b.t==='junk'?'Junk: nothing inside':b.t==='trap'?`Trap! ${b.v} points`:b.t==='thief'?"Thief's glove: steal 25 points from the leader":'Spyglass: peek inside the next box'}
-function mbNew(n){const boxes=mbDeck();return {coins:Array(n).fill(100),pts:Array(n).fill(0),bx:0,boxes,priv:mbPriv(n,boxes[0],null),peek:null,res:null}}
-function mbResolve(g,bids,names){const b=g.boxes[g.bx],mx=Math.max(...bids),top=bids.map((x,k)=>x===mx?k:-1).filter(k=>k>=0);
-  const r={bids:[...bids],box:b,w:null,eff:''};g.peek=null;
-  if(mx<=0){r.eff='Nobody bid. The box goes unopened... it was '+mbName(b)+'.';return g.res=r}
-  if(top.length>1){r.eff=`Tied at ${mx}! Tied bids cancel out, nobody pays. It was ${mbName(b)}.`;return g.res=r}
-  const w=top[0];r.w=w;g.coins[w]-=mx;
-  if(b.t==='treasure'||b.t==='trap'){g.pts[w]+=b.v;r.eff=`${names(w)} pays ${mx} and gets ${mbLabel(b)}.`}
-  else if(b.t==='junk')r.eff=`${names(w)} pays ${mx} for... junk.`;
-  else if(b.t==='thief'){const others=g.pts.map((p,k)=>k===w?-1e9:p),lead=others.indexOf(Math.max(...others));const amt=Math.min(25,Math.max(0,g.pts[lead]));g.pts[lead]-=amt;g.pts[w]+=amt;r.eff=`${names(w)} pays ${mx} and steals ${amt} points from ${names(lead)}.`}
-  else {g.peek=w;r.eff=`${names(w)} pays ${mx} and gets the spyglass: they'll secretly see inside the next box.`}
+function mbName(b){return b.t==='treasure'?`treasure worth ${b.v}`:b.t==='junk'?'junk':b.t==='trap'?`a trap (${b.v})`:b.t==='mimic'?'a mimic (−40)':b.t==='thief'?"a thief's glove":b.t==='gem'?'a '+MB_GEM[b.c]:b.t==='shield'?'a shield':b.t==='pouch'?'a coin pouch':'a spyglass'}
+function mbLabel(b){return b.t==='treasure'?`Treasure: +${b.v} points`:b.t==='junk'?'Junk: nothing inside':b.t==='trap'?`Trap! ${b.v} points`:b.t==='mimic'?'Mimic! It looked like treasure: −40 points':b.t==='thief'?"Thief's glove: steal 25 points from the leader":b.t==='gem'?`${MB_GEM[b.c]}: +10, collect all 3 gems for +50`:b.t==='shield'?'Shield: blocks your next trap or theft':b.t==='pouch'?'Coin pouch: +40 coins to spend':'Spyglass: peek inside the next box'}
+function mbNew(n){const boxes=mbDeck();return {coins:Array(n).fill(100),pts:Array(n).fill(0),gem:Array(n).fill(''),sh:Array(n).fill(0),bx:0,boxes,priv:mbPriv(n,boxes[0],null),peek:null,res:null}}
+function mbHit(g,k,amt,names,why){/* lose points unless shielded */if(g.sh[k]>0){g.sh[k]--;return `${names(k)}'s shield blocks ${why}!`}g.pts[k]-=amt;return ''}
+function mbGive(g,b,w,mult,names){const nmw=names(w);
+  if(b.t==='treasure'){g.pts[w]+=b.v*mult;return `${nmw} gets ${b.v*mult} points.`}
+  if(mbBad(b)){const amt=-b.v*mult,bl=mbHit(g,w,amt,names,'the '+(b.t==='mimic'?'mimic':'trap'));return bl||`${nmw} loses ${amt} points.`}
+  if(b.t==='junk')return `${nmw} gets… junk.`;
+  if(b.t==='gem'){g.pts[w]+=10*mult;if(!g.gem[w].includes(b.c))g.gem[w]+=b.c;return `${nmw} gets a ${MB_GEM[b.c]} (+${10*mult})${g.gem[w].length===3?' and completes the gem set!':'.'}`}
+  if(b.t==='shield'){g.sh[w]+=mult;return `${nmw} gets ${mult>1?mult+' shields':'a shield'}.`}
+  if(b.t==='pouch'){g.coins[w]+=40*mult;return `${nmw} gets ${40*mult} coins.`}
+  if(b.t==='thief'){const others=g.pts.map((p,k)=>k===w?-1e9:p),lead=others.indexOf(Math.max(...others));const amt=Math.min(25*mult,Math.max(0,g.pts[lead]));
+    const bl=g.sh[lead]>0?(g.sh[lead]--,`${names(lead)}'s shield stops the thief!`):'';if(bl)return bl;g.pts[lead]-=amt;g.pts[w]+=amt;return `${nmw} steals ${amt} points from ${names(lead)}.`}
+  g.peek=w;return `${nmw} gets the spyglass: they'll secretly see inside the next box.`}
+function mbResolve(g,bids,names){const b=g.boxes[g.bx],m=b.m||'std',mult=m==='double'?2:1,srt=[...bids].sort((x,y)=>y-x),mx=srt[0],top=bids.map((x,k)=>x===mx?k:-1).filter(k=>k>=0);
+  if(!g.sh)g.sh=bids.map(()=>0);if(!g.gem)g.gem=bids.map(()=>'');
+  const r={bids:[...bids],box:b,w:null,w2:null,eff:'',m};g.peek=null;
+  if(m==='allpay')bids.forEach((x,k)=>g.coins[k]-=x);
+  const paid=m==='allpay'?' Everyone paid their bid.':'';
+  if(mx<=0){r.eff='Nobody bid. The box goes unopened… it was '+mbName(b)+'.';return g.res=r}
+  if(top.length>1&&m!=='split'){r.eff=`Tied at ${mx}! Tied bids cancel out${m==='allpay'?'':', nobody pays'}. It was ${mbName(b)}.`+paid;return g.res=r}
+  const w=top[0];r.w=w;
+  if(m==='split'){const w2=top.length>1?top[1]:bids.indexOf(srt[1]);if(srt[1]>0&&w2>=0&&w2!==w){r.w2=w2;g.coins[w]-=mx;g.coins[w2]-=bids[w2];
+      if(b.t==='treasure'||b.t==='gem'||mbBad(b)){const half=Math.trunc(b.v/2);if(mbBad(b)){const e1=mbHit(g,w,-half,names,'the trap'),e2=mbHit(g,w2,-half,names,'the trap');r.eff=`${names(w)} and ${names(w2)} split it: ${half} points each.`+(e1?' '+e1:'')+(e2?' '+e2:'')}
+        else{g.pts[w]+=half;g.pts[w2]+=half;if(b.t==='gem'&&!g.gem[w].includes(b.c))g.gem[w]+=b.c;r.eff=`${names(w)} and ${names(w2)} split it: +${half} each.${b.t==='gem'?` ${names(w)} keeps the ${MB_GEM[b.c]}.`:''}`}}
+      else r.eff=`${names(w)} and ${names(w2)} both pay. `+mbGive(g,b,w,1,names);return g.res=r}}
+  const price=m==='second'?Math.max(0,srt[1]||0):mx;if(m!=='allpay')g.coins[w]-=price;
+  r.eff=`${names(w)} ${m==='allpay'?'wins':'pays '+price+(m==='second'?' (the second-highest bid)':'')}. `+mbGive(g,b,w,mult,names)+paid;
   return g.res=r}
-const mbFinal=(g,k)=>g.pts[k]+Math.floor(g.coins[k]/5);
-function mbBoxArt(b,i,open){return `<div class="mbbox ${open?'open '+b.t:''}"><div class="mblid"></div><div class="mbbody"><b>${open?({treasure:'+'+b.v,junk:'0',trap:String(b.v),thief:'25',spy:'?'})[b.t]:'?'}</b></div><small>Box ${i+1} of 8</small></div><p class="mbhint">“${esc(b.h)}”</p>`}
-function mbTable(g,names){return `<table class="mbt"><tr><th>Player</th><th>Coins</th><th>Points</th></tr>${g.pts.map((p,k)=>`<tr><td>${esc(names(k))}</td><td>${g.coins[k]}</td><td><b>${p}</b></td></tr>`).join('')}</table>`}
+const mbSet=(g,k)=>g.gem[k].length===3?50:0;
+const mbFinal=(g,k)=>g.pts[k]+Math.floor(g.coins[k]/5)+mbSet(g,k);
+const mbIcon={treasure:b=>'+'+b.v,junk:()=>'0',trap:b=>String(b.v),mimic:()=>'−40',thief:()=>'🧤',spy:()=>'🔭',gem:()=>'💎',shield:()=>'🛡',pouch:()=>'💰'};
+function mbModHTML(b,i){const m=MB_MOD[b.m||'std'];return `<div class="mbmod m-${b.m||'std'}" data-ak="mm${i}"><b>${m[0]}</b><small>${m[1]}</small></div>`}
+function mbBoxArt(b,i,open){return `${mbModHTML(b,i)}<div class="mbbox ${open?'open '+b.t:''}" data-ak="${open?'mo':'mb'}${i}" ${open&&b.t==='gem'?`style="--gc:${MB_GC[b.c]}"`:''}><div class="mblid"></div><div class="mbbody"><b>${open?(mbIcon[b.t]||(()=>'?'))(b):'?'}</b></div><small>Box ${i+1} of 8</small></div><p class="mbhint">${b.m==='blind'&&!open?'🌫 The box is wrapped in fog: no public hint.':`“${esc(b.h)}”`}</p>`}
+function mbTable(g,names){return `<table class="mbt"><tr><th>Player</th><th>Coins</th><th>Points</th><th>Items</th></tr>${g.pts.map((p,k)=>`<tr><td>${esc(names(k))}</td><td>${g.coins[k]}</td><td><b>${p}</b></td><td>${[...(g.gem||[])[k]||''].map(c=>`<span class="mbgem" style="background:${MB_GC[c]}" title="${MB_GEM[c]}"></span>`).join('')}${(g.sh||[])[k]?'🛡'.repeat(g.sh[k]):''}${g.peek===k?'🔭':''}</td></tr>`).join('')}</table>`}
 function mbBidUI(cur,max,attr){return `<div class="mbbid"><div class="mbval">${cur}</div><div class="mbstep">${[-10,-1,1,10].map(d=>`<button class="chip" ${attr}="mbD" data-v="${d}">${d>0?'+':'−'}${Math.abs(d)}</button>`).join('')}</div><div class="mbstep"><button class="chip" ${attr}="mbD" data-v="-1000">0</button><button class="chip" ${attr}="mbD" data-v="1000">All in (${max})</button></div></div>`}
+function mbBidsHTML(r,names,i){return `<div class="mbbids">${[...r.bids.keys()].sort((a,b)=>r.bids[a]-r.bids[b]).map((k,j)=>`<span class="pill mbrev ${k===r.w||k===r.w2?'on':''}" data-ak="mr${i}_${k}" style="--d:${j*.35}s">${esc(names(k))}: ${r.bids[k]}</span>`).join('')}</div>`}
 function mbEnd(g,names){const sc=g.pts.map((_,k)=>mbFinal(g,k)),best=Math.max(...sc),ws=sc.map((x,k)=>x===best?k:-1).filter(k=>k>=0);
-  return {title:ws.length>1?'Tie: '+ws.map(names).join(' & '):names(ws[0])+' wins!',why:g.pts.map((p,k)=>`${names(k)}: ${p} + ${Math.floor(g.coins[k]/5)} coin bonus = ${sc[k]}`).join(' · ')}}
+  return {title:ws.length>1?'Tie: '+ws.map(names).join(' & '):names(ws[0])+' wins!',why:g.pts.map((p,k)=>`${names(k)}: ${p} + ${Math.floor(g.coins[k]/5)} coin bonus${mbSet(g,k)?' + 50 gem set':''} = ${sc[k]}`).join(' · ')}}
+const MB_RULES='<details class="brld"><summary>How it works</summary><p>Everyone starts with 100 coins. 8 boxes are auctioned with secret bids. Each box has an auction rule on top (Bargain, Everyone pays, Double or nothing, Fog, Partners). Some of you get a private hint about the box; hints are always true, but you can lie about yours out loud.</p><p>Inside: treasure, junk, traps, a mimic (looks like treasure, −40), 3 gems (+10 each, +50 for all three), a shield (blocks your next trap or theft), a coin pouch (+40 coins), a thief\'s glove and a spyglass.</p><p>Final score: points + 1 per 5 coins left + gem set bonus.</p></details>';
 function mbView(){const g=B,names=k=>nm(k);
   if(B.phase==='end')return [mbTable(g,names),endView()];
   const b=g.boxes[g.bx];
-  if(B.ph==='pass'){const k=B.cur;return [mbTable(g,names),`${mbBoxArt(b,g.bx)}<div class="kick">Pass the phone to ${esc(names(k))}</div><p class="note">Bids are secret. Only ${esc(names(k))} looks.</p><button class="big" data-a="mbMe">I'm ${esc(names(k))}</button>`]}
-  if(B.ph==='bid'){const k=B.cur;return ['',`${mbBoxArt(b,g.bx)}${g.priv[k]?`<div class="mbpriv"><small>Private hint (only you)</small>${esc(g.priv[k])}</div>`:'<p class="note">No private hint for you this round.</p>'}<div class="kick">${esc(names(k))}: you have ${g.coins[k]} coins</div>${mbBidUI(B.cb,g.coins[k],'data-a')}<button class="big" data-a="mbLock">Lock bid &amp; hide</button>`]}
-  if(B.ph==='open'){const r=g.res;return [mbTable(g,names),`${mbBoxArt(b,g.bx,true)}<div class="first">${esc(mbLabel(b))}</div><p>${esc(r.eff)}</p><div class="mbbids">${r.bids.map((x,k)=>`<span class="pill ${k===r.w?'on':''}">${esc(names(k))}: ${x}</span>`).join('')}</div><button class="big" data-a="mbNext">${g.bx>=7?'Final scores':'Next box'}</button>`]}
+  if(B.ph==='pass'){const k=B.cur;return [mbTable(g,names),`${mbBoxArt(b,g.bx)}<div class="kick">Pass the phone to ${esc(names(k))}</div><p class="note">Bids are secret. Only ${esc(names(k))} looks.</p><button class="big" data-a="mbMe">I'm ${esc(names(k))}</button>${MB_RULES}`]}
+  if(B.ph==='bid'){const k=B.cur;return ['',`${mbBoxArt(b,g.bx)}${g.priv[k]?`<div class="mbpriv" data-ak="mp${g.bx}_${k}"><small>Private hint (only you)</small>${esc(g.priv[k])}</div>`:'<p class="note">No private hint for you this round.</p>'}<div class="kick">${esc(names(k))}: you have ${g.coins[k]} coins</div>${mbBidUI(B.cb,g.coins[k],'data-a')}<button class="big" data-a="mbLock">Lock bid &amp; hide</button>`]}
+  if(B.ph==='open'){const r=g.res;return [mbTable(g,names),`${mbBoxArt(b,g.bx,true)}<div class="first">${esc(mbLabel(b))}</div><p>${esc(r.eff)}</p>${mbBidsHTML(r,names,g.bx)}<button class="big" data-a="mbNext">${g.bx>=7?'Final scores':'Next box'}</button>`]}
   return ['','']}
 function mbAct(a,v){const g=B;
   if(a==='mbMe'){B.ph='bid';B.cb=0;return draw()}
@@ -1720,7 +1954,7 @@ function cnReveal(g,i){if(g.rv[i]!=='0')return null;g.rv=g.rv.slice(0,i)+'1'+g.r
 function cnSwap(g){g.clue=null;g.gl=0;if(g.coop){g.tl--;if(g.tl<=0){g.win='lose';g.why='Out of clues.';return 'end'}return 'clue'}g.turn=g.turn==='r'?'b':'r';return 'clue'}
 function cnGrid(g,o){/* o: {spy, pick(i)=>attrs, sel} */
   return `<div class="cngrid">${g.w.map((wi,i)=>{const c=g.k[i],rv=g.rv[i]==='1',cls=rv?`rv cn${c}`:o.spy?`sk cn${c}`:'';const at=!rv&&o.pick?o.pick(i):'';
-    return `<button class="cnw ${cls} ${o.sel===i?'sel':''}" ${at||'disabled'}><span>${esc(CN_WORDS[wi])}</span>${rv&&c==='a'?'<i>assassin</i>':''}</button>`}).join('')}</div>`}
+    return `<button class="cnw ${cls} ${o.sel===i?'sel':''}" ${rv?`data-ak="cn${i}"`:''} ${at||'disabled'}><span>${esc(CN_WORDS[wi])}</span>${rv&&c==='a'?'<i>assassin</i>':''}</button>`}).join('')}</div>`}
 function cnScore(g){return g.coop?`<div class="meta"><span>Agents left: <b>${cnLeft(g,'b')}</b> / 9</span><span>Clues left: <b>${g.tl}</b></span></div>`:
   `<div class="meta"><span style="color:${CNC.r}">Red left: <b>${cnLeft(g,'r')}</b></span><span style="color:${CNC.b}">Blue left: <b>${cnLeft(g,'b')}</b></span></div>`}
 function cnTurnBar(g){return g.coop?`<div class="cnturn" style="background:${CNC.b}">Your team's turn${g.clue?` · clue: <b>${esc(g.clue.w)} ${g.clue.n}</b>`:''}</div>`:`<div class="cnturn" style="background:${CNC[g.turn]}">${CNT[g.turn]} team's turn${g.clue?` · clue: <b>${esc(g.clue.w)} ${g.clue.n}</b> · ${g.gl>20?'unlimited':g.gl+' guess'+(g.gl===1?'':'es')+' left'}`:''}</div>`}
@@ -1762,7 +1996,7 @@ function trView(){const pl=trPlan(S.p),r=B.r,last=r>=pl.mins.length-1;
   let body='';
   if(B.ph==='lead')body=`<div class="kick">Round ${r+1}</div><p>${r===0?'Everyone go to the room on your card. ':''}Each room picks a leader (point on 3).</p><button class="big" data-a="trGo">Start round ${r+1} (${pl.mins[r]} min)</button>`;
   if(B.ph==='run')body=`<div class="kick">Round ${r+1} · ${pl.hos[r]} hostage${pl.hos[r]>1?'s':''} at the end</div><div class="trtime" id="trT">${trFmt(B.end-Date.now())}</div><button class="ghost" data-a="trStop">End round now</button>`;
-  if(B.ph==='swap')body=`<div class="trtime up">Time's up!</div><p style="font-size:18px">Each leader sends <b>${pl.hos[r]} hostage${pl.hos[r]>1?'s':''}</b> to the other room. Swap them now.</p><button class="big" data-a="trNext">${last?'Go to the reveal':`Next: round ${r+2}`}</button>`;
+  if(B.ph==='swap')body=`<div class="trtime up" data-ak="tu${typeof st!=='undefined'&&st&&st.r!=null?st.r:B.r}">Time's up!</div><p style="font-size:18px">Each leader sends <b>${pl.hos[r]} hostage${pl.hos[r]>1?'s':''}</b> to the other room. Swap them now.</p><button class="big" data-a="trNext">${last?'Go to the reveal':`Next: round ${r+2}`}</button>`;
   if(B.ph==='final')body=`<div class="kick">The reveal</div><p>${G.tr.ro.includes('G')?'<b>Gambler:</b> say which team you think won before anyone reveals. ':''}${G.tr.ro.includes('D')?'<b>Doctor &amp; Engineer:</b> if you never card shared with your President / Bomber, your team loses. ':''}Now everyone in each room shows their card.</p><button class="big" style="background:${TRCOL.red}" data-a="trWin" data-v="red">Bomber is in the President's room: Red wins</button><button class="big" style="background:${TRCOL.blue}" data-a="trWin" data-v="blue">Different rooms: Blue wins</button>`;
   const peek=B.peek!=null?`<div class="trpeek">${trCardHTML(G.tr.ro[B.peek])}<button class="big" data-a="trPeek" data-v="-1">Hide card</button></div>`:
     `<details class="trshare"><summary>Card share on this phone</summary><p class="note">Pick your own number to show your card to the person next to you.</p><div class="chips">${G.tr.ro.map((_,k)=>`<button class="chip" data-a="trPeek" data-v="${k}">${esc(nm(k))}</button>`).join('')}</div></details>`;
@@ -1774,8 +2008,9 @@ function trAct(a,v){const pl=trPlan(S.p);
   if(a==='trPeek'){B.peek=v<0?null:v;return draw()}
   if(a==='trWin')return endGame(v==='red'?'Red wins!':'Blue wins!',v==='red'?'The Bomber ended in the President\'s room.':'The President got away from the Bomber.')}
 setInterval(()=>{
-  if(typeof G!=='undefined'&&G&&G.board==='tr'&&B&&B.ph==='run'&&!$('board').hidden){const t=$('trT'),left=B.end-Date.now();if(t)t.textContent=trFmt(left);if(left<=0){B.ph='swap';try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}draw()}}
-  if(MP.r&&MP.g==='tr'&&MP.st){const st=hostSt();if(st&&st.ph==='run'){const t=$('trT');if(t)t.textContent=trFmt(st.end-hostNow());if(MP.host&&Date.now()>=st.end)hostTick()}}},500);
+  if(typeof G!=='undefined'&&G&&G.board==='tr'&&B&&B.ph==='run'&&!$('board').hidden){const t=$('trT'),left=B.end-Date.now();if(t){t.textContent=trFmt(left);t.classList.toggle('hurry',left<=10000)}if(left<=0){B.ph='swap';try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}draw()}}
+  if(MP.r&&MP.g==='pb'&&MP.st){const st=hostSt();if(st){const c=$('pbClock');if(c){const lf=(st.ph==='final'?st.fEnd:st.endT)-hostNow();c.textContent=trFmt(lf);c.classList.toggle('hurry',lf<=30000)}if(MP.host&&['cap','hack','test','show','final'].includes(st.ph))hostTick()}}
+  if(MP.r&&MP.g==='tr'&&MP.st){const st=hostSt();if(st&&st.ph==='run'){const t=$('trT');if(t){const lf=st.end-hostNow();t.textContent=trFmt(lf);t.classList.toggle('hurry',lf<=10000)}if(MP.host&&Date.now()>=st.end)hostTick()}}},500);
 const hostNow=()=>MP.host?Date.now():Date.now()+(MP.hoff||0);
 const VIEWS_EXTRA={tr:()=>trView(),cn:()=>cnView(),mb:()=>mbView()},ACTS_EXTRA={tr:trAct,cn:cnAct,mb:mbAct};
 const VIEWS={sh:()=>shView(),av:()=>avView(),botc:()=>botcView(),wl:()=>wlView(),ld:()=>ldView(),bomb:()=>bombView(),manual:()=>manualView(),bomb3:()=>bomb3View(),...VIEWS_EXTRA};
@@ -1889,13 +2124,13 @@ GM.av={name:'Avalon',min:5,max:10,auto:['vres','mres'],lobbyNote:'Leadership mov
     return roleBtn+`<div class="kick">Vote on mission ${st.mi+1}'s team</div><div class="first" style="font-size:22px">${list(st.tm)}</div><p class="note" style="margin:0 0 8px">Votes stay secret until everyone has voted. Majority approves; a tie rejects.</p>
       ${ballots('vote',mv,'Approve','Reject')}
       <p class="note">Still voting: ${list(waitList(st.vd))}</p>`+stuck(waitList(st.vd))}
-  if(st.ph==='vres')return `<div class="kick">Votes are in</div><div class="stamp ${st.ok?'ok':'bad'}">${st.ok?'Approved':'Rejected'}</div><dl class="kv">${st.seats.map((_,j)=>`<dt>${nm(j)}</dt><dd>${vchip(st.vt[j],'Approve','Reject')}</dd>`).join('')}</dl>${!st.ok&&st.rj>=5?'<p class="news" style="margin-top:10px">That was the 5th rejection in a row.</p>':''}`+cont;
+  if(st.ph==='vres')return `<div class="kick">Votes are in</div><div class="stamp ${st.ok?'ok':'bad'}" data-ak="st${st.step}">${st.ok?'Approved':'Rejected'}</div><dl class="kv">${st.seats.map((_,j)=>`<dt>${nm(j)}</dt><dd>${vchip(st.vt[j],'Approve','Reject')}</dd>`).join('')}</dl>${!st.ok&&st.rj>=5?'<p class="news" style="margin-top:10px">That was the 5th rejection in a row.</p>':''}`+cont;
   if(st.ph==='mission'){const on=st.tm.includes(me),pos=st.tm.indexOf(me),done=st.md&&st.md[pos],mm=MI.s===st.step?MI.m:undefined,wait=st.tm.filter((_,i)=>!(st.md&&st.md[i]));
     let b=on?`<div class="kick">You're on the mission. Play a card in secret.</div><div class="pols">${missionCard(1,{attr:'data-m',a:'play',style:sel(mm===1)})}${missionCard(0,{attr:'data-m',a:'play',dis:!evilMe,style:sel(mm===0),note:evilMe?'':'Good can\'t fail'})}</div>${done?'<p style="font-weight:800">Card played. You can still change it until everyone is in.</p>':''}`
       :roleBtn+`<div class="kick">Mission ${st.mi+1} is underway</div><p class="first" style="font-size:22px">${list(st.tm)}</p>`;
     return b+`<p class="note">Waiting for: ${list(wait)}</p>`+stuck(wait)}
   if(st.ph==='mres'){const cards=[...Array(st.mr[0]).fill(1),...Array(st.mr[1]).fill(0)];
-    return `<div class="kick">Mission ${st.mi+1} results</div><div class="pols">${cards.map(v=>missionCard(v)).join('')}</div><div class="banner ${st.mok?'ok':'bad'}"><svg viewBox="0 0 40 40" aria-hidden="true">${st.mok?CHALICE:DAGGER}</svg>${st.mok?'Mission succeeded':'Mission sabotaged'}</div>`+cont}
+    return `<div class="kick">Mission ${st.mi+1} results</div><div class="pols" data-ak="mr${st.mi}">${cards.map(v=>missionCard(v)).join('')}</div><div class="banner ${st.mok?'ok':'bad'}" data-ak="bn${st.mi}" style="--d:${.35*cards.length+.2}s"><svg viewBox="0 0 40 40" aria-hidden="true">${st.mok?CHALICE:DAGGER}</svg>${st.mok?'Mission succeeded':'Mission sabotaged'}</div>`+cont}
   if(st.ph==='assassin'){const a=st.ro.indexOf('a'),evil=[...st.ro].map((c,j)=>AV[AVC[c]].team==='evil'?j:-1).filter(j=>j>=0);
     return `<div class="kick">Good won 3 missions, but…</div><div class="first" style="font-size:28px">The Assassin strikes</div><p>Evil players are revealed: <b>${list(evil)}</b>. They can talk it over.</p>`+
       stuck([a])+(me===a?`<p style="font-weight:800">You're the Assassin. Who is Merlin?</p><div class="pgrid">${st.seats.map((_,j)=>`<button data-m="stab" data-v="${j}" ${evil.includes(j)?'disabled':''}>${nm(j)}</button>`).join('')}</div>`:`<p class="note">Waiting for ${nm(a)} (the Assassin) to choose.</p>`)}
@@ -1954,8 +2189,8 @@ GM.sh={name:'Secret Hitler',min:5,max:10,auto:['vres'],lobbyNote:'The presidency
   if(r==='h')info=n<=6?'Your Fascist: '+fas.map(nm).join(', ')+'.':"You don't know who your Fascists are, but they know you.";
   return `<div class="pol ${r==='l'?'pl':'pf'} rcard"><small>Your secret role · ${r==='l'?'Liberal party':'Fascist party'}</small><span style="font-size:26px">${R.name}</span><div style="font-size:15px">${esc(R.desc)}</div>${info?`<div class="rinfo">${esc(info)}</div>`:''}<details style="width:100%"><summary style="color:#fff">How to play it</summary><div class="det">${detHTML(R)}</div></details></div>`},
  head(st,n,x){const pw=SH_POW(n);
-  return `<div class="trk"><b>Liberal</b><div class="pslots s5">${[...Array(5)].map((_,i)=>`<div class="pslot ${i<st.lib?'on pl':''}">${i<st.lib?`<svg viewBox="0 0 40 40" class="pd-ic">${LAUREL}</svg>`:''}${i===4?'<small>Win</small>':''}</div>`).join('')}</div></div>
-   <div class="trk"><b>Fascist</b><div class="pslots s6">${[...Array(6)].map((_,i)=>`<div class="pslot ${i<st.fas?'on pf':''}">${i<st.fas?`<svg viewBox="0 0 40 40" class="pd-ic">${SKULL}</svg>`:''}<small>${i===5?'Win':pw[i]?POWNAME[pw[i]]:''}</small></div>`).join('')}</div></div>
+  return `<div class="trk"><b>Liberal</b><div class="pslots s5">${[...Array(5)].map((_,i)=>`<div class="pslot ${i<st.lib?'on pl':''}" ${i<st.lib?`data-ak="pl${i}"`:''}>${i<st.lib?`<svg viewBox="0 0 40 40" class="pd-ic">${LAUREL}</svg>`:''}${i===4?'<small>Win</small>':''}</div>`).join('')}</div></div>
+   <div class="trk"><b>Fascist</b><div class="pslots s6">${[...Array(6)].map((_,i)=>`<div class="pslot ${i<st.fas?'on pf':''}" ${i<st.fas?`data-ak="pf${i}"`:''}>${i<st.fas?`<svg viewBox="0 0 40 40" class="pd-ic">${SKULL}</svg>`:''}<small>${i===5?'Win':pw[i]?POWNAME[pw[i]]:''}</small></div>`).join('')}</div></div>
    <div class="meta"><span>Failed governments: ${[0,1,2].map(i=>`<i class="dot ${i<st.tr?'on':''}"></i>`).join('')}</span><span>President: <b>${x.nm(st.pres)}</b></span></div>${st.fas>=3?'<p class="note" style="margin:4px 0 0">Danger: if Hitler is elected Chancellor now, Fascists win.</p>':''}`},
  body(st,n,x){const {me,MI,nm,list,stuck,waitList,cont,roleBtn,isHost}=x,pres=st.pres,dead=!shAlive(st,me),news=st.msg?`<p class="news">${esc(st.msg)}</p>`:'';
   const pol=(c,a,i,l)=>polDoc(c,{attr:'data-m',a,i,label:l});
@@ -1965,7 +2200,7 @@ GM.sh={name:'Secret Hitler',min:5,max:10,auto:['vres'],lobbyNote:'The presidency
   if(st.ph==='vote'){const mv=MI.s===st.step?MI.v:undefined,wait=waitList(st.vd);
     return deadNote+roleBtn+`<div class="kick">Vote on this government</div><div class="first" style="font-size:24px">${nm(pres)} + ${nm(st.chan)}</div><p class="note" style="margin:0 0 8px">President + Chancellor. Votes are secret until everyone has voted. A tie fails.</p>`+
       (dead?'':ballots('vote',mv,'Ja!','Nein'))+`<p class="note">Still voting: ${list(wait)}</p>`+stuck(wait)}
-  if(st.ph==='vres')return `<div class="kick">Votes are in</div><div class="stamp ${st.ok?'ok':'bad'}">${st.ok?'Elected':'Rejected'}</div><dl class="kv">${st.seats.map((_,j)=>st.vt[j]===-1?'':`<dt>${nm(j)}</dt><dd>${vchip(st.vt[j],'Ja!','Nein')}</dd>`).join('')}</dl>`+cont;
+  if(st.ph==='vres')return `<div class="kick">Votes are in</div><div class="stamp ${st.ok?'ok':'bad'}" data-ak="st${st.step}">${st.ok?'Elected':'Rejected'}</div><dl class="kv">${st.seats.map((_,j)=>st.vt[j]===-1?'':`<dt>${nm(j)}</dt><dd>${vchip(st.vt[j],'Ja!','Nein')}</dd>`).join('')}</dl>`+cont;
   if(st.ph==='pdisc')return me===pres?`<div class="kick">President: secret</div><p style="margin:4px 0 10px">You drew 3 policies. <b>Tap one to throw away.</b> The other two go to the Chancellor.</p><div class="pols">${[...st.hand].map((c,i)=>pol(c,'disc',i,'Discard')).join('')}</div>`:roleBtn+`<div class="kick">${nm(pres)} (President) is choosing policies</div>`+stuck([pres]);
   if(st.ph==='cplay')return me===st.chan?`<div class="kick">Chancellor: secret</div><p style="margin:4px 0 10px">The President passed you 2. <b>Tap the one to play.</b></p><div class="pols">${[...st.hand].map((c,i)=>pol(c,'cplay',i,'Play this')).join('')}</div>${st.fas>=5&&!st.vu?'<button class="ghost" data-m="veto">Ask the President to veto both</button>':''}`:roleBtn+`<div class="kick">${nm(st.chan)} (Chancellor) is choosing a policy</div>`+stuck([st.chan]);
   if(st.ph==='vask')return me===pres?`<div class="kick">Veto requested</div><p>The Chancellor wants to throw out both policies. Do you agree?</p><button class="big" data-m="va" data-v="1">Yes, veto both</button><button class="big" data-m="va" data-v="0" style="background:var(--card);color:var(--ink)">No, Chancellor must play one</button>`:`<div class="kick">The Chancellor asked for a veto. ${nm(pres)} is deciding.</div>`+stuck([pres]);
@@ -2118,8 +2353,8 @@ GM.mm={name:'Murder Mystery',min:3,max:10,after:'rd',auto:[],lobbyNote:'Each gam
  roleCard(st,me){if(me<0||!st.chars)return '';const K=me===st.M;return `<div class="mmcard ${K?'killer':''}"><small>Your character</small><b>${st.chars[me]}</b><p>You're wearing a <b>${mmItem(st,me)}</b> (everyone can see it).</p><p><b>Secret:</b> ${MM_SEC[st.secs[me]]}</p>${K?'<p class="mmk">You are the KILLER. Only you can lie about the murder.</p>':'<p>You are innocent. Tell the truth about the murder (you may hide your secret).</p>'}</div>`},
  head(st,n,x){const S1=MM_SET[st.set];return `<div class="mmscene"><b>${S1.scene}.</b> ${S1.victim}, was found dead in the <b>${st.mroom}</b> at ${MMT}.</div><div class="mmcast">${st.seats.map((_,j)=>`<span>${x.nm(j)} <i>${st.chars[j]} · ${mmItem(st,j)}</i></span>`).join('')}</div>`},
  body(st,n,x){const {me,isHost,nm}=x;if(me<0)return '';const S1=MM_SET[st.set];
-  if(st.ph==='end'){const K=st.M,inn=st.win==='inn';return `<div class="first" style="color:${inn?'#2f6fd6':'#b3140a'}">${inn?'The killer is caught!':'The killer got away!'}</div><p>${st.acc!=null?`The group accused ${nm(st.acc)}.`:'The vote was tied, so nobody was arrested.'}</p><div class="mmstory"><p><b>What really happened:</b> ${nm(K)} (${st.chars[K]}) killed ${S1.victim} in the ${st.mroom} at ${MMT} with ${MM_WEP[st.W]}, wearing a ${mmItem(st,K)}.</p><p>${st.seats.map((_,j)=>j===K?'':`${nm(j)} was really in the ${st.loc[j]}.`).join(' ')}</p></div>`+(isHost?'<button class="big" data-m="again">Back to the lobby</button>':'<p class="note">The host can start another game.</p>')}
-  if(st.ph==='rd'){const mine=[0,1,2].slice(0,st.r+1).map(r=>st.clues[r][me].map(t=>`<li class="${r===st.r?'new':''}"><small>Round ${r+1}</small>${mmClue(st,t,r)}</li>`).join('')).join('');
+  if(st.ph==='end'){const K=st.M,inn=st.win==='inn';return `<div class="first" style="color:${inn?'#2f6fd6':'#b3140a'}">${inn?'The killer is caught!':'The killer got away!'}</div><p>${st.acc!=null?`The group accused ${nm(st.acc)}.`:'The vote was tied, so nobody was arrested.'}</p><div class="mmstory" data-ak="ms"><p><b>What really happened:</b> ${nm(K)} (${st.chars[K]}) killed ${S1.victim} in the ${st.mroom} at ${MMT} with ${MM_WEP[st.W]}, wearing a ${mmItem(st,K)}.</p><p>${st.seats.map((_,j)=>j===K?'':`${nm(j)} was really in the ${st.loc[j]}.`).join(' ')}</p></div>`+(isHost?'<button class="big" data-m="again">Back to the lobby</button>':'<p class="note">The host can start another game.</p>')}
+  if(st.ph==='rd'){const mine=[0,1,2].slice(0,st.r+1).map(r=>st.clues[r][me].map((t,ci)=>`<li class="${r===st.r?'new':''}" data-ak="mc${r}_${ci}" style="--d:${ci*.2}s"><small>Round ${r+1}</small>${mmClue(st,t,r)}</li>`).join('')).join('');
     return `<div class="kick">Round ${st.r+1} of 3</div><p>Read your clues privately. Share, hide, or bend them. Then question each other out loud.</p><ul class="mmclues">${mine}</ul><details class="brld"><summary>My character</summary>${this.roleCard(st,me)}</details>${isHost?`<button class="big" data-m="cont">${st.r>=2?'Time to vote':'Next round: new clues'}</button>`:'<p class="note">The host moves to the next round.</p>'}`}
   if(st.ph==='vote'){const mine=curIn(st);if(mine&&mine.s===st.step&&mine.v!=null){const w=st.seats.map((_,k)=>k).filter(k=>!(st.vd&&st.vd[k]));return `<p class="news">Vote in.${w.length?' Waiting for: '+w.map(nm).join(', '):''}</p>`}
     return `<div class="kick">Who is the killer?</div><div class="cpacts">${st.seats.map((_,j)=>j===me?'':`<button class="cpact" data-m="mmV" data-v="${j}"><b>${nm(j)}</b><small>${st.chars[j]} · ${mmItem(st,j)}</small></button>`).join('')}</div>`}
@@ -2162,84 +2397,146 @@ GM.si={name:'Survive the Internet',min:3,max:8,auto:['res'],lobbyNote:'3 rounds.
   if(st.ph==='twist'){if(st.tw[me]!=null)return `<p class="news">Twist saved. Mwahaha.</p>${wait(st.tw)}`;const src=st.asg[me],f=SI_F[st.fr[me]];
     return `<div class="kick">Step 2: ruin it</div><p>${nm(src)} answered <i>“${esc(SI_Q[st.q[src]])}”</i> with:</p><div class="pbq">“${esc(st.ans[src])}”</div><p>Make it look terrible. Write the <b>${esc(f[1].toLowerCase())}</b> their answer will appear under:</p><input id="siIn" class="siin" type="text" maxlength="70" autocomplete="off" placeholder="${esc(f[1])}"><button class="big" data-m="siT">Post it</button>`}
   const rn=j=>esc(st.seats[j][1]);
-  if(st.ph==='vote'){const mine=st.votes[me];return `<div class="kick">Step 3: vote for the most ruined post</div>${st.seats.map((_,j)=>`<div class="siwrap">${siPost(st,j,rn)}${j===me?'<p class="note">Yours</p>':mine==null?`<button class="ghost" data-m="siV" data-v="${j}">Vote for this one</button>`:''}</div>`).join('')}${mine!=null?`<p class="news">Vote in.</p>${wait(st.votes)}`:''}`}
+  if(st.ph==='vote'){const mine=st.votes[me];return `<div class="kick">Step 3: vote for the most ruined post</div>${st.seats.map((_,j)=>`<div class="siwrap" data-ak="sv${st.rd}_${j}" style="--d:${j*.12}s">${siPost(st,j,rn)}${j===me?'<p class="note">Yours</p>':mine==null?`<button class="ghost" data-m="siV" data-v="${j}">Vote for this one</button>`:''}</div>`).join('')}${mine!=null?`<p class="news">Vote in.</p>${wait(st.votes)}`:''}`}
   if(st.ph==='res'){const cnt=Array(n).fill(0);st.votes.forEach(v=>cnt[v]++);const order=[...Array(n).keys()].sort((a,b)=>cnt[b]-cnt[a]);
-    return `<div class="kick">Results</div>${order.map(j=>`<div class="siwrap">${siPost(st,j,rn)}<p class="note"><b>${cnt[j]} vote${cnt[j]===1?'':'s'}</b> · twisted by ${nm(j)}</p></div>`).join('')}${isHost?`<button class="big" data-m="cont">${st.rd>=2?'Final scores':'Next round'}</button>`:''}`}
+    return `<div class="kick">Results</div>${order.map((j,oi)=>`<div class="siwrap" data-ak="sr${st.rd}_${j}" style="--d:${(order.length-1-oi)*.35}s">${siPost(st,j,rn)}<p class="note"><b>${cnt[j]} vote${cnt[j]===1?'':'s'}</b> · twisted by ${nm(j)}</p></div>`).join('')}${isHost?`<button class="big" data-m="cont">${st.rd>=2?'Final scores':'Next round'}</button>`:''}`}
   return ''},
  click(a,v,st){if(a==='siA'||a==='siT'){const val=siClean(($('siIn')||{}).value,70);if(!val)return null;return a==='siA'?{a:val}:{t:val}}if(a==='siV')return {v}}};
 /* ===== Push the Button ===== */
-const PBT={text:PB_TXT,num:PB_NUM,pick:PB_PICK};
+const PB_DRAW=[["Draw a cat","Draw a dog"],["Draw a house","Draw a castle"],["Draw the sun","Draw a cookie"],["Draw a fish","Draw a bird"],["Draw a tree","Draw a flower"],["Draw a car","Draw a boat"],["Draw a slice of pizza","Draw a slice of cake"],["Draw a snowman","Draw a robot"],["Draw a smiley face","Draw a clock"],["Draw a mountain","Draw a pyramid"],["Draw an umbrella","Draw a mushroom"],["Draw a guitar","Draw a tennis racket"],["Draw a rocket","Draw a pencil"],["Draw a spider","Draw an octopus"],["Draw an ice cream cone","Draw a torch"]];
+const PB_BRAIN=[["Name 3 things that are red","Name 3 things that are hot"],["Name 3 things in a classroom","Name 3 things in an office"],["Name 3 animals that swim","Name 3 animals that fly"],["Name 3 breakfast foods","Name 3 desserts"],["Name 3 things you take camping","Name 3 things you take to the beach"],["Name 3 sports with a ball","Name 3 board or card games"],["Name 3 jobs that wear a uniform","Name 3 jobs that use a computer"],["Name 3 fruits","Name 3 vegetables"],["Name 3 things that are cold","Name 3 things that are white"],["Name 3 movie snacks","Name 3 party foods"],["Name 3 things with wheels","Name 3 things with wings"],["Name 3 things in a bathroom","Name 3 things in a kitchen"]];
+const PB_DEC=[["FISH","BIRD"],["RAIN","SNOW"],["BEAR","WOLF"],["LIME","PEAR"],["GOLD","IRON"],["SHIP","BOAT"],["CAKE","PIES"],["DUCK","GOAT"],["MILK","SODA"],["ROCK","SAND"],["STAR","MOON"],["LAMP","DESK"],["PLUM","KIWI"],["FROG","TOAD"],["COAT","SOCK"]];
+const PB_SYM=['◆','●','▲','■','★','✚','☾','✿','♠','♣','♥','⬢'];
+const PBT={text:PB_TXT,num:PB_NUM,pick:PB_PICK,draw:PB_DRAW,brain:PB_BRAIN,dec:PB_DEC};
+const PBN={text:'Write it',num:'Rate it',pick:'Point at someone',draw:'Draw it',brain:'Brainstorm',dec:'Decode it'};
+const PBD={text:'Type a short answer.',num:'Pick a number.',pick:'Choose a crew member.',draw:'Sketch the prompt on your screen.',brain:'List 3 things.',dec:'Use the symbol key to decode a word.'};
 const pbAl=n=>n<=6?1:2;
-function pbQ(st,i,alien){const t=st.tests[i];return PBT[t.t][t.i][alien?1:0]}
-GM.pb={name:'Push the Button',min:4,max:10,after:'test',auto:[],lobbyNote:'Aliens get a slightly different question each test. Find them before the tests run out.',
- start(st,n){const A=pbAl(n),ro=shuffle([...Array(A).fill(1),...Array(n-A).fill(0)]);const pk=(arr,c)=>shuffle([...arr.keys()]).slice(0,c);
-  const tests=shuffle([...pk(PB_TXT,3).map(i=>({t:'text',i})),...pk(PB_NUM,2).map(i=>({t:'num',i})),...pk(PB_PICK,2).map(i=>({t:'pick',i}))]);
-  Object.assign(st,{ro,tests,ti:0,ans:Array(n).fill(null),hist:[],btn:Array(n).fill(0),nom:null,pusher:null,ret:null,win:null,why:''});return 'roles'},
+const PB64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+const pbEnc=strokes=>strokes.map(s=>s.map(([x,y])=>PB64[x]+PB64[y]).join('')).join('.');
+const pbDec=str=>String(str||'').split('.').map(s=>{const o=[];for(let i=0;i+1<s.length;i+=2){const x=PB64.indexOf(s[i]),y=PB64.indexOf(s[i+1]);if(x>=0&&y>=0)o.push([x,y])}return o}).filter(s=>s.length);
+const pbSvg=(strokes,cls)=>`<svg viewBox="0 0 63 63" class="pbsvg ${cls||''}">${strokes.map(s=>s.length===1?`<circle cx="${s[0][0]}" cy="${s[0][1]}" r="1.2"/>`:`<polyline points="${s.map(p=>p.join(',')).join(' ')}"/>`).join('')}</svg>`;
+function pbPrompt(st,alien){const t=st.test;return PBT[t.t][t.i][alien?1:0]}
+function pbAlienView(st,k){return st.ro[k]===1||(st.test&&st.test.hk&&st.test.hk.includes(k))}
+function pbKey(st,alien){/* decode test: symbol key */const t=st.test,w=PB_DEC[t.i][alien?1:0];const syms=t.sy;const key=syms.slice(0,w.length).map((s,i)=>[s,w[i]]);t.dec.forEach((s,i)=>key.push([s,'ETAOINRL'[(i*3+t.i)%8]]));return key.sort((a,b)=>a[0].localeCompare(b[0]))}
+GM.pb={name:'Push the Button',min:4,max:10,after:'cap',auto:[],timer:1,lobbyNote:'A rotating captain picks each test and who takes it. Aliens can hack a test. Mission clock is set in setup.',
+ start(st,n){const A=pbAl(n),ro=shuffle([...Array(A).fill(1),...Array(n-A).fill(0)]),o=S.pb||{},mins=o.min||Math.max(8,Math.min(14,n+4));
+  Object.assign(st,{ro,cap:rnd(n),btn:Array(n).fill(0),hk:ro.map(r=>r&&o.hack!==false?1:0),used:{},rd:0,test:null,ans:{},nom:null,pusher:null,ret:null,win:null,why:'',endT:Date.now()+mins*60000,mins,hist:[],offer:this.offer(st)});return 'roles'},
+ offer(st){const ts=Object.keys(PBT);return shuffle(ts).slice(0,3)},
+ pick(st,t){const used=st.used[t]||(st.used[t]=[]);let pool=[...PBT[t].keys()].filter(i=>!used.includes(i));if(!pool.length){st.used[t]=[];pool=[...PBT[t].keys()]}const i=pick(pool);st.used[t].push(i);return i},
  pushIn(st,inOf,n){const A=pbAl(n);for(let k=0;k<n;k++){const x=inOf(k);if(x&&Array.isArray(x.push)&&!st.btn[k]&&x.push.length===A&&new Set(x.push).size===A&&x.push.every(j=>Number.isInteger(j)&&j>=0&&j<n))return {k,nom:x.push}}return null},
- tick(c){const {st,inOf,next,n,same}=c;
-  if(st.ph==='test'||st.ph==='show'||st.ph==='final'){const p=this.pushIn(st,inOf,n);if(p){st.pusher=p.k;st.nom=p.nom;st.ret=st.ph;return next('vote')}}
-  if(st.ph==='test'){const t=st.tests[st.ti];let ch=false;
-    for(let k=0;k<n;k++){const x=inOf(k);if(!x||x.a==null||st.ans[k]!=null)continue;let a=x.a;
-      if(t.t==='text'){a=String(a).replace(/\s+/g,' ').trim().slice(0,40);if(!a)continue}else if(t.t==='num'){a=Number(a);if(!Number.isFinite(a))continue;a=Math.round(a*10)/10}else{if(!Number.isInteger(a)||a<0||a>=n)continue}
+ tick(c){const {st,inOf,next,n,same}=c;const now=Date.now();
+  if(['cap','hack','test','show'].includes(st.ph)&&now>=st.endT){st.fEnd=now+60000;st.last='The mission clock ran out!';return next('final')}
+  if(st.ph==='final'&&now>=st.fEnd){st.win='aliens';st.why='Time ran out before the crew ejected the aliens.';return next('end')}
+  if(['cap','test','show','final'].includes(st.ph)){const p=this.pushIn(st,inOf,n);if(p){st.pusher=p.k;st.nom=p.nom;st.ret=st.ph;return next('vote')}}
+  if(st.ph==='cap'){const x=inOf(st.cap);if(x&&x.cap&&st.offer.includes(x.cap.t)&&Array.isArray(x.cap.who)){const who=[...new Set(x.cap.who)].filter(j=>Number.isInteger(j)&&j>=0&&j<n);
+      if(who.length>=2&&who.length<=Math.min(4,n)){const t=x.cap.t,i=this.pick(st,t);st.test={t,i,who,hk:[]};if(t==='dec'){const sy=shuffle([...PB_SYM]);st.test.sy=sy.slice(0,4);st.test.dec=sy.slice(4,7);st.test.code=sy.slice(0,4).join('')}st.ans={};
+        if(st.hk.some(h=>h)){st.hEnd=now+7000;return next('hack')}return next('test')}}}
+  if(st.ph==='hack'){if(now<st.hEnd)return;for(let k=0;k<n;k++){if(!st.hk[k])continue;const x=inOf(k);if(x&&Number.isInteger(x.hk)&&st.test.who.includes(x.hk)&&st.ro[x.hk]===0&&!st.test.hk.includes(x.hk)){st.test.hk.push(x.hk);st.hk[k]=0}}return next('test')}
+  if(st.ph==='test'){const t=st.test;let ch=false;
+    for(const k of t.who){const x=inOf(k);if(!x||x.a==null||st.ans[k]!=null)continue;let a=x.a;
+      if(t.t==='text'||t.t==='dec'){a=String(a).replace(/\s+/g,' ').trim().slice(0,40);if(t.t==='dec')a=a.toUpperCase();if(!a)continue}
+      else if(t.t==='num'){a=Number(a);if(!Number.isFinite(a))continue;a=Math.round(a*10)/10}
+      else if(t.t==='pick'){if(!Number.isInteger(a)||a<0||a>=n)continue}
+      else if(t.t==='brain'){if(!Array.isArray(a))continue;a=a.slice(0,3).map(w=>String(w||'').replace(/\s+/g,' ').trim().slice(0,24));if(a.filter(Boolean).length<1)continue}
+      else if(t.t==='draw'){a=String(a).replace(/[^A-Za-z0-9\-_.]/g,'').slice(0,440);if(!pbDec(a).length)continue}
       st.ans[k]=a;ch=true}
-    if(ch)c.changed();if(st.ans.every(a=>a!=null)){st.hist.push({ti:st.ti,ans:[...st.ans]});next('show')}}
-  if(st.ph==='vote'){const el=[...Array(n).keys()].filter(k=>!st.nom.includes(k));const vs=el.map(k=>{const x=inOf(k);return x&&(x.v===1||x.v===0)?x.v:null});
+    if(ch)c.changed();if(t.who.every(k=>st.ans[k]!=null)){st.hist.push({t:t.t,i:t.i});st.rd++;return next('show')}}
+  if(st.ph==='vote'){const el=[...Array(n).keys()].filter(k=>!st.nom.includes(k));const vs=el.map(k=>{if(k===st.pusher)return 1;const x=inOf(k);return x&&(x.v===1||x.v===0)?x.v:null});
     const vd=[...Array(n)].map((_,k)=>el.includes(k)?(vs[el.indexOf(k)]==null?0:1):1);if(!same(vd,st.vd)){st.vd=vd;c.changed()}
     if(vs.some(v=>v===0)){st.btn[st.pusher]=1;st.last=`${st.seats[st.pusher][1]}'s vote failed. Their button is used up.`;
-      if(st.ret==='final'&&st.btn.every((b,k)=>b)){st.win='aliens';st.why='Every button was used and the aliens are still aboard.';return next('end')}
-      if(st.ret==='final'&&st.lastChance){st.win='aliens';st.why='The final vote failed. The aliens take over the ship.';return next('end')}return next(st.ret)}
+      if(st.btn.every(b=>b)){st.win='aliens';st.why='Every button was used and the aliens are still aboard.';return next('end')}return next(st.ret)}
     if(vs.every(v=>v===1)){const al=st.nom.filter(j=>st.ro[j]===1).length,A=pbAl(n);st.win=al===A?'humans':'aliens';
       st.why=al===A?`You ejected ${st.nom.map(j=>st.seats[j][1]).join(' and ')}: ${A>1?'both aliens':'the alien'}!`:`You ejected ${st.nom.map(j=>st.seats[j][1]).join(' and ')}, but ${al?'not every one was':'they weren\'t'} an alien.`;return next('end')}}},
- cont(st,n,next){if(st.ph==='show'){if(st.ti>=st.tests.length-1)return next('final');st.ti++;st.ans=Array(n).fill(null);next('test')}
-  else if(st.ph==='final'){st.win='aliens';st.why='Nobody pushed the button in time. The aliens win.';next('end')}},
- bot(st,k){const n=st.seats.length,t=st.tests[st.ti];
-  if(st.ph==='test'&&st.ans[k]==null){if(t.t==='text')return {a:pick(['pizza','sunscreen','a dog','pancakes','spoon','soccer','apple','guitar','umbrella'])};if(t.t==='num')return {a:1+rnd(10)};return {a:rnd(n)}}
-  if(st.ph==='vote'&&!st.nom.includes(k))return {v:st.ro[k]===1&&st.nom.some(j=>st.ro[j]===1)?0:(Math.random()<.75?1:0)};
-  if(st.ph==='final'&&!st.btn[k]&&st.seats.every(([id])=>id.startsWith('bot')||st.btn[st.seats.findIndex(x=>x[0]===id)])){const A=pbAl(n);return {push:shuffle([...Array(n).keys()].filter(j=>j!==k)).slice(0,A)}}
+ cont(st,n,next){if(st.ph==='show'){st.cap=(st.cap+1)%n;st.offer=this.offer(st);st.test=null;st.ans={};next('cap')}
+  else if(st.ph==='final'){st.win='aliens';st.why='The crew gave up. The aliens win.';next('end')}},
+ bot(st,k){const n=st.seats.length,t=st.test;
+  if(st.ph==='cap'&&st.cap===k){const m=Math.min(4,n);return {cap:{t:pick(st.offer),who:shuffle([...Array(n).keys()]).slice(0,2+rnd(m-1))}}}
+  if(st.ph==='hack'&&st.hk[k]){const hum=t.who.filter(j=>st.ro[j]===0);return {hk:hum.length&&Math.random()<.5?pick(hum):-1}}
+  if(st.ph==='test'&&t.who.includes(k)&&st.ans[k]==null){const al=pbAlienView(st,k);
+    if(t.t==='text')return {a:pick(['pizza','sunscreen','a dog','pancakes','spoon','soccer','apple','guitar','umbrella'])};if(t.t==='num')return {a:1+rnd(10)};if(t.t==='pick')return {a:rnd(n)};
+    if(t.t==='brain')return {a:['apple','fire','sock'].map(w=>pick(['apple','fire','sock','tomato','soup','snow','car','dog','pen']))};
+    if(t.t==='dec')return {a:PB_DEC[t.i][al?1:0]};
+    if(t.t==='draw'){const s=[[...Array(8)].map((_,i)=>[10+rnd(44),10+rnd(44)])];return {a:pbEnc(s)}}}
+  if(st.ph==='vote'&&!st.nom.includes(k)&&k!==st.pusher)return {v:st.ro[k]===1&&st.nom.some(j=>st.ro[j]===1)?0:(Math.random()<.75?1:0)};
+  if(st.ph==='final'&&!st.btn[k]&&st.seats.every(([id],j)=>id.startsWith('bot')||st.btn[j])){const A=pbAl(n);return {push:shuffle([...Array(n).keys()].filter(j=>j!==k)).slice(0,A)}}
   return null},
- spoil(st){return st.ro?`<dt>Aliens</dt><dd>${st.ro.map((r,j)=>r?st.seats[j][1]:'').filter(Boolean).join(', ')}</dd>`:''},
+ spoil(st){return st.ro?`<dt>Aliens</dt><dd>${st.ro.map((r,j)=>r?esc(st.seats[j][1]):'').filter(Boolean).join(', ')}</dd>${st.test&&st.test.hk.length?`<dt>Hacked</dt><dd>${st.test.hk.map(j=>esc(st.seats[j][1])).join(', ')}</dd>`:''}`:''},
  roleCard(st,me){if(me<0||!st.ro)return '';const al=st.ro[me]===1,n=st.seats.length,mates=st.ro.map((r,j)=>r&&j!==me?st.seats[j][1]:'').filter(Boolean);
-  return `<div class="pbcard ${al?'alien':''}"><small>${al?'Secret role':'Secret role'}</small><b>${al?'Alien':'Human'}</b><p>${al?`Your questions are slightly different from the humans'. Blend in and don't get ejected.${mates.length?` Your fellow alien: <b>${mates.map(esc).join(', ')}</b>.`:''}`:`There ${pbAl(n)>1?'are 2 aliens':'is 1 alien'} aboard. Spot the odd answers and push the button.`}</p></div>`},
- head(st,n,x){return `<div class="meta"><span>Test ${Math.min(st.ti+1,st.tests.length)} of ${st.tests.length}</span><span>${pbAl(n)} alien${pbAl(n)>1?'s':''} aboard</span></div><div class="pbbtns">${st.seats.map((_,j)=>`<span class="pill ${st.btn[j]?'used':''}" title="${st.btn[j]?'button used':'button ready'}">${x.nm(j)}${st.btn[j]?' · used':''}</span>`).join('')}</div>`},
- body(st,n,x){const {me,isHost,nm}=x;if(me<0)return '';const al=st.ro[me]===1,t=st.tests[st.ti],ui=MP.ui,A=pbAl(n);if(ui.pstep!==st.step){ui.pstep=st.step;ui.nom=[];ui.pushing=false;ui.num=5}
+  return `<div class="pbcard ${al?'alien':''}"><small>Secret role</small><b>${al?'Alien':'Human'}</b><p>${al?`Your test prompts are slightly different from the humans'. Blend in.${st.hk[me]?' You have <b>1 hack</b>: when a test starts you can secretly give a human tester the alien prompt.':''}${mates.length?` Your fellow alien: <b>${mates.map(esc).join(', ')}</b>.`:''}`:`There ${pbAl(n)>1?'are 2 aliens':'is 1 alien'} aboard. Watch the tests, and remember: a strange answer might be a hack.`}</p></div>`},
+ head(st,n,x){return `<div class="pbtop"><span>Round ${st.rd+1}</span><span class="pbclock" id="pbClock">${trFmt((st.ph==='final'?st.fEnd:st.endT)-hostNow())}</span><span>${pbAl(n)} alien${pbAl(n)>1?'s':''}</span></div><div class="pbbtns">${st.seats.map((_,j)=>`<span class="pill ${st.btn[j]?'used':''} ${j===st.cap&&st.ph!=='end'?'cap':''}" title="${st.btn[j]?'button used':'button ready'}">${j===st.cap?'★ ':''}${x.nm(j)}${st.btn[j]?' · used':''}</span>`).join('')}</div>`},
+ ansHTML(st,k,nm){const t=st.test,a=st.ans[k];if(a==null)return '<i>no answer</i>';if(t.t==='pick')return nm(a);if(t.t==='draw')return pbSvg(pbDec(a),'sm');if(t.t==='brain')return a.filter(Boolean).map(esc).join(', ');return esc(String(a))},
+ body(st,n,x){const {me,isHost,nm}=x;if(me<0)return '';const al=pbAlienView(st,me),ui=MP.ui,A=pbAl(n),t=st.test;if(ui.pstep!==st.step){ui.pstep=st.step;ui.nom=[];ui.pushing=false;ui.num=5;ui.who=[];ui.tt=null;if(!(st.ph==='test'))ui.strokes=[]}
   const last=st.last?`<p class="note">${esc(st.last)}</p>`:'';
-  const button=!st.btn[me]&&['test','show','final'].includes(st.ph)?(ui.pushing?`<div class="pbpush"><div class="kick">Pick ${A} suspect${A>1?'s':''} to eject</div><div class="chips">${st.seats.map((_,j)=>j!==me?`<button class="chip ${ui.nom.includes(j)?'on':''}" data-m="pbN" data-v="${j}">${nm(j)}</button>`:'').join('')}</div><button class="big pbred" data-m="pbGo" ${ui.nom.length===A?'':'disabled'}>Start the vote</button><button class="ghost" data-m="pbP" data-v="0">Cancel</button></div>`:`<button class="pbbig" data-m="pbP" data-v="1">PUSH THE BUTTON</button>`):'';
-  if(st.ph==='end'){const H=st.win==='humans';return `<div class="first" style="color:${H?'#2f6fd6':'#2e8b57'}">${H?'Humans win!':'Aliens win!'}</div><p>${esc(st.why)}</p><p>Aliens: <b>${st.ro.map((r,j)=>r?nm(j):'').filter(Boolean).join(', ')}</b></p><details class="brld" open><summary>The questions</summary>${st.tests.slice(0,st.hist.length||1).map((_,i)=>`<p class="note"><b>Humans:</b> ${esc(pbQ(st,i,0))}<br><b>Aliens:</b> ${esc(pbQ(st,i,1))}</p>`).join('')}</details>`+(isHost?'<button class="big" data-m="again">Back to the lobby</button>':'<p class="note">The host can start another game.</p>')}
-  if(st.ph==='vote'){const el=!st.nom.includes(me),mine=curIn(st);return `<div class="pbalarm">${nm(st.pusher)} pushed the button!</div><p style="font-size:18px">Eject <b>${st.nom.map(nm).join(' and ')}</b>? Everyone else must vote yes.</p>${el&&!(mine&&mine.s===st.step&&mine.v!=null)?`<div class="trbtns"><button class="big" data-m="pbV" data-v="1">Yes, eject</button><button class="big pbred" data-m="pbV" data-v="0">No</button></div>`:el?'<p class="news">Vote in. Waiting for the others.</p>':'<p class="news">You\'re on trial. Plead your case out loud!</p>'}`}
-  if(st.ph==='test'){const mine=st.ans[me];
-    let inp='';if(mine==null){if(t.t==='text')inp=`<input id="pbIn" type="text" maxlength="40" autocomplete="off" placeholder="Your answer"><button class="big" data-m="pbA">Send answer</button>`;
-      else if(t.t==='num')inp=`<div class="mbbid"><div class="mbval">${ui.num}</div><div class="mbstep">${[-10,-1,1,10].map(d=>`<button class="chip" data-m="pbNum" data-v="${d}">${d>0?'+':'−'}${Math.abs(d)}</button>`).join('')}</div></div><button class="big" data-m="pbA">Send answer</button>`;
-      else inp=`<div class="chips">${st.seats.map((_,j)=>`<button class="chip" data-m="pbPick" data-v="${j}">${nm(j)}</button>`).join('')}</div>`}
-    const wait=st.seats.map((_,k)=>k).filter(k=>st.ans[k]==null);
-    return `${last}<div class="kick">Test ${st.ti+1}${al?' · alien version':''}</div><div class="pbq">${esc(pbQ(st,st.ti,al))}</div>${mine==null?inp:`<p class="news">Answer sent. Waiting for: ${wait.map(nm).join(', ')}</p>`}${button}`}
-  if(st.ph==='show'){const h=st.hist[st.hist.length-1];return `${last}<div class="kick">The humans' question was</div><div class="pbq">${esc(pbQ(st,h.ti,0))}</div><div class="pbans">${h.ans.map((a,k)=>`<div><b>${nm(k)}</b><span>${t.t==='pick'?nm(a):esc(String(a))}</span></div>`).join('')}</div><p class="note">Discuss! Anyone suspicious? Push the button to vote them off.</p>${button}${isHost?`<button class="ghost" data-m="cont">${st.ti>=st.tests.length-1?'Go to the final vote':'Next test'}</button>`:''}`}
-  if(st.ph==='final'){return `${last}<div class="pbalarm">Final chance</div><p>The tests are over. Someone must push the button now. If nobody ejects the aliens, they win.</p>${button||'<p class="news">Your button is used up. Convince someone else to push theirs.</p>'}${isHost?'<button class="ghost" data-m="cont">Give up: aliens win</button>':''}`}
+  const button=!st.btn[me]&&['cap','test','show','final'].includes(st.ph)?(ui.pushing?`<div class="pbpush"><div class="kick">Pick ${A} suspect${A>1?'s':''} to eject</div><div class="chips">${st.seats.map((_,j)=>j!==me?`<button class="chip ${ui.nom.includes(j)?'on':''}" data-m="pbN" data-v="${j}">${nm(j)}</button>`:'').join('')}</div><button class="big pbred" data-m="pbGo" ${ui.nom.length===A?'':'disabled'}>Start the vote</button><button class="ghost" data-m="pbP" data-v="0">Cancel</button></div>`:`<button class="pbbig" data-m="pbP" data-v="1">PUSH THE BUTTON</button>`):'';
+  if(st.ph==='end'){const H=st.win==='humans';return `<div class="first" style="color:${H?'#2f6fd6':'#2e8b57'}">${H?'Humans win!':'Aliens win!'}</div><p>${esc(st.why)}</p><p>Aliens: <b>${st.ro.map((r,j)=>r?nm(j):'').filter(Boolean).join(', ')}</b></p><details class="brld" open><summary>The tests</summary>${st.hist.map(h=>`<p class="note"><b>Humans:</b> ${esc(h.t==='dec'?'Decode: '+PB_DEC[h.i][0]:PBT[h.t][h.i][0])}<br><b>Aliens:</b> ${esc(h.t==='dec'?'Decode: '+PB_DEC[h.i][1]:PBT[h.t][h.i][1])}</p>`).join('')||'<p class="note">No tests were run.</p>'}</details>`+(isHost?'<button class="big" data-m="again">Back to the lobby</button>':'<p class="note">The host can start another game.</p>')}
+  if(st.ph==='vote'){const el=!st.nom.includes(me)&&me!==st.pusher,mine=curIn(st);return `<div class="pbalarm" data-ak="pa${st.step}">${nm(st.pusher)} pushed the button!</div><p style="font-size:18px">Eject <b>${st.nom.map(nm).join(' and ')}</b>? Everyone else must vote yes.</p>${el&&!(mine&&mine.s===st.step&&mine.v!=null)?`<div class="trbtns"><button class="big" data-m="pbV" data-v="1">Yes, eject</button><button class="big pbred" data-m="pbV" data-v="0">No</button></div>`:el?'<p class="news">Vote in. Waiting for the others.</p>':st.nom.includes(me)?'<p class="news">You\'re on trial. Plead your case out loud!</p>':'<p class="news">You pushed it. Waiting for everyone else to vote.</p>'}`}
+  if(st.ph==='cap'){if(st.cap!==me)return `${last}<p class="news">Captain ${nm(st.cap)} is choosing the next test and who takes it.</p>${button}`;
+    const m=Math.min(4,n);return `${last}<div class="kick">You're the captain</div><p>Pick a test:</p><div class="pbtypes">${st.offer.map((tt,i)=>`<button class="pbtype ${ui.tt===tt?'on':''}" data-m="pbTT" data-v="${i}"><b>${PBN[tt]}</b><small>${PBD[tt]}</small></button>`).join('')}</div><p>Pick 2–${m} crew members to take it:</p><div class="chips">${st.seats.map((_,j)=>`<button class="chip ${ui.who.includes(j)?'on':''}" data-m="pbW" data-v="${j}">${nm(j)}</button>`).join('')}</div><button class="big" data-m="pbCap" ${ui.tt&&ui.who.length>=2?'':'disabled'}>Start the test</button>${button}`}
+  if(st.ph==='hack'){const canH=st.hk[me]&&st.ro[me]===1;const hum=t.who.filter(j=>st.ro[j]===0),mine=curIn(st);
+    return `<div class="kick">Test: ${PBN[t.t]}</div><p>Taking it: <b>${t.who.map(nm).join(', ')}</b></p>${canH?`<div class="pbhack"><b>Hack window</b><p>Secretly give one human tester the alien prompt? (1 use)</p><div class="chips">${hum.map(j=>`<button class="chip ${mine&&mine.s===st.step&&mine.hk===j?'on':''}" data-m="pbH" data-v="${j}">${nm(j)}</button>`).join('')||'<span class="note">No humans are taking this test.</span>'}<button class="chip ${mine&&mine.s===st.step&&mine.hk===-1?'on':''}" data-m="pbH" data-v="-1">Don't hack</button></div></div>`:'<p class="news">Preparing the test…</p>'}`}
+  if(st.ph==='test'){const taking=t.who.includes(me),mine=st.ans[me],wait=t.who.filter(k=>st.ans[k]==null);
+    if(!taking)return `${last}<div class="kick">Test: ${PBN[t.t]}</div><p class="news">${t.who.map(nm).join(', ')} ${t.who.length>1?'are':'is'} taking the test. Waiting for: ${wait.map(nm).join(', ')}</p>${button}`;
+    if(mine!=null)return `${last}<p class="news">Answer sent. Waiting for: ${wait.map(nm).join(', ')}</p>${button}`;
+    let inp='';
+    if(t.t==='text')inp=`<input id="pbIn" class="siin" type="text" maxlength="40" autocomplete="off" placeholder="Your answer"><button class="big" data-m="pbA">Send answer</button>`;
+    else if(t.t==='num')inp=`<div class="mbbid"><div class="mbval">${ui.num}</div><div class="mbstep">${[-10,-1,1,10].map(d=>`<button class="chip" data-m="pbNum" data-v="${d}">${d>0?'+':'−'}${Math.abs(d)}</button>`).join('')}</div></div><button class="big" data-m="pbA">Send answer</button>`;
+    else if(t.t==='pick')inp=`<div class="chips">${st.seats.map((_,j)=>`<button class="chip" data-m="pbPick" data-v="${j}">${nm(j)}</button>`).join('')}</div>`;
+    else if(t.t==='brain')inp=[0,1,2].map(i=>`<input id="pbB${i}" class="siin" type="text" maxlength="24" autocomplete="off" placeholder="${i+1}.">`).join('')+`<button class="big" data-m="pbA">Send answers</button>`;
+    else if(t.t==='dec'){const key=pbKey(st,al);inp=`<div class="pbcode">${t.sy.map(s=>`<span>${s}</span>`).join('')}</div><div class="pbkey">${key.map(([s,l])=>`<span><b>${s}</b>=${l}</span>`).join('')}</div><input id="pbIn" class="siin" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="Decoded word"><button class="big" data-m="pbA">Send answer</button>`}
+    else if(t.t==='draw')inp=`<div class="pbpad" data-pbdraw="1">${pbSvg(ui.strokes||[],'pad')}</div><div class="trbtns"><button class="ghost" data-m="pbUndo">Undo</button><button class="ghost" data-m="pbClr">Clear</button></div><button class="big" data-m="pbA" ${(ui.strokes||[]).length?'':'disabled'}>Send drawing</button>`;
+    return `${last}<div class="kick">Test: ${PBN[t.t]}</div><div class="pbq">${esc(t.t==='dec'?'Decode this word using your key':pbPrompt(st,al))}</div>${inp}${button}`}
+  if(st.ph==='show'){const hq=t.t==='dec'?`Decode the word (the humans' answer was ${PB_DEC[t.i][0]})`:pbPrompt(st,0);
+    return `${last}<div class="kick">The humans' prompt was</div><div class="pbq">${esc(hq)}</div><div class="pbans ${t.t==='draw'?'draw':''}">${t.who.map((k,i)=>`<div data-ak="ps${st.rd}_${k}" style="--d:${i*.15}s"><b>${nm(k)}</b><span>${this.ansHTML(st,k,nm)}</span></div>`).join('')}</div><p class="note">Discuss! An odd answer could be an alien… or a human who got hacked.</p>${button}${isHost?`<button class="ghost" data-m="cont">Next round: new captain</button>`:''}`}
+  if(st.ph==='final'){return `${last}<div class="pbalarm" data-ak="fa${st.step}">Final countdown</div><p>The mission clock is out. Push the button now. If nobody ejects the aliens in time, they win.</p>${button||'<p class="news">Your button is used up. Convince someone else to push theirs.</p>'}${isHost?'<button class="ghost" data-m="cont">Give up: aliens win</button>':''}`}
   return ''},
- click(a,v,st){const ui=MP.ui,ci=curIn(st),base=ci&&ci.s===st.step?{...ci}:{};delete base.s;
+ click(a,v,st){const ui=MP.ui,ci=curIn(st),base=ci&&ci.s===st.step?{...ci}:{};delete base.s;const n=st.seats.length;
   if(a==='pbP'){ui.pushing=v===1;ui.nom=[];return 'render'}
-  if(a==='pbN'){const i=ui.nom.indexOf(v);if(i>=0)ui.nom.splice(i,1);else if(ui.nom.length<pbAl(st.seats.length))ui.nom.push(v);return 'render'}
+  if(a==='pbN'){const i=ui.nom.indexOf(v);if(i>=0)ui.nom.splice(i,1);else if(ui.nom.length<pbAl(n))ui.nom.push(v);return 'render'}
   if(a==='pbGo'){ui.pushing=false;return {...base,push:[...ui.nom]}}
+  if(a==='pbTT'){ui.tt=st.offer[v];return 'render'}
+  if(a==='pbW'){const i=ui.who.indexOf(v);if(i>=0)ui.who.splice(i,1);else if(ui.who.length<Math.min(4,n))ui.who.push(v);return 'render'}
+  if(a==='pbCap'){if(!ui.tt||ui.who.length<2)return null;return {...base,cap:{t:ui.tt,who:[...ui.who]}}}
+  if(a==='pbH')return {...base,hk:v};
   if(a==='pbNum'){ui.num=Math.max(0,Math.min(999,(ui.num||0)+v));return 'render'}
-  if(a==='pbA'){const t=st.tests[st.ti];if(t.t==='text'){const val=String(($('pbIn')||{}).value||'').trim();if(!val)return null;return {...base,a:val}}return {...base,a:ui.num}}
+  if(a==='pbUndo'){(ui.strokes||[]).pop();return 'render'}if(a==='pbClr'){ui.strokes=[];return 'render'}
+  if(a==='pbA'){const t=st.test;if(t.t==='text'||t.t==='dec'){const val=String(($('pbIn')||{}).value||'').trim();if(!val)return null;return {...base,a:val}}
+    if(t.t==='brain'){const w=[0,1,2].map(i=>String(($('pbB'+i)||{}).value||'').trim());if(!w.some(Boolean))return null;return {...base,a:w}}
+    if(t.t==='draw'){if(!(ui.strokes||[]).length)return null;return {...base,a:pbEnc(ui.strokes)}}
+    return {...base,a:ui.num}}
   if(a==='pbPick')return {...base,a:v};
   if(a==='pbV')return {v}}};
+/* drawing pad: draw straight into the SVG; re-renders wait until the finger lifts */
+(()=>{let d=null;const pt=(svg,e)=>{const r0=svg.getBoundingClientRect(),r={left:r0.left,top:r0.top,width:r0.width||63,height:r0.height||63};return [Math.max(0,Math.min(63,Math.round((e.clientX-r.left)/r.width*63))),Math.max(0,Math.min(63,Math.round((e.clientY-r.top)/r.height*63)))]};
+  const total=()=>(MP.ui.strokes||[]).reduce((s,x)=>s+x.length,0);
+  document.addEventListener('pointerdown',e=>{const pad=e.target.closest&&e.target.closest('[data-pbdraw]');if(!pad)return;const svg=pad.querySelector('svg');if(!svg)return;e.preventDefault();if(total()>=200)return;
+    MP.ui.strokes=MP.ui.strokes||[];const s=[pt(svg,e)];MP.ui.strokes.push(s);const pl=document.createElementNS('http://www.w3.org/2000/svg','polyline');svg.appendChild(pl);pl.setAttribute('points',s.map(p=>p.join(',')).join(' '));
+    d={svg,s,pl,id:e.pointerId};MP.drawing=true;MP.dragAt=Date.now();try{pad.setPointerCapture(e.pointerId)}catch(_){}});
+  document.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;e.preventDefault();const p=pt(d.svg,e),l=d.s[d.s.length-1];if(Math.abs(p[0]-l[0])+Math.abs(p[1]-l[1])<2||total()>=200)return;d.s.push(p);d.pl.setAttribute('points',d.s.map(q=>q.join(',')).join(' '));MP.dragAt=Date.now()},{passive:false});
+  const up=()=>{if(!d)return;d=null;MP.drawing=false;try{mpRender()}catch(_){}};['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,up))})();
 /* ===== Coup ===== */
-const CPC={D:{n:'Duke',a:'Tax: take 3 coins',b:'Blocks Foreign Aid'},A:{n:'Assassin',a:'Assassinate: pay 3, target loses a card',b:''},C:{n:'Captain',a:'Steal: take 2 coins from a player',b:'Blocks stealing'},M:{n:'Ambassador',a:'Exchange: draw 2, keep any 2',b:'Blocks stealing'},T:{n:'Contessa',a:'',b:'Blocks assassination'}};
-const CPA={inc:{n:'Income',d:'+1 coin'},fa:{n:'Foreign Aid',d:'+2 coins (Duke can block)'},coup:{n:'Coup',d:'Pay 7: target loses a card'},tax:{n:'Tax',d:'+3 coins (claims Duke)',c:'D'},ass:{n:'Assassinate',d:'Pay 3: target loses a card (claims Assassin)',c:'A'},steal:{n:'Steal',d:'Take 2 coins (claims Captain)',c:'C'},exch:{n:'Exchange',d:'Swap cards with the deck (claims Ambassador)',c:'M'}};
-const CPB={fa:['D'],ass:['T'],steal:['C','M']};
+const CPC={D:{n:'Duke',a:'Tax: take 3 coins',b:'Blocks Foreign Aid'},A:{n:'Assassin',a:'Assassinate: pay 3, target loses a card',b:''},C:{n:'Captain',a:'Steal: take 2 coins from a player',b:'Blocks stealing'},M:{n:'Ambassador',a:'Exchange: draw 2, keep any 2',b:'Blocks stealing'},T:{n:'Contessa',a:'',b:'Blocks assassination'},I:{n:'Inquisitor',a:'Exchange 1 card, or examine a player\'s card',b:'Blocks stealing'}};
+const CPA={inc:{n:'Income',d:'+1 coin'},fa:{n:'Foreign Aid',d:'+2 coins (Duke can block)'},coup:{n:'Coup',d:'Pay 7: target loses a card'},tax:{n:'Tax',d:'+3 coins (claims Duke)',c:'D'},ass:{n:'Assassinate',d:'Pay 3: target loses a card (claims Assassin)',c:'A'},steal:{n:'Steal',d:'Take 2 coins (claims Captain)',c:'C'},exch:{n:'Exchange',d:'Swap cards with the deck',c:'M'},exam:{n:'Examine',d:'See one of a player\'s cards, may force a swap (claims Inquisitor)',c:'I'},conv:{n:'Convert',d:'Change faction: 1 coin for yourself, 2 for someone else (paid to the Treasury)'},embz:{n:'Embezzle',d:'Take the whole Treasury. You claim you do NOT have the Duke'}};
+const CPT=['coup','ass','steal','exam','conv'];
 const cpAlive=(st,k)=>st.hand[k].some(c=>!c.up);
 const cpDown=(st,k)=>st.hand[k].filter(c=>!c.up);
-function cpLog(st,t){st.log=[...(st.log||[]),t].slice(-6)}
+function cpLog(st,t){st.log=[...(st.log||[]),t].slice(-6);st.ln=(st.ln||0)+1}
 function cpNm(st,k){return st.seats[k][1]}
-GM.coup={name:'Coup',min:2,max:6,auto:[],lobbyNote:'Turns go down this list. Everyone needs their own phone.',
- start(st,n){const deck=shuffle([...'DDDAAACCCMMMTTT']);const hand=[...Array(n)].map(()=>[{c:deck.pop(),up:0},{c:deck.pop(),up:0}]);const t=rnd(n);
-  Object.assign(st,{deck,hand,coins:[...Array(n)].map((_,k)=>n===2&&k===t?1:2),turn:t,act:null,blk:null,lq:[],nxt:null,cd:0,log:[],win:null,ex:null});return 'act'},
+const cpFacOn=st=>{if(!st.ref)return false;const al=st.seats.map((_,k)=>k).filter(k=>cpAlive(st,k));return new Set(al.map(k=>st.fac[k])).size>1};
+const cpHit=(st,a,b)=>!cpFacOn(st)||st.fac[a]!==st.fac[b];
+const cpClaim=(st,a)=>a==='exch'?(st.inq?'I':'M'):CPA[a].c||null;
+const cpBlk=(st,a)=>a==='fa'?['D']:a==='ass'?['T']:a==='steal'?['C',st.inq?'I':'M']:null;
+const CPF=['Loyalist','Reformist'];
+function cpActs(st){return Object.keys(CPA).filter(k=>(k!=='exam'||st.inq)&&(!['conv','embz'].includes(k)||st.ref))}
+function cpActDesc(st,k){if(k==='exch')return st.inq?'Draw 1, swap 0 or 1 of your cards (claims Inquisitor)':'Draw 2, keep any 2 (claims Ambassador)';if(k==='embz')return `Take the whole Treasury (${st.tres||0}). You claim you do NOT have the Duke`;return CPA[k].d}
+GM.coup={name:'Coup',min:2,max:10,auto:[],lobbyNote:'Turns go down this list. Everyone needs their own phone.',
+ start(st,n){const o=S.coup||{};if(n>6&&!o.ref)return 'Coup needs the Reformation expansion for 7 or more players (turn it on in setup).';
+  const cp=n<=6?3:n<=8?4:5,amb=o.inq?'I':'M';const deck=shuffle(['D','A','C',amb,'T'].flatMap(c=>Array(cp).fill(c)));const hand=[...Array(n)].map(()=>[{c:deck.pop(),up:0},{c:deck.pop(),up:0}]);const t=rnd(n);
+  Object.assign(st,{deck,hand,coins:[...Array(n)].map((_,k)=>n===2&&k===t?1:2),turn:t,act:null,blk:null,lq:[],nxt:null,cd:0,log:[],win:null,ex:null,ref:o.ref?1:0,inq:o.inq?1:0,fac:[...Array(n)].map((_,k)=>((k-t+n)%n)%2),tres:0,exm:null});return 'act'},
  lose(st,k){if(!cpAlive(st,k))return;const d=cpDown(st,k);if(d.length===1){d[0].up=1;cpLog(st,`${cpNm(st,k)} loses their ${CPC[d[0].c].n}.`);if(!cpAlive(st,k))cpLog(st,`${cpNm(st,k)} is out!`)}else st.lq.push(k)},
  swap(st,k,ch){const c=st.hand[k].find(x=>!x.up&&x.c===ch);st.deck.push(c.c);st.deck=shuffle(st.deck);c.c=st.deck.pop()},
  nextTurn(st,next){const n=st.seats.length,al=[...Array(n).keys()].filter(k=>cpAlive(st,k));
-  if(al.length<=1){st.win=al[0];return next('end')}let t=st.turn;do{t=(t+1)%n}while(!cpAlive(st,t));st.turn=t;st.act=null;st.blk=null;st.cd=0;next('act')},
- flow(st,next){/* run losses then continuation */
-  if(st.lq.length){st.lq=st.lq.filter(k=>cpAlive(st,k));if(st.lq.length)return next('lose')}
+  if(al.length<=1){st.win=al[0];return next('end')}let t=st.turn;do{t=(t+1)%n}while(!cpAlive(st,t));st.turn=t;st.act=null;st.blk=null;st.cd=0;st.exm=null;next('act')},
+ flow(st,next){if(st.lq.length){st.lq=st.lq.filter(k=>cpAlive(st,k));if(st.lq.length)return next('lose')}
   const n=st.seats.length;if([...Array(n).keys()].filter(k=>cpAlive(st,k)).length<=1)return this.nextTurn(st,next);
   const t=st.nxt;st.nxt=null;
   if(t==='perform')return this.perform(st,next);
@@ -2249,31 +2546,38 @@ GM.coup={name:'Coup',min:2,max:6,auto:[],lobbyNote:'Turns go down this list. Eve
   if(a.a==='tax'){st.coins[a.by]+=3;cpLog(st,`${cpNm(st,a.by)} takes 3 coins (Tax).`)}
   else if(a.a==='fa'){st.coins[a.by]+=2;cpLog(st,`${cpNm(st,a.by)} takes 2 coins (Foreign Aid).`)}
   else if(a.a==='steal'){const m=Math.min(2,st.coins[a.t]);st.coins[a.t]-=m;st.coins[a.by]+=m;cpLog(st,`${cpNm(st,a.by)} steals ${m} from ${cpNm(st,a.t)}.`)}
-  else if(a.a==='ass'){cpLog(st,`${cpNm(st,a.by)} assassinates ${cpNm(st,a.t)}.`);this.lose(st,a.t);st.nxt='next';return this.flow(st,next)}
-  else if(a.a==='exch'){const d=cpDown(st,a.by).length;st.ex={k:a.by,cards:[...cpDown(st,a.by).map(c=>c.c),st.deck.pop(),st.deck.pop()],keep:d};return next('exch')}
+  else if(a.a==='ass'){if(!cpAlive(st,a.t))return this.nextTurn(st,next);cpLog(st,`${cpNm(st,a.by)} assassinates ${cpNm(st,a.t)}.`);this.lose(st,a.t);st.nxt='next';return this.flow(st,next)}
+  else if(a.a==='embz'){const m=st.tres||0;st.coins[a.by]+=m;st.tres=0;cpLog(st,`${cpNm(st,a.by)} embezzles ${m} from the Treasury.`)}
+  else if(a.a==='exch'){const down=cpDown(st,a.by).map(c=>c.c),d=down.length,draw=st.inq?1:2;st.ex={k:a.by,cards:[...down,...Array.from({length:draw},()=>st.deck.pop())],keep:d};return next('exch')}
+  else if(a.a==='exam'){if(!cpAlive(st,a.t))return this.nextTurn(st,next);st.exm={by:a.by,t:a.t,ci:null};return next('exs')}
   return this.nextTurn(st,next)},
- elig(st){const a=st.act,n=st.seats.length;if(!a)return [];
-  if(st.cd){if(a.a==='fa')return [...Array(n).keys()].filter(k=>k!==a.by&&cpAlive(st,k));if(CPB[a.a]&&cpAlive(st,a.t))return [a.t];return []}
-  return [...Array(n).keys()].filter(k=>k!==a.by&&cpAlive(st,k))},
+ elig(st){const a=st.act,n=st.seats.length;if(!a)return [];const others=[...Array(n).keys()].filter(k=>k!==a.by&&cpAlive(st,k));
+  if(st.cd){if(a.a==='fa')return others.filter(k=>cpHit(st,k,a.by));if(cpBlk(st,a.a)&&a.t!=null&&cpAlive(st,a.t))return [a.t];return []}
+  return others},
  tick(c){const {st,inOf,next,n,same}=c;
-  if(st.ph==='act'){const x=inOf(st.turn);if(!x||!CPA[x.a])return;const me=st.turn,a=x.a,t=x.t;
+  if(st.ph==='act'){const x=inOf(st.turn);if(!x||!CPA[x.a]||!cpActs(st).includes(x.a))return;const me=st.turn,a=x.a,t=x.t;
     if(st.coins[me]>=10&&a!=='coup')return;if(a==='coup'&&st.coins[me]<7)return;if(a==='ass'&&st.coins[me]<3)return;
-    if(['coup','ass','steal'].includes(a)&&!(Number.isInteger(t)&&t!==me&&t>=0&&t<n&&cpAlive(st,t)))return;
-    st.act={a,by:me,t:['coup','ass','steal'].includes(a)?t:null};st.cd=0;st.blk=null;
+    if(CPT.includes(a)){if(!(Number.isInteger(t)&&t>=0&&t<n&&cpAlive(st,t)))return;if(a==='conv'){if(st.coins[me]<(t===me?1:2))return}else if(t===me||!cpHit(st,me,t))return}
+    st.act={a,by:me,t:CPT.includes(a)?t:null};st.cd=0;st.blk=null;
     if(a==='inc'){st.coins[me]++;cpLog(st,`${cpNm(st,me)} takes Income (+1).`);return this.nextTurn(st,next)}
     if(a==='coup'){st.coins[me]-=7;cpLog(st,`${cpNm(st,me)} launches a Coup on ${cpNm(st,t)}.`);this.lose(st,t);st.nxt='next';return this.flow(st,next)}
+    if(a==='conv'){const cost=t===me?1:2;st.coins[me]-=cost;st.tres=(st.tres||0)+cost;st.fac[t]=1-st.fac[t];cpLog(st,`${cpNm(st,me)} pays ${cost} to convert ${t===me?'themself':cpNm(st,t)} to ${CPF[st.fac[t]]}.`);return this.nextTurn(st,next)}
     if(a==='ass')st.coins[me]-=3;
-    cpLog(st,`${cpNm(st,me)} ${a==='fa'?'takes Foreign Aid':`claims ${CPC[CPA[a].c].n}: ${CPA[a].n}`}${st.act.t!=null?` on ${cpNm(st,t)}`:''}.`);
+    const cl=cpClaim(st,a);cpLog(st,`${cpNm(st,me)} ${a==='fa'?'takes Foreign Aid':a==='embz'?'claims NO Duke to Embezzle the Treasury':`claims ${CPC[cl].n}: ${CPA[a].n}`}${st.act.t!=null?` on ${cpNm(st,t)}`:''}.`);
     return next('resp')}
-  if(st.ph==='resp'){const a=st.act,el=this.elig(st),claim=CPA[a.a].c;let allPass=true;const vd=[];
+  if(st.ph==='resp'){const a=st.act,el=this.elig(st),claim=a.a==='embz'?'nD':cpClaim(st,a.a),bl=cpBlk(st,a.a);let allPass=true;const vd=[];
     for(let k=0;k<n;k++){vd[k]=el.includes(k)?0:1}
     const order=[...Array(n).keys()].map(i=>(a.by+1+i)%n).filter(k=>el.includes(k));
     for(const k of order){const x=inOf(k);if(!x||!x.r){allPass=false;continue}vd[k]=1;
-      if(x.r==='chal'&&claim&&!st.cd){const has=cpDown(st,a.by).some(cc=>cc.c===claim);
-        if(has){cpLog(st,`${cpNm(st,k)} challenges, but ${cpNm(st,a.by)} has the ${CPC[claim].n}!`);this.swap(st,a.by,claim);this.lose(st,k);st.nxt=CPB[a.a]?'blockwin':'perform'}
+      if(x.r==='chal'&&claim&&!st.cd){
+        if(a.a==='embz'){const hasD=cpDown(st,a.by).some(cc=>cc.c==='D');
+          if(hasD){cpLog(st,`${cpNm(st,k)} challenges. ${cpNm(st,a.by)} DID have a Duke!`);this.lose(st,a.by);st.nxt='next'}
+          else{cpLog(st,`${cpNm(st,k)} challenges, but ${cpNm(st,a.by)} has no Duke.`);this.lose(st,k);st.nxt='perform'}return this.flow(st,next)}
+        const has=cpDown(st,a.by).some(cc=>cc.c===claim);
+        if(has){cpLog(st,`${cpNm(st,k)} challenges, but ${cpNm(st,a.by)} has the ${CPC[claim].n}!`);this.swap(st,a.by,claim);this.lose(st,k);st.nxt=bl?'blockwin':'perform'}
         else{cpLog(st,`${cpNm(st,k)} challenges. ${cpNm(st,a.by)} was bluffing!`);this.lose(st,a.by);st.nxt='next'}
         return this.flow(st,next)}
-      if(x.r==='blk'&&CPB[a.a]&&CPB[a.a].includes(x.c)&&(a.a==='fa'||k===a.t)){st.blk={by:k,c:x.c};cpLog(st,`${cpNm(st,k)} blocks, claiming ${CPC[x.c].n}.`);return next('bresp')}}
+      if(x.r==='blk'&&bl&&bl.includes(x.c)&&((a.a==='fa'&&cpHit(st,k,a.by))||k===a.t)){st.blk={by:k,c:x.c};cpLog(st,`${cpNm(st,k)} blocks, claiming ${CPC[x.c].n}.`);return next('bresp')}}
     if(!same(vd,st.vd)){st.vd=vd;c.changed()}
     if(allPass)return this.perform(st,next)}
   if(st.ph==='bresp'){const b=st.blk,el=[...Array(n).keys()].filter(k=>k!==b.by&&cpAlive(st,k));let allPass=true;const vd=[...Array(n)].map((_,k)=>el.includes(k)?0:1);
@@ -2286,54 +2590,72 @@ GM.coup={name:'Coup',min:2,max:6,auto:[],lobbyNote:'Turns go down this list. Eve
     if(allPass){cpLog(st,'The block stands.');return this.nextTurn(st,next)}}
   if(st.ph==='lose'){const k=st.lq[0],x=inOf(k);if(!x||!Number.isInteger(x.l))return;const card=st.hand[k][x.l];if(!card||card.up)return;
     card.up=1;cpLog(st,`${cpNm(st,k)} loses their ${CPC[card.c].n}.`);if(!cpAlive(st,k))cpLog(st,`${cpNm(st,k)} is out!`);st.lq.shift();return this.flow(st,next)}
-  if(st.ph==='exch'){const e=st.ex,x=inOf(e.k);if(!x||!Array.isArray(x.keep)||x.keep.length!==e.keep||new Set(x.keep).size!==e.keep||x.keep.some(i=>!(i>=0&&i<e.cards.length)))return;
-    const keep=x.keep.map(i=>e.cards[i]),back=e.cards.filter((_,i)=>!x.keep.includes(i));let j=0;st.hand[e.k].forEach(h=>{if(!h.up)h.c=keep[j++]});st.deck=shuffle([...st.deck,...back]);st.ex=null;cpLog(st,`${cpNm(st,e.k)} exchanges cards.`);return this.nextTurn(st,next)}},
- bot(st,k){const n=st.seats.length,others=[...Array(n).keys()].filter(j=>j!==k&&cpAlive(st,j)),mine=cpDown(st,k).map(c=>c.c);
-  if(st.ph==='act'&&st.turn===k){if(st.coins[k]>=7)return {a:'coup',t:pick(others)};if(mine.includes('A')&&st.coins[k]>=3)return {a:'ass',t:pick(others)};if(mine.includes('D')||Math.random()<.25)return {a:'tax'};if(mine.includes('C')){const r=others.filter(j=>st.coins[j]>0);if(r.length)return {a:'steal',t:pick(r)}}return {a:Math.random()<.5?'inc':'fa'}}
-  if(st.ph==='resp'&&this.elig(st).includes(k)){const a=st.act;if(st.cd||a.a==='fa'||k===a.t){const bl=(CPB[a.a]||[]).find(c=>mine.includes(c));if(bl&&(a.a==='fa'||k===a.t))return {r:'blk',c:bl}}if(CPA[a.a].c&&!st.cd&&Math.random()<.12)return {r:'chal'};return {r:'pass'}}
+  if(st.ph==='exch'){const e=st.ex,x=inOf(e.k);if(!x||!Array.isArray(x.keep)||x.keep.length!==e.keep||new Set(x.keep).size!==e.keep||x.keep.some(i=>!(Number.isInteger(i)&&i>=0&&i<e.cards.length)))return;
+    const keep=x.keep.map(i=>e.cards[i]),back=e.cards.filter((_,i)=>!x.keep.includes(i));let j=0;st.hand[e.k].forEach(h=>{if(!h.up)h.c=keep[j++]});st.deck=shuffle([...st.deck,...back]);st.ex=null;cpLog(st,`${cpNm(st,e.k)} exchanges cards.`);return this.nextTurn(st,next)}
+  if(st.ph==='exs'){const m=st.exm,x=inOf(m.t);if(!x||!Number.isInteger(x.l))return;const cd=st.hand[m.t][x.l];if(!cd||cd.up)return;m.ci=x.l;cpLog(st,`${cpNm(st,m.t)} shows a card to ${cpNm(st,m.by)}.`);return next('exd')}
+  if(st.ph==='exd'){const m=st.exm,x=inOf(m.by);if(!x||(x.f!==0&&x.f!==1))return;
+    if(x.f===1){const cd=st.hand[m.t][m.ci];st.deck.push(cd.c);st.deck=shuffle(st.deck);cd.c=st.deck.pop();cpLog(st,`${cpNm(st,m.by)} forces ${cpNm(st,m.t)} to swap that card.`)}else cpLog(st,`${cpNm(st,m.by)} lets ${cpNm(st,m.t)} keep it.`);
+    return this.nextTurn(st,next)}},
+ bot(st,k){const n=st.seats.length,others=[...Array(n).keys()].filter(j=>j!==k&&cpAlive(st,j)&&cpHit(st,k,j)),mine=cpDown(st,k).map(c=>c.c);
+  if(st.ph==='act'&&st.turn===k){const anyO=others.length?others:[...Array(n).keys()].filter(j=>j!==k&&cpAlive(st,j));
+    if(st.coins[k]>=7&&others.length)return {a:'coup',t:pick(others)};
+    if(st.ref&&!others.length&&st.coins[k]>=1)return {a:'conv',t:k};
+    if(st.ref&&!mine.includes('D')&&(st.tres||0)>=2&&Math.random()<.6)return {a:'embz'};
+    if(mine.includes('A')&&st.coins[k]>=3&&others.length)return {a:'ass',t:pick(others)};if(mine.includes('D')||Math.random()<.25)return {a:'tax'};
+    if(mine.includes('C')){const r=others.filter(j=>st.coins[j]>0);if(r.length)return {a:'steal',t:pick(r)}}
+    if(st.inq&&mine.includes('I')&&others.length&&Math.random()<.4)return {a:'exam',t:pick(others)};return {a:Math.random()<.5?'inc':'fa'}}
+  if(st.ph==='resp'&&this.elig(st).includes(k)){const a=st.act;const bl=cpBlk(st,a.a)||[];const can=(a.a==='fa'&&cpHit(st,k,a.by))||k===a.t;const b=bl.find(c=>mine.includes(c));if(b&&can)return {r:'blk',c:b};
+    if((a.a==='embz'||cpClaim(st,a.a))&&!st.cd&&Math.random()<.12)return {r:'chal'};return {r:'pass'}}
   if(st.ph==='bresp'&&st.blk&&st.blk.by!==k&&cpAlive(st,k))return {r:Math.random()<.15?'chal':'pass'};
   if(st.ph==='lose'&&st.lq[0]===k)return {l:st.hand[k].findIndex(c=>!c.up)};
-  if(st.ph==='exch'&&st.ex&&st.ex.k===k)return {keep:[...Array(st.ex.keep).keys()]};return null},
+  if(st.ph==='exch'&&st.ex&&st.ex.k===k)return {keep:[...Array(st.ex.keep).keys()]};
+  if(st.ph==='exs'&&st.exm&&st.exm.t===k)return {l:st.hand[k].findIndex(c=>!c.up)};
+  if(st.ph==='exd'&&st.exm&&st.exm.by===k)return {f:Math.random()<.5?1:0};return null},
  spoil(st){return st.hand?st.seats.map((x,j)=>`<dt>${esc(x[1])}</dt><dd>${st.hand[j].map(c=>CPC[c.c].n+(c.up?' (lost)':'')).join(', ')}</dd>`).join(''):''},
  roleCard(){return ''},
- head(st,n,x){return `<div class="cpplayers">${st.seats.map((s2,j)=>`<div class="cpp ${j===st.turn&&st.ph!=='end'?'turn':''} ${cpAlive(st,j)?'':'out'}"><b>${x.nm(j)}</b><span class="cpcoin">${st.coins[j]}</span><span>${st.hand[j].map(c=>c.up?`<i class="cpc up c${c.c}">${CPC[c.c].n}</i>`:'<i class="cpc back"></i>').join('')}</span></div>`).join('')}</div>`},
+ head(st,n,x){return `${st.ref?`<div class="cptres">Treasury: <b data-ak="tr${st.tres||0}">${st.tres||0}</b> coins${cpFacOn(st)?'':' · faction rules off (everyone left is on one side)'}</div>`:''}<div class="cpplayers">${st.seats.map((s2,j)=>`<div class="cpp ${j===st.turn&&st.ph!=='end'?'turn':''} ${cpAlive(st,j)?'':'out'}"><b>${x.nm(j)}</b>${st.ref?`<span class="cpfac f${st.fac[j]}" data-ak="fc${j}_${st.fac[j]}">${CPF[st.fac[j]]}</span>`:''}<span class="cpcoin" data-ak="cc${j}_${st.coins[j]}">${st.coins[j]}</span><span>${st.hand[j].map((c,i)=>c.up?`<i class="cpc up c${c.c}" data-ak="cu${j}_${i}">${CPC[c.c].n}</i>`:'<i class="cpc back"></i>').join('')}</span></div>`).join('')}</div>`},
  body(st,n,x){const {me,isHost,nm}=x;if(me<0)return '';const a=st.act,ui=MP.ui;if(ui.cstep!==st.step){ui.cstep=st.step;ui.ca=null;ui.keep=[]}
-  const hand=`<div class="kick">Your cards (keep hidden) · ${st.coins[me]} coins</div><div class="cphand">${st.hand[me].map(c=>`<div class="cpcard c${c.c} ${c.up?'lost':''}"><b>${CPC[c.c].n}</b><small>${c.up?'Lost':[CPC[c.c].a,CPC[c.c].b].filter(Boolean).join(' · ')}</small></div>`).join('')}</div>`;
-  const log=`<div class="cplog">${(st.log||[]).slice(-4).map(l=>`<p>${esc(l)}</p>`).join('')}</div>`;
-  const cheat=`<details class="brld"><summary>Cheat sheet</summary><ul class="cpcheat">${Object.values(CPA).map(v=>`<li><b>${v.n}</b>: ${v.d}</li>`).join('')}<li><b>Contessa</b>: blocks assassination</li><li>At 10+ coins you must Coup.</li><li>Anyone can challenge a claim. Wrong challenger loses a card; caught bluffer loses a card.</li></ul></details>`;
+  const hand=`<div class="kick">Your cards (keep hidden) · ${st.coins[me]} coins${st.ref?` · ${CPF[st.fac[me]]}`:''}</div><div class="cphand">${st.hand[me].map((c,i)=>`<div class="cpcard c${c.c} ${c.up?'lost':''}" ${c.up?`data-ak="cl${me}_${i}"`:''}><b>${CPC[c.c].n}</b><small>${c.up?'Lost':[CPC[c.c].a,CPC[c.c].b].filter(Boolean).join(' · ')}</small></div>`).join('')}</div>`;
+  const lg=(st.log||[]).slice(-4),log=`<div class="cplog">${lg.map((l,i)=>`<p data-ak="lg${(st.ln||0)-(lg.length-1-i)}">${esc(l)}</p>`).join('')}</div>`;
+  const cheat=`<details class="brld"><summary>Cheat sheet</summary><ul class="cpcheat">${cpActs(st).map(k=>`<li><b>${CPA[k].n}</b>: ${cpActDesc(st,k)}</li>`).join('')}<li><b>Contessa</b>: blocks assassination</li><li>At 10+ coins you must Coup.</li><li>Anyone can challenge a claim. Wrong challenger loses a card; caught bluffer loses a card.</li>${st.ref?'<li><b>Factions</b>: you can\'t Coup, Assassinate, Steal from, Examine, or block Foreign Aid of your own faction, unless everyone left is on the same side.</li>':''}</ul></details>`;
   const wait=ids=>ids.length?`<p class="news">Waiting for: ${ids.map(nm).join(', ')}</p>`:'';
   let main='';
   if(st.ph==='end')return `<div class="first">${st.win!=null?nm(st.win)+' wins!':'Game over'}</div>${log}`+(isHost?'<button class="big" data-m="again">Back to the lobby</button>':'<p class="note">The host can start another game.</p>');
   if(!cpAlive(st,me))main='<p class="news">You\'re out. Watch the rest of the game.</p>';
   else if(st.ph==='act'){if(st.turn!==me)main=`<p class="news">${nm(st.turn)} is choosing an action.</p>`;
-    else if(ui.ca&&['coup','ass','steal'].includes(ui.ca))main=`<div class="kick">${CPA[ui.ca].n}: pick a target</div><div class="chips">${st.seats.map((_,j)=>j!==me&&cpAlive(st,j)?`<button class="chip" data-m="cpT" data-v="${j}">${nm(j)} (${st.coins[j]})</button>`:'').join('')}</div><button class="ghost" data-m="cpA" data-v="-1">Back</button>`;
-    else{const must=st.coins[me]>=10,keys=Object.keys(CPA);main=`<div class="kick">Your turn${must?': you must Coup':''}</div><div class="cpacts">${keys.map((k,i)=>{const dis=(must&&k!=='coup')||(k==='coup'&&st.coins[me]<7)||(k==='ass'&&st.coins[me]<3);return `<button class="cpact ${CPA[k].c?'c'+CPA[k].c:''}" data-m="cpA" data-v="${i}" ${dis?'disabled':''}><b>${CPA[k].n}</b><small>${CPA[k].d}</small></button>`}).join('')}</div><p class="note">You can claim any character, even ones you don't have.</p>`}}
-  else if(st.ph==='resp'){const el=GM.coup.elig(st),claim=CPA[a.a].c,mine=curIn(st);const desc=`${nm(a.by)} ${a.a==='fa'?'wants Foreign Aid':`claims <b>${CPC[claim].n}</b> to ${CPA[a.a].n}`}${a.t!=null?` <b>${nm(a.t)}</b>`:''}.`;
-    if(el.includes(me)&&!(mine&&mine.s===st.step&&mine.r)){const bl=(CPB[a.a]||[]).filter(()=>a.a==='fa'||me===a.t);
-      main=`<p class="cpclaim">${desc}</p><div class="cpresp">${claim&&!st.cd?'<button class="big cpchal" data-m="cpR" data-v="1">Challenge!</button>':''}${bl.map(c=>`<button class="big cpblk" data-m="cpB" data-v="${'DACMT'.indexOf(c)}">Block (claim ${CPC[c].n})</button>`).join('')}<button class="ghost" data-m="cpR" data-v="0">Allow</button></div>`}
-    else main=`<p class="cpclaim">${desc}</p>${wait(st.seats.map((_,k)=>k).filter(k=>st.vd&&!st.vd[k]))}`}
+    else if(ui.ca&&CPT.includes(ui.ca)){const tg=st.seats.map((_,j)=>j).filter(j=>cpAlive(st,j)&&(ui.ca==='conv'?(j===me?st.coins[me]>=1:st.coins[me]>=2):(j!==me&&cpHit(st,me,j))));
+      main=`<div class="kick">${CPA[ui.ca].n}: pick ${ui.ca==='conv'?'who changes faction':'a target'}</div><div class="chips">${tg.map(j=>`<button class="chip" data-m="cpT" data-v="${j}">${j===me?'Yourself (1 coin)':`${nm(j)} (${ui.ca==='conv'?CPF[st.fac[j]]+', 2 coins':st.coins[j]})`}</button>`).join('')||'<p class="note">No valid targets.</p>'}</div><button class="ghost" data-m="cpA" data-v="-1">Back</button>`}
+    else{const must=st.coins[me]>=10,keys=Object.keys(CPA),acts=cpActs(st),noT=k=>CPT.includes(k)&&k!=='conv'&&!st.seats.some((_,j)=>j!==me&&cpAlive(st,j)&&cpHit(st,me,j));
+      main=`<div class="kick">Your turn${must?': you must Coup':''}</div><div class="cpacts">${acts.map(k=>{const i=keys.indexOf(k),cl=cpClaim(st,k),dis=(must&&k!=='coup')||(k==='coup'&&st.coins[me]<7)||(k==='ass'&&st.coins[me]<3)||(k==='conv'&&st.coins[me]<1)||noT(k);return `<button class="cpact ${cl?'c'+cl:''}" data-m="cpA" data-v="${i}" ${dis?'disabled':''}><b>${CPA[k].n}</b><small>${cpActDesc(st,k)}</small></button>`}).join('')}</div><p class="note">You can claim any character, even ones you don't have.</p>`}}
+  else if(st.ph==='resp'){const el=GM.coup.elig(st),claim=cpClaim(st,a.a),mine=curIn(st);const desc=`${nm(a.by)} ${a.a==='fa'?'wants Foreign Aid':a.a==='embz'?`claims they have <b>no Duke</b> to Embezzle ${st.tres||0} coins`:`claims <b>${CPC[claim].n}</b> to ${CPA[a.a].n}`}${a.t!=null?` <b>${nm(a.t)}</b>`:''}.`;
+    if(el.includes(me)&&!(mine&&mine.s===st.step&&mine.r)){const bl=(cpBlk(st,a.a)||[]).filter(()=>(a.a==='fa'&&cpHit(st,me,a.by))||me===a.t);const canCh=(claim||a.a==='embz')&&!st.cd;
+      main=`<p class="cpclaim" data-ak="cm${st.step}">${desc}</p><div class="cpresp">${canCh?`<button class="big cpchal" data-m="cpR" data-v="1">${a.a==='embz'?'Challenge: they have a Duke!':'Challenge!'}</button>`:''}${bl.map(c=>`<button class="big cpblk" data-m="cpB" data-v="${'DACMTI'.indexOf(c)}">Block (claim ${CPC[c].n})</button>`).join('')}<button class="ghost" data-m="cpR" data-v="0">Allow</button></div>`}
+    else main=`<p class="cpclaim" data-ak="cm${st.step}">${desc}</p>${wait(st.seats.map((_,k)=>k).filter(k=>st.vd&&!st.vd[k]))}`}
   else if(st.ph==='bresp'){const b=st.blk,mine=curIn(st);const desc=`${nm(b.by)} blocks, claiming <b>${CPC[b.c].n}</b>.`;
-    if(me!==b.by&&!(mine&&mine.s===st.step&&mine.r))main=`<p class="cpclaim">${desc}</p><div class="cpresp"><button class="big cpchal" data-m="cpR" data-v="1">Challenge the block!</button><button class="ghost" data-m="cpR" data-v="0">Allow</button></div>`;
-    else main=`<p class="cpclaim">${desc}</p>${wait(st.seats.map((_,k)=>k).filter(k=>st.vd&&!st.vd[k]))}`}
+    if(me!==b.by&&!(mine&&mine.s===st.step&&mine.r))main=`<p class="cpclaim" data-ak="cm${st.step}">${desc}</p><div class="cpresp"><button class="big cpchal" data-m="cpR" data-v="1">Challenge the block!</button><button class="ghost" data-m="cpR" data-v="0">Allow</button></div>`;
+    else main=`<p class="cpclaim" data-ak="cm${st.step}">${desc}</p>${wait(st.seats.map((_,k)=>k).filter(k=>st.vd&&!st.vd[k]))}`}
   else if(st.ph==='lose'){const k=st.lq[0];if(k===me)main=`<div class="kick">You lose a card. Pick which one to reveal:</div><div class="cphand">${st.hand[me].map((c,i)=>c.up?'':`<button class="cpcard c${c.c}" data-m="cpL" data-v="${i}"><b>${CPC[c.c].n}</b><small>Reveal this one</small></button>`).join('')}</div>`;else main=`<p class="news">${nm(k)} is choosing a card to lose.</p>`}
   else if(st.ph==='exch'){const e=st.ex;if(e.k===me){const kp=ui.keep||[];main=`<div class="kick">Exchange: keep ${e.keep} of these</div><div class="cphand">${e.cards.map((c,i)=>`<button class="cpcard c${c} ${kp.includes(i)?'sel':''}" data-m="cpK" data-v="${i}"><b>${CPC[c].n}</b><small>${kp.includes(i)?'Keeping':'Tap to keep'}</small></button>`).join('')}</div><button class="big" data-m="cpKD" ${kp.length===e.keep?'':'disabled'}>Done</button>`}else main=`<p class="news">${nm(e.k)} is exchanging cards with the deck.</p>`}
+  else if(st.ph==='exs'){const m=st.exm;if(m.t===me)main=`<div class="kick">${nm(m.by)} is examining you. Choose a card to show them:</div><div class="cphand">${st.hand[me].map((c,i)=>c.up?'':`<button class="cpcard c${c.c}" data-m="cpL" data-v="${i}"><b>${CPC[c.c].n}</b><small>Show this one</small></button>`).join('')}</div>`;else main=`<p class="news">${nm(m.t)} is choosing a card to show ${nm(m.by)}.</p>`}
+  else if(st.ph==='exd'){const m=st.exm;if(m.by===me){const cd=st.hand[m.t][m.ci];main=`<div class="kick">${nm(m.t)} shows you:</div><div class="cphand"><div class="cpcard c${cd.c}" data-ak="ex${st.step}"><b>${CPC[cd.c].n}</b><small>Only you can see this</small></div></div><div class="trbtns"><button class="big" data-m="cpF" data-v="1">Force a swap</button><button class="ghost" data-m="cpF" data-v="0">Let them keep it</button></div>`}else main=`<p class="news">${nm(m.by)} is deciding whether ${nm(m.t)} must swap the shown card.</p>`}
   return main+hand+log+cheat},
  click(a,v,st){const ui=MP.ui,keys=Object.keys(CPA);
-  if(a==='cpA'){if(v<0){ui.ca=null;return 'render'}const k=keys[v];if(['coup','ass','steal'].includes(k)){ui.ca=k;return 'render'}return {a:k}}
+  if(a==='cpA'){if(v<0){ui.ca=null;return 'render'}const k=keys[v];if(CPT.includes(k)){ui.ca=k;return 'render'}return {a:k}}
   if(a==='cpT')return {a:ui.ca,t:v};
   if(a==='cpR')return {r:v===1?'chal':'pass'};
-  if(a==='cpB')return {r:'blk',c:'DACMT'[v]};
+  if(a==='cpB')return {r:'blk',c:'DACMTI'[v]};
   if(a==='cpL')return {l:v};
+  if(a==='cpF')return {f:v};
   if(a==='cpK'){const kp=ui.keep||(ui.keep=[]);const i=kp.indexOf(v);if(i>=0)kp.splice(i,1);else if(kp.length<st.ex.keep)kp.push(v);return 'render'}
   if(a==='cpKD')return {keep:[...(ui.keep||[])]}}};
-GM.mb={name:'Mystery Box Auction',min:2,max:8,auto:['open'],lobbyNote:'Everyone starts with 100 coins. 8 boxes, secret bids.',
+GM.mb={name:'Mystery Box Auction',min:2,max:8,auto:['open'],lobbyNote:'Everyone starts with 100 coins. 8 boxes, secret bids, a new auction rule each box. Collect gems, dodge the mimic.',
  start(st,n){Object.assign(st,mbNew(n),{win:null});return 'bid'},
  tick(c){const {st,inOf,next,n,same}=c;if(st.ph!=='bid')return;const bids=[];let all=true;
   for(let k=0;k<n;k++){const x=inOf(k);if(x&&Number.isInteger(x.b)&&x.b>=0&&x.b<=st.coins[k])bids[k]=x.b;else{bids[k]=null;all=false}}
   const vd=bids.map(b=>b==null?0:1);if(!same(vd,st.vd)){st.vd=vd;c.changed()}
   if(all){mbResolve(st,bids,k=>st.seats[k][1]);next('open')}},
  cont(st,n,next){if(st.ph!=='open')return;if(st.bx>=7)return next('end');st.bx++;st.priv=mbPriv(n,st.boxes[st.bx],st.peek);st.res=null;next('bid')},
- bot(st,k){if(st.ph!=='bid')return null;const h=st.priv[k]||'',c=st.coins[k];let f=.12+Math.random()*.15;if(/NOT a trap|at least 50|special|treasure worth/.test(h))f+=.2;if(/trap or junk|no big|junk|a trap/.test(h))f=.02;return {b:Math.max(0,Math.min(c,Math.round(c*f)))}},
+ bot(st,k){if(st.ph!=='bid')return null;const h=st.priv[k]||'',c=st.coins[k],m=st.boxes[st.bx].m;let f=.1+Math.random()*.15;if(/will not cost|At least 50|special item|sparkles|treasure worth|Ruby|Emerald|Sapphire|shield|pouch/.test(h))f+=.2;if(/could cost|junk|a trap|mimic|clinks is gold/.test(h))f=.02;if(m==='allpay')f*=.5;if(m==='double')f*=1.3;return {b:Math.max(0,Math.min(c,Math.round(c*f)))}},
  spoil(st){return st.boxes?`<dt>Boxes</dt><dd>${st.boxes.map((b,i)=>`${i+1}: ${mbName(b)}`).join(', ')}</dd>`:''},
  roleCard(){return ''},
  head(st,n,x){return mbTable(st,k=>st.seats[k][1])},
@@ -2341,11 +2663,11 @@ GM.mb={name:'Mystery Box Auction',min:2,max:8,auto:['open'],lobbyNote:'Everyone 
   if(st.ph==='end'){const e=mbEnd(st,k=>st.seats[k][1]);return `<div class="first">${esc(e.title)}</div><p>${esc(e.why)}</p>`+(isHost?'<button class="big" data-m="again">Back to the lobby</button>':'<p class="note">The host can start another game.</p>')}
   if(st.ph==='bid'){const mine=st.vd&&st.vd[me],ui=MP.ui;if(ui.mstep!==st.step){ui.mstep=st.step;ui.mb=0}
     const wait=st.seats.map((_,k)=>k).filter(k=>!(st.vd&&st.vd[k]));
-    const priv=me>=0&&st.priv[me]?`<div class="mbpriv"><small>Private hint (only you)</small>${esc(st.priv[me])}</div>`:'<p class="note">No private hint for you this round.</p>';
+    const priv=me>=0&&st.priv[me]?`<div class="mbpriv" data-ak="mp${st.bx}"><small>Private hint (only you)</small>${esc(st.priv[me])}</div>`:'<p class="note">No private hint for you this round.</p>';
     if(me<0)return mbBoxArt(b,st.bx);
     if(mine)return `${mbBoxArt(b,st.bx)}${priv}<p class="news">Bid locked. Waiting for: ${wait.map(nm).join(', ')}</p>`;
-    return `${mbBoxArt(b,st.bx)}${priv}<div class="kick">You have ${st.coins[me]} coins</div>${mbBidUI(ui.mb,st.coins[me],'data-m')}<button class="big" data-m="mbLock">Lock my bid</button>`}
-  if(st.ph==='open'){const r=st.res;return `${mbBoxArt(b,st.bx,true)}<div class="first">${esc(mbLabel(b))}</div><p>${esc(r.eff)}</p><div class="mbbids">${r.bids.map((v,k)=>`<span class="pill ${k===r.w?'on':''}">${nm(k)}: ${v}</span>`).join('')}</div>${isHost?`<button class="big" data-m="cont">${st.bx>=7?'Final scores':'Next box'}</button>`:''}`}
+    return `${mbBoxArt(b,st.bx)}${priv}<div class="kick">You have ${st.coins[me]} coins</div>${mbBidUI(ui.mb,st.coins[me],'data-m')}<button class="big" data-m="mbLock">Lock my bid</button>${MB_RULES}`}
+  if(st.ph==='open'){const r=st.res;return `${mbBoxArt(b,st.bx,true)}<div class="first">${esc(mbLabel(b))}</div><p>${esc(r.eff)}</p>${mbBidsHTML(r,k=>st.seats[k][1],st.bx)}${isHost?`<button class="big" data-m="cont">${st.bx>=7?'Final scores':'Next box'}</button>`:''}`}
   return ''},
  click(a,v,st){const me=st.seats.findIndex(x=>x[0]===MP.id),k=MP.proxy!=null&&MP.proxyOpen?MP.proxy:me,c=st.coins[k]||0;
   if(a==='mbD'){MP.ui.mb=Math.max(0,Math.min(c,v===1000?c:v===-1000?0:(MP.ui.mb||0)+v));return 'render'}
@@ -2400,7 +2722,7 @@ GM.tr={name:'Two Rooms and a Boom',min:6,max:30,after:'lead',auto:[],lobbyNote:'
   const hostBtn=t=>isHost?`<button class="big" data-m="cont">${t}</button>`:'<p class="note">The host starts the next step.</p>';
   if(st.ph==='lead')return `<div class="kick">Round ${r+1}</div><p>${r===0?'Go to the room on your card. ':''}Each room picks a leader (point on 3).</p>${hostBtn(`Start round ${r+1} (${pl.mins[r]} min)`)}${sh}`;
   if(st.ph==='run')return `<div class="kick">Round ${r+1} · ${pl.hos[r]} hostage${pl.hos[r]>1?'s':''} at the end</div><div class="trtime" id="trT">${trFmt(st.end-hostNow())}</div>${sh}${isHost?'<button class="ghost" data-m="cont">End round now</button>':''}`;
-  if(st.ph==='swap')return `<div class="trtime up">Time's up!</div><p style="font-size:18px">Each leader sends <b>${pl.hos[r]} hostage${pl.hos[r]>1?'s':''}</b> to the other room.</p>${hostBtn(last?'Go to the reveal':`Start round ${r+2} (${pl.mins[r+1]} min)`)}${sh}`;
+  if(st.ph==='swap')return `<div class="trtime up" data-ak="tu${typeof st!=='undefined'&&st&&st.r!=null?st.r:B.r}">Time's up!</div><p style="font-size:18px">Each leader sends <b>${pl.hos[r]} hostage${pl.hos[r]>1?'s':''}</b> to the other room.</p>${hostBtn(last?'Go to the reveal':`Start round ${r+2} (${pl.mins[r+1]} min)`)}${sh}`;
   if(st.ph==='final')return `<div class="kick">The reveal</div><p>${st.ro.includes('G')?'<b>Gambler:</b> say which team you think won before anyone reveals. ':''}${st.ro.includes('D')?'<b>Doctor &amp; Engineer:</b> if you never card shared with your President / Bomber, your team loses. ':''}Everyone shows their card. Then anyone taps the result:</p><button class="big" style="background:${TRCOL.red}" data-m="trWin" data-v="1">Bomber is in the President's room: Red wins</button><button class="big" style="background:${TRCOL.blue}" data-m="trWin" data-v="2">Different rooms: Blue wins</button>${sh}`;
   if(st.ph==='end')return `<div class="first" style="color:${TRCOL[st.win]||'inherit'}">${st.win==='red'?'Red wins!':'Blue wins!'}</div><div class="trall">${st.seats.map((s2,j)=>`<span class="pill" style="border-color:${TRCOL[TRR[st.ro[j]].team]};color:${TRCOL[TRR[st.ro[j]].team]}">${esc(s2[1])}: ${TRR[st.ro[j]].name}</span>`).join('')}</div>`+(isHost?'<button class="big" data-m="again">Back to the lobby</button>':'<p class="note">The host can start another game.</p>');
   return ''},
@@ -2527,16 +2849,17 @@ function hostTick(){const st=MP.st;if(!st)return;const I=inputs(),n=st.seats.len
   if(ch){st.v++;saveHost();push()}
   botsAct()}
 function botsAct(){const st=MP.st;if(!st||st.ph==='lobby'||st.ph==='end')return;const n=st.seats.length;
-  st.seats.forEach(([id],k)=>{if(!id.startsWith('bot'))return;const key=id+':'+st.step;if(MP.botT[key])return;
+  const once=MP.botsOnce;MP.botsOnce=false;
+  st.seats.forEach(([id],k)=>{if(!id.startsWith('bot'))return;if(MP.proxy===k&&MP.proxyOpen)return;if(MP.botsOff&&!once)return;const key=id+':'+st.step;if(MP.botT[key])return;
     const o=st.ph==='roles'?{r:1}:gm().bot(st,k,n);if(!o)return;MP.botT[key]=1;const step=st.step;
-    setTimeout(()=>{if(!MP.host||!MP.st||MP.st.step!==step)return;MP.botIn[id]={...o,s:step};hostTick();mpRender()},500+Math.random()*1200)});
+    setTimeout(()=>{if(!MP.host||!MP.st||MP.st.step!==step)return;if(MP.proxy===k&&MP.proxyOpen&&MP.st.seats[k]&&MP.st.seats[k][0]===id){delete MP.botT[key];return}MP.botIn[id]={...o,s:step};hostTick();mpRender()},MP.fast?60+Math.random()*160:500+Math.random()*1200)});
   if(MP.auto&&(gm().auto||[]).includes(st.ph)){const key='auto:'+st.step;if(!MP.botT[key]){MP.botT[key]=1;const step=st.step;setTimeout(()=>{if(MP.st&&MP.st.step===step)hostAct('cont')},1800)}}}
 function hostAct(a){const st=MP.st,n=st.seats.length,G1=gm();
   if(a==='addbot'){if(st.ph==='lobby'&&n<G1.max){let k=1;while(st.seats.find(x=>x[0]==='bot'+k))k++;st.seats.push(['bot'+k,'Bot '+k])}st.v++;push();return mpRender()}
   if(a==='rmbots'){if(st.ph==='lobby'){st.seats=st.seats.filter(x=>!x[0].startsWith('bot'));MP.botIn={}}st.v++;push();return mpRender()}
   const next=ph=>{st.ph=ph;st.step++;st.vd=st.md=null};
   if(a==='start'){if(n<G1.min)return mpRender(`${G1.name} needs at least ${G1.min} players.`);if(n>G1.max)return mpRender(`${G1.name} allows at most ${G1.max} players.`);
-    const r=G1.start(st,n);if(r&&!['roles','pick','nom','bid','psy','clue','act','ask'].includes(r))return mpRender(r);MP.botIn={};MP.botT={};next(MP.g==='av'||MP.g==='sh'?'roles':r)}
+    const r=G1.start(st,n);if(r&&!['roles','pick','nom','bid','psy','clue','act','ask','cap'].includes(r))return mpRender(r);MP.botIn={};MP.botT={};next(MP.g==='av'||MP.g==='sh'?'roles':r)}
   else if(a==='cont'&&G1.cont)G1.cont(st,n,next);
   else if(a==='again'){MP.botIn={};MP.botT={};next('lobby')}
   st.v++;saveHost();push();hostTick();mpRender()}
@@ -2546,6 +2869,7 @@ function becomeHost(){const st=hostSt();if(!st)return;MP.host=true;MP.st=JSON.pa
   const top=Math.max(MP.st.v||0,...hostPeers().map(p=>p.presence.st.v||0));MP.st.v=top+5;MP.got={};MP.botIn={};MP.botT={};MP.err='You are now the host. Keep this page open.';
   try{sessionStorage.setItem('pr-mlive',JSON.stringify({code:MP.code,host:true,g:MP.g}))}catch(e){}saveHost();push();hostTick();mpRender()}
 function mpRender(flash){
+  if(MP.drawing&&Date.now()-(MP.dragAt||0)<4000)return;
   if(MP.dragging){if(Date.now()-(MP.dragAt||0)<4000&&MP.g==='wl'&&$('mpRange')){MP.pendingRender=true;return}MP.dragging=false}
   const st=hostSt(),realMe=st?st.seats.findIndex(s=>s[0]===MP.id):-1,isHost=MP.host,G1=gm();
   if(st&&st.ph==='guess'&&document.activeElement&&document.activeElement.id==='mpRange')return;
@@ -2560,8 +2884,11 @@ function mpRender(flash){
   if(isHost&&MP.tt&&st){const lob=st.ph==='lobby',bots=st.seats.filter(x=>x[0].startsWith('bot')).length,fill=Math.max(G1.min,MP.g==='wl'?4:G1.min);
     head+=`<div class="news" style="margin:8px 0 0"><b>Test tools</b> (only the host sees these)<div class="chips" style="margin-top:6px">
       <button class="chip" data-m="addbot" ${!lob||st.seats.length>=G1.max?'disabled':''}>+ Add bot</button><button class="chip" data-m="fillbots" ${!lob?'disabled':''}>Fill to ${fill}</button><button class="chip" data-m="rmbots" ${!lob||!bots?'disabled':''}>Remove bots</button>
-      <button class="chip ${MP.auto?'on':''}" data-m="auto">Auto-continue</button><button class="chip ${MP.spoil?'on':''}" data-m="spoil">Show secrets</button></div>
-      <p class="note" style="margin:6px 0 0">Bots take their own turns. Add or remove them in the lobby.</p>
+      <button class="chip ${MP.auto?'on':''}" data-m="auto">Auto-continue</button><button class="chip ${MP.spoil?'on':''}" data-m="spoil">Show secrets</button>
+      <button class="chip ${MP.botsOff?'on':''}" data-m="botsOff">${MP.botsOff?'Bots paused':'Pause bots'}</button>${MP.botsOff&&!lob?'<button class="chip" data-m="botsNow">Bots act once</button>':''}<button class="chip ${MP.fast?'on':''}" data-m="fast">Fast bots</button>${!lob?'<button class="chip" data-m="tolobby">Back to lobby</button>':''}</div>
+      ${!lob?`<div class="ttsw"><span class="tth">Control seat:</span>${st.seats.map((x,j)=>`<button class="chip ${(MP.proxy!=null&&MP.proxyOpen?MP.proxy:realMe)===j?'on':''}" data-m="ctl" data-v="${j}">${j===realMe?'Me':esc(x[1])}</button>`).join('')}</div>
+      <div class="chips" style="margin-top:6px"><button class="chip" data-m="botMe">Let a bot decide for ${MP.proxy!=null&&MP.proxyOpen?esc(st.seats[MP.proxy][1]):'me'}</button></div>`:''}
+      <p class="note" style="margin:6px 0 0">Bots take their own turns unless paused. Tap a seat to see and play from that player's screen; a bot you control waits for you.</p>
       ${MP.spoil&&st.ph!=='lobby'?`<dl class="kv" style="margin-top:8px">${G1.spoil(st)}</dl>`:''}</div>`}
   if(MP.dbg){const info={build:BUILD,game:MP.g,pageOpenOn:(MP.all||[]).length,you:MP.id,name:MP.name,host:MP.host,room:MP.code,connected:MP.conn,peersInRoom:MP.peers.length,hostFound:!!st,phase:st&&st.ph,step:st&&st.step,version:st&&st.v,seat:me,myInput:MP.myIn,hostOnline:isHost||!!MP.hostLive,lastError:MP.err||null,devices:MP.peers.map(p=>({me:p.sameTab,name:p.presence&&p.presence.name||'(no info yet)',isHost:!!(p.presence&&p.presence.h===1)}))};
     head+=`<div class="news" style="margin:8px 0 0"><b>Debug info</b><pre style="white-space:pre-wrap;font-size:12px;margin:6px 0">${esc(JSON.stringify(info,null,1))}</pre><button class="chip" data-m="copydbg">Copy for Claude</button> <span id="dbgMsg" class="note"></span></div>`}
@@ -2589,7 +2916,8 @@ function mpRender(flash){
     else body=`<div class="news" style="margin:0 0 12px;text-align:left">Playing as <b>${who}</b> on ${esc(MP.name)}'s phone.</div>`+body+`<button class="big" data-m="proxyDone" style="background:var(--card);color:var(--ink)">Done, hand the phone back</button>`}
   const ofc=st&&st.ph!=='lobby'?officeOf(st,me):'';$('mp').dataset.office=ofc;$('mp').dataset.g=MP.g;
   if(ofc)body=`<div class="office ${ofc}"><span>${OFFICE[ofc][0]}</span><small>${OFFICE[ofc][1]}</small></div>`+body;
-  stripFor(MP.g,$('mpStrip'));$('mpHead').innerHTML=head;$('mpBody').innerHTML=body;if(st&&st.ph==='end'&&MP.cfStep!==st.step){MP.cfStep=st.step;confetti()}
+  let moFresh=false;if(!st||st.ph==='lobby'||(MP.akStep!=null&&st.step<MP.akStep)||MP.akG!==MP.g){AKS.clear();MP.akG=MP.g;moFresh=true}MP.akStep=st?st.step:null;
+  stripFor(MP.g,$('mpStrip'));if(MP.lastHead!==head||!$('mpHead').firstChild){swapHTML($('mpHead'),head);MP.lastHead=head}if(MP.lastBody!==body||!$('mpBody').firstChild){swapHTML($('mpBody'),body);MP.lastBody=body}akRun($('mp'));try{moCheck(MP.g,st&&st.ph!=='lobby'&&st.ph!=='roles'?st:null,true,moFresh)}catch(e){}if(st&&st.ph==='end'&&MP.cfStep!==st.step){MP.cfStep=st.step;confetti()}
 }
 $('mp').addEventListener('pointerdown',e=>{const t=e.target.closest('[data-peek]');if(!t)return;e.preventDefault();MP.peek=1;mpRender()});
 $('mp').addEventListener('contextmenu',e=>{if(e.target.closest('[data-peek]'))e.preventDefault()});
@@ -2599,7 +2927,14 @@ $('mp').addEventListener('keyup',e=>{if(MP.peek&&(e.key===' '||e.key==='Enter'))
 $('mp').addEventListener('click',e=>{const t=e.target.closest('[data-m]');if(!t||t.disabled)return;const a=t.dataset.m,v=t.dataset.v==null?null:+t.dataset.v,st=hostSt();
   if(a==='role'){MP.showRole=!MP.showRole;return mpRender()}
   if(a==='tt'){MP.tt=!MP.tt;return mpRender()}if(a==='dbg'){MP.dbg=!MP.dbg;return mpRender()}
-  if(a==='auto'){MP.auto=!MP.auto;if(MP.host)botsAct();return mpRender()}if(a==='spoil'){MP.spoil=!MP.spoil;return mpRender()}
+  if(a==='auto'){MP.auto=!MP.auto;if(MP.host)botsAct();return mpRender()}
+  if(a==='botsOff'){MP.botsOff=!MP.botsOff;if(MP.host&&!MP.botsOff)botsAct();return mpRender()}
+  if(a==='botsNow'){MP.botsOnce=true;if(MP.host)botsAct();return mpRender()}
+  if(a==='fast'){MP.fast=!MP.fast;return mpRender()}
+  if(a==='tolobby'){if(MP.host){MP.proxy=null;MP.proxyOpen=false;hostAct('again')}return}
+  if(a==='ctl'){const st=hostSt(),rm=st?st.seats.findIndex(x=>x[0]===MP.id):-1;MP.ui={};MP.showRole=false;if(v===rm||!st||!st.seats[v]){MP.proxy=null;MP.proxyOpen=false}else{MP.proxy=v;MP.proxyOpen=true;const id=st.seats[v][0];if(id.startsWith('bot'))delete MP.botIn[id]}if(MP.host)botsAct();return mpRender()}
+  if(a==='botMe'){const st=hostSt();if(!st)return;const rm=st.seats.findIndex(x=>x[0]===MP.id),k=MP.proxy!=null&&MP.proxyOpen?MP.proxy:rm;if(k<0)return;let o=null;try{o=st.ph==='roles'?{r:1}:gm().bot(st,k,st.seats.length)}catch(e){o=null}
+    if(!o)return mpRender('Nothing for a bot to do for this seat right now.');act(o);return}if(a==='spoil'){MP.spoil=!MP.spoil;return mpRender()}
   if(a==='addbot'||a==='rmbots'){if(MP.host)hostAct(a);return}
   if(a==='behost'||a==='takeover'){becomeHost();return}
   if(a==='proxy'){MP.proxy=v;MP.proxyOpen=false;MP.showRole=false;window.scrollTo(0,0);return mpRender()}
@@ -2680,5 +3015,6 @@ $('openManual').onclick=()=>{G={board:'manual',answer:null};$('setup').hidden=tr
 render();
 }
 </script>
+<div id="moment" hidden role="dialog" aria-live="polite"></div>
 </body>
 </html>
