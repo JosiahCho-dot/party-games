@@ -1198,7 +1198,7 @@ body.stgon{overflow:hidden}body.stgon #mp,body.stgon #mpBody,body.stgon :has(>#m
 <section id="setup">
   <h1>Party Games</h1>
   <p class="sub">Pick a game, set it up, then pass the phone.</p>
-  <p class="verl">Version 72 &middot; updated Dec 30, 10:29 PM</p>
+  <p class="verl">Version 73 &middot; updated Dec 30, 10:40 PM</p>
   <div class="panel joinp" id="joinPanel">
     <span class="h">Join a friend's game</span>
     <div class="joinr"><div class="field"><label for="joinName">Your name</label><input id="joinName" type="text" maxlength="20" autocomplete="off" placeholder="Type your name"></div>
@@ -1414,7 +1414,7 @@ const GAMES=[
  {id:'fa',name:'Fake Artist',min:4,max:15,x:'Fake artists'},
  {id:'maf',name:'Mafia',min:3,max:30},
  {id:'sh',name:'Secret Hitler',min:5,max:10},
- {id:'av',name:'Avalon',min:5,max:10},
+ {id:'av',name:'Avalon',min:5,max:13},
  {id:'botc',name:'Blood on the Clocktower',min:5,max:15},
  {id:'wl',name:'Wavelength',min:2,max:20},
  {id:'ld',name:"Liar's Dice",min:2,max:10,x:'Dice each'},
@@ -2691,8 +2691,8 @@ const SH={
  hit:{name:'Hitler',cls:'red',desc:"You're the secret leader of the Fascists.",what:"If you're elected Chancellor after 3 Fascist policies are passed, the Fascists win instantly.",play:"Act like the most trustworthy Liberal in the room. Let your Fascists do the dirty work so the table trusts you."}};
 
 /* ---------- AVALON ---------- */
-const AV_COUNTS={5:[3,2],6:[4,2],7:[4,3],8:[5,3],9:[6,3],10:[6,4]}; /* [good, evil] */
-const AV_MISSIONS={5:[2,3,2,3,3],6:[2,3,4,3,4],7:[2,3,3,4,4],8:[3,4,4,5,5],9:[3,4,4,5,5],10:[3,4,4,5,5]};
+const AV_COUNTS={5:[3,2],6:[4,2],7:[4,3],8:[5,3],9:[6,3],10:[6,4],11:[7,4],12:[8,4],13:[8,5]}; /* [good, evil]; 11+ is our own extension */
+const AV_MISSIONS={5:[2,3,2,3,3],6:[2,3,4,3,4],7:[2,3,3,4,4],8:[3,4,4,5,5],9:[3,4,4,5,5],10:[3,4,4,5,5],11:[4,5,5,6,6],12:[4,5,5,6,6],13:[4,5,5,6,6]};
 const AV={
  merlin:{name:'Merlin',team:'good',always:1,short:'Knows who is evil',desc:"You know who the evil players are.",what:"Your card shows the evil players (except Mordred, if he's in the game).",play:"Steer good players away from evil without being obvious. If evil works out who you are, the Assassin can steal the win."},
  percival:{name:'Percival',team:'good',short:'Knows who might be Merlin',desc:"You know who Merlin is, unless Morgana is disguising herself.",what:"Your card shows Merlin. If Morgana is in, it shows two players and one of them is fake.",play:"Quietly protect Merlin by drawing attention to yourself, and work out which of the two is real."},
@@ -4413,7 +4413,7 @@ function initBoard(){
   return true}
 
 /* ---------- MULTI-PHONE (Avalon, Secret Hitler, Liar's Dice, Wavelength) ---------- */
-const BUILD='b72';
+const BUILD='b73';
 const MP={r:null,code:'',g:'av',host:false,id:'',name:'',st:null,myIn:{},showRole:false,peers:[],conn:false,err:'',ui:{}};
 try{MP.id=sessionStorage.getItem('pr-mid')||'';if(!MP.id){MP.id='u'+Math.random().toString(36).slice(2,10);sessionStorage.setItem('pr-mid',MP.id)}}catch(e){MP.id='u'+Math.random().toString(36).slice(2,10)}
 MP.botIn={};MP.botT={};MP.px={};MP.proxy=null;MP.proxyOpen=false;MP.auto=false;MP.spoil=false;MP.tt=false;MP.dbg=false;
@@ -4474,7 +4474,7 @@ function avInfoMP(st,k){const ro=st.ro,r=AVC[ro[k]],nm=j=>st.seats[j][1],list=a=
   if(r==='oberon')return 'You play evil alone.';
   if(AV[r].team==='evil'){const o=evil.filter(j=>j!==k&&ro[j]!=='o');return o.length?'Your evil team: '+list(o)+(ro.includes('o')?' (Oberon is hidden from you)':''):'Your team is hidden from you.'}
   return ''}
-GM.av={name:'Avalon',min:5,max:10,auto:['vres','mres'],lobbyNote:'Leadership moves down this list. Special characters come from the Avalon setup screen.',
+GM.av={name:'Avalon',min:5,max:13,auto:['vres','mres'],lobbyNote:'Leadership moves down this list. Special characters come from the Avalon setup screen.',
  start(st,n){const [gd,ev]=AV_COUNTS[n],eo=['morgana','mordred','oberon'].filter(k=>S.av[k]);
   if(1+eo.length>ev)return `Only ${ev} evil spots with ${n} players. Turn off some evil characters in setup.`;
   const good=['merlin',...(S.av.percival?['percival']:[])];while(good.length<gd)good.push('servant');
@@ -4496,7 +4496,7 @@ GM.av={name:'Avalon',min:5,max:10,auto:['vres','mres'],lobbyNote:'Leadership mov
   else if(st.ph==='assassin'){const x=inOf(st.ro.indexOf('a'));
     if(x&&Number.isInteger(x.k)&&x.k>=0&&x.k<n&&AV[AVC[st.ro[x.k]]].team==='good'){const m=st.ro.indexOf('m');st.ap=x.k;st.win=x.k===m?'evil':'good';st.why=x.k===m?'The Assassin found Merlin.':'The Assassin picked the wrong person. Merlin survives.';next('end')}}},
  cont(st,n,next){if(st.ph==='vres'){if(st.ok)next('mission');else if(st.rj>=5){st.win='evil';st.why='Five teams in a row were rejected.';next('end')}else{st.ld=(st.ld+1)%n;st.tm=[];next('pick')}}
-  else if(st.ph==='mres'){st.mh=[...(st.mh||[]),st.tm.join('')+(st.mok?'S':'F')+st.mr[1]];st.res+=st.mok?'S':'F';st.mi++;st.rj=0;st.tm=[];st.ld=(st.ld+1)%n;
+  else if(st.ph==='mres'){st.mh=[...(st.mh||[]),st.tm.map(k=>k.toString(36)).join('')+(st.mok?'S':'F')+st.mr[1]];st.res+=st.mok?'S':'F';st.mi++;st.rj=0;st.tm=[];st.ld=(st.ld+1)%n;
     const g=(st.res.match(/S/g)||[]).length,e=(st.res.match(/F/g)||[]).length;
     if(e>=3){st.win='evil';st.why='Three quests failed.';next('end')}else if(g>=3)next('assassin');else next(st.ly!=null&&st.mi>=2&&st.lh.length<n?'lady':'pick')}},
  bot(st,k,n){const team=AV[AVC[st.ro[k]]].team;
@@ -5891,7 +5891,7 @@ GM.av.track=(st,n)=>{const ph=st.ph,map={pick:0,vote:1,vres:1,mission:2,mres:3,a
   else if(ph==='mres'){line=st.mok?'Quest succeeded':'Quest sabotaged';sub=`${st.mr?st.mr[1]:0} fail card${st.mr&&st.mr[1]===1?'':'s'} played`}
   else if(ph==='assassin'){const a=st.ro.indexOf('a');wait=[a];line=`The Assassin <b>${nm(a)}</b> is hunting for Merlin`;sub='Good won 3 quests. Evil may talk it over out loud.'}
   else if(ph==='end')line='Game over';
-  const lg=(st.mh||[]).map((e,i)=>{const ok=e.slice(-2,-1)==='S',f=+e.slice(-1),t=[...e.slice(0,-2)].map(d=>nm(+d));return `<span class="lg ${ok?'lib':'fas'}"><b>${ROMAN[i]}</b> ${t.join(', ')} <svg viewBox="0 0 40 40" class="lgic">${ok?CHALICE:DAGGER}</svg>${f?` ${f} fail${f>1?'s':''}`:''}</span>`}).join('');
+  const lg=(st.mh||[]).map((e,i)=>{const ok=e.slice(-2,-1)==='S',f=+e.slice(-1),t=[...e.slice(0,-2)].map(d=>nm(parseInt(d,36)));return `<span class="lg ${ok?'lib':'fas'}"><b>${ROMAN[i]}</b> ${t.join(', ')} <svg viewBox="0 0 40 40" class="lgic">${ok?CHALICE:DAGGER}</svg>${f?` ${f} fail${f>1?'s':''}`:''}</span>`}).join('');
   return {steps:['Pick team','Vote','Quest','Result'],cur:map[ph],wait,line,sub,log:lg?`<div class="tlog"><span class="tlh">Quest log</span>${lg}</div>`:'',cls:()=>'',
     badge:j=>[j===st.ld&&ph!=='end'?'<i class="bd lead">★</i>':'',st.tm&&st.tm.includes(j)&&['pick','vote','vres','mission'].includes(ph)?'<i class="bd team">⚔</i>':'',((ph==='vote'||ph==='roles')&&st.vd&&st.vd[j])||(ph==='mission'&&st.md&&st.tm.indexOf(j)>=0&&st.md[st.tm.indexOf(j)])?OKI:''].join('')}};
 /* ===== Co-op trio: Bridge Crew, Vault Cracker, Blind Pilot (2–4 players, multi-phone) ===== */
