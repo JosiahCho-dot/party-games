@@ -1307,6 +1307,7 @@ body.stgon{overflow:hidden}body.stgon #mp,body.stgon #mpBody,body.stgon :has(>#m
 .cvm{grid-template-columns:repeat(var(--n,10),minmax(0,1fr))}.cvm>*{aspect-ratio:60/84}.cvh button svg[viewBox="0 0 60 84"]{width:42px;height:59px}.cvh button{align-content:space-between;justify-content:center}.cvt{display:flex;justify-content:center;gap:14px;margin:10px 0 4px}.cvt button{margin:0;padding:7px 12px;display:grid;justify-items:center;gap:4px;border-radius:12px;background:#33251b;color:#fff;border:3px solid #7a5c42;width:auto;min-width:96px}.cvt svg{width:46px;height:64px;border-radius:5px}.cvt .on{border-color:#ffd23f;box-shadow:0 0 0 3px #ffd23f}.cvt small{font-size:14px}
 .cvl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px;margin:6px 0 12px}.cvl>div{display:grid;justify-items:center;align-content:start;gap:3px;text-align:center}.cvl svg{width:40px;height:56px;border-radius:5px}.cvl svg[viewBox='0 0 60 60']{width:46px;height:46px}.cvl small{font-size:13px;line-height:1.1}
 .cvt2{display:inline-block;padding:2px 7px;border-radius:8px;color:#fff;font-size:13px;font-weight:700;vertical-align:1px}
+.trl p{margin:8px 0;line-height:1.35}.trl p.kick{margin-top:16px}.trl b.blue,.trl b.red,.trl b.grey,.trl b.both{display:inline-block;padding:2px 9px;border-radius:8px;color:#fff;background:#666}.trl b.blue{background:#2f6fd6}.trl b.red{background:#c5302a}.trl b.both{background:linear-gradient(100deg,#2f6fd6 50%,#c5302a 50%)}.trl small{opacity:.8}
 </style>
 </head>
 <body>
@@ -1316,7 +1317,7 @@ body.stgon{overflow:hidden}body.stgon #mp,body.stgon #mpBody,body.stgon :has(>#m
 <section id="setup">
   <h1>Party Games</h1>
   <p class="sub">Pick a game, set it up, then pass the phone.</p>
-  <p class="verl">Version 101 &middot; updated Dec 31, 10:55 PM</p>
+  <p class="verl">Version 102 &middot; updated Jan 1, 12:20 AM</p>
   <div class="panel joinp" id="joinPanel">
     <span class="h">Join a friend's game</span>
     <div class="joinr"><div class="field"><label for="joinName">Your name</label><input id="joinName" type="text" maxlength="20" autocomplete="off" placeholder="Type your name"></div>
@@ -1382,9 +1383,9 @@ body.stgon{overflow:hidden}body.stgon #mp,body.stgon #mpBody,body.stgon :has(>#m
   </div>
   <div class="panel" id="trPanel" hidden>
     <span class="h" style="margin:0">Extra roles</span>
-    <label class="chk"><input type="checkbox" id="trDE"> Doctor (Blue) and Engineer (Red): must show their card to the President / Bomber or their team loses</label>
+    <label class="chk"><input type="checkbox" id="trDE"> Doctor (Blue) and Engineer (Red): have to trade cards with the President / Bomber at least once, or their team loses</label>
     <label class="chk"><input type="checkbox" id="trGM"> Gambler (grey, used when the player count is odd): wins by guessing the winning team</label>
-    <p class="note" id="trPlanNote" style="margin-top:6px"></p>
+    <p class="note" id="trPlanNote" style="margin-top:6px"></p><div id="trAll"></div>
   </div>
 
   <div class="panel" id="mpPanel" hidden>
@@ -4720,7 +4721,7 @@ function trSetup(n,dry,mp){const o=S.tr||{},ro=['P','B'];if(o.de)ro.push('D','E'
   let blue=ro.filter(r=>TRR[r].team==='blue').length,red=ro.filter(r=>TRR[r].team==='red').length;
   while(ro.length<n){if(blue<red||(blue===red&&(dry?ro.length%2===0:Math.random()<.5))){ro.push('b');blue++}else{ro.push('r');red++}}
   if(dry)return {ro,room:[]};if(xpOn('tr','roles')&&!xpOn('tr','moves'))return trDeck(n,0,1);const deck=shuffle(xpOn('tr','roles')?trExtra(ro,n):ro),rooms=shuffle(deck.map((_,k)=>k%2));return {ro:deck,room:rooms}}
-function trCardHTML(r,room){const R=TRR[r];return `<div class="trcard ${R.team}"><small>${R.team==='grey'?'Grey · no team':R.team==='blue'?'Blue team':'Red team'}</small><b>${R.name}</b><p>${R.desc}</p>${room!=null?`<em>Start in Room ${room+1}</em>`:''}</div>`}
+function trCardHTML(r,room){const R={...TRR[r],desc:trDesc(r)};return `<div class="trcard ${R.team}"><small>${R.team==='grey'?'Grey · no team':R.team==='blue'?'Blue team':'Red team'}</small><b>${R.name}</b><p>${R.desc}</p>${room!=null?`<em>Start in Room ${room+1}</em>`:''}</div>`}
 function trRules(n){const pl=trPlan(n);return `<p><b>How to play:</b> go to the room on your card. Each room picks a leader (point on 3; you can swap leaders any time). Talk, bluff, and share cards: show someone just your <b>color</b>, or your <b>whole card</b>.</p><p>When a round's timer ends, each leader sends hostages to the other room: <b>${pl.hos.join(', ')}</b> per round. Rounds: <b>${pl.mins.join(', ')} min</b>.</p><p>After the last round: if the Bomber is in the President's room, <b>Red wins</b>. Otherwise <b>Blue wins</b>.</p>`}
 function dealTR(){const {ro,room}=trSetup(S.p);G={tr:{ro,room}};
   const cards=ro.map((r,k)=>{const R=TRR[r];return {lab:'Your card · '+(R.team==='grey'?'Grey':R.team==='blue'?'Blue team':'Red team'),word:R.name,tip:R.desc,extra:'Start in Room '+(room[k]+1),cls:R.team==='red'?'red':''}});
@@ -4770,7 +4771,7 @@ function initBoard(){
   return true}
 
 /* ---------- MULTI-PHONE (Avalon, Secret Hitler, Liar's Dice, Wavelength) ---------- */
-const BUILD='b101';
+const BUILD='b102';
 const MP={r:null,code:'',g:'av',host:false,id:'',name:'',st:null,myIn:{},showRole:false,peers:[],conn:false,err:'',ui:{}};
 try{MP.id=sessionStorage.getItem('pr-mid')||'';if(!MP.id){MP.id='u'+Math.random().toString(36).slice(2,10);sessionStorage.setItem('pr-mid',MP.id)}}catch(e){MP.id='u'+Math.random().toString(36).slice(2,10)}
 MP.botIn={};MP.botT={};MP.px={};MP.proxy=null;MP.proxyOpen=false;MP.auto=false;MP.spoil=false;MP.tt=false;MP.dbg=false;
@@ -6870,20 +6871,34 @@ tr:()=>[
  ['At the end of a round, each leader picks hostages. The two leaders meet alone, then the hostages switch rooms.',box(8,60,146,150,'Room 1')+box(166,60,146,150,'Room 2')+p(45,150,'Leader',Y)+p(275,150,'Leader',Y)+mv(p(115,150,'Ana',N),92,0,1.2,1)+mv(p(205,150,'Ben',N),-90,0,1.2,1)],
  ['Don\'t like your leader? Vote for someone else, or yourself. If more than half the room agrees, they take over.',p(160,130,'Leader',Y)+X(160,120,1.6,20)+r(['Ana','You','Ben'],225,{c:[N,B,N]})+ar(70,185,135,140,.5)+ar(160,180,160,165,.7)+ar(250,185,185,140,.9)],
  ['After the last swap, everyone reveals who they are.',box(8,60,146,150,'Room 1')+box(166,60,146,150,'Room 2')+fl(81,140,'Bomber',1,{w:90,h:70,b:R,t:.2})+fl(239,140,'President',1.8,{w:90,h:70,b:B,t:.2})+big('Blue wins!',2.8,B,245)]],
+'tr.de':()=>[
+ ['The Doctor is on Blue. '+(trMv()?'They have to end a round in the President\'s room, or Blue loses. Any round counts.':'They have to trade cards with the President at least once, in any round, or Blue loses.'),p(70,150,'Doctor',B)+ar(108,140,200,140,.5)+p(240,150,'President',B)+(trMv()?'':T(160,215,'Being in the same room isn\'t enough',1.1,{s:16}))],
+ ['The Engineer is on Red. '+(trMv()?'They have to end a round in the Bomber\'s room, or Red loses.':'They have to trade cards with the Bomber at least once, or Red loses.'),p(70,150,'Engineer',R)+ar(108,140,200,140,.5)+p(240,150,'Bomber',R)],
+ ['The Gambler isn\'t on a team. Before everyone reveals, they guess which team won. If they\'re right, they win too.',p(160,200,'Gambler',N)+s(160,145,'Red won!',.5,{s:20})+big('Right!',1.8,G,75)]],
 'tr.roles':()=>[
- ['The Doctor has to trade cards with the President, or Blue loses. The Engineer has to trade cards with the Bomber, or Red loses.',p(60,110,'Doctor',B)+ar(95,100,195,100,.5)+p(240,110,'President',B)+p(60,215,'Engineer',R)+ar(95,205,195,205,1.1)+p(240,215,'Bomber',R)],
- ['Agents can force someone to trade once per round. Enforcers force two other people to trade.',p(60,110,'Agent',B)+ar(95,100,195,100,.4,Y)+p(240,110,'You',B)+p(160,215,'Enforcer',R)+p(60,215,'Ana',N)+p(260,215,'Ben',N)+ar(95,180,225,180,1.2,Y)],
- ['Dr. Boom ends the game by trading with the President. The Tuesday Knight does the same with the Bomber.',p(70,110,'Dr. Boom',R)+ar(110,100,195,100,.4,R)+p(240,110,'President',B)+T(160,65,'Red wins',.9,{s:19,c:Y})+p(70,215,'Knight',B)+ar(110,205,195,205,1.3,B)+p(240,215,'Bomber',R)+T(160,170,'Blue wins',1.8,{s:19,c:Y})],
- ['Some characters change how you talk. Angels can\'t lie, Demons always lie, and Mimes can\'t make a sound.',r(['Angel','Demon','Mime'],215,{c:[B,R,B]})+s(53,155,'Truth',.3,{s:17})+s(160,155,'Lies',.7,{s:17})+s(267,155,'...',1.1,{s:19})],
- ['Ambassadors are public. They can walk between rooms whenever they want.',box(8,60,146,150,'Room 1')+box(166,60,146,150,'Room 2')+mv(p(80,150,'Ambass.',B),155,0,.6,1)],
- ['Shy players can\'t trade at all. With more than 10 players, Spies can show the wrong color.',p(80,200,'Shy',B)+X(80,150,.5,22)+p(240,200,'Red Spy',R)+fl(240,115,'BLUE',1,{w:90,h:70,b:B,t:.2})],
- ['Grey players aren\'t on a team. Each has their own way to win, like being with the Bomber, or being sent back and forth.',r(['Survivor','Victim','Traveler'],150,{c:N})+T(53,215,'Avoid him',.5,{s:15})+T(160,215,'Find him',.8,{s:15})+T(267,215,'Keep moving',1.1,{s:15})]],
+ ['Once per round, an Agent can force someone to trade cards with them.',p(70,150,'Agent',B)+ar(108,140,200,140,.5,Y)+p(240,150,'Ana',N)+s(240,90,'I have to?',1.1)],
+ ['Once per round, an Enforcer can force two other people to trade cards with each other.',p(160,205,'Enforcer',R)+p(60,110,'Ana',N)+p(260,110,'Ben',N)+ar(98,100,222,100,.6,Y)],
+ ['Dr. Boom is on Red. If they trade cards with the President, the game ends and Red wins.',p(70,150,'Dr. Boom',R)+ar(108,140,200,140,.4,R)+p(240,150,'President',B)+big('Red wins!',1.2,R,60)],
+ ['The Tuesday Knight is on Blue. If they trade cards with the Bomber, the game ends and Blue wins.',p(70,150,'Knight',B)+ar(108,140,200,140,.4,B)+p(240,150,'Bomber',R)+big('Blue wins!',1.2,B,60)],
+ ['Angels can never lie out loud. Demons have to lie every time they talk. Both can refuse to answer.',p(80,200,'Angel',B)+s(80,145,'I\'m Blue',.3)+p(240,200,'Red Demon',R)+s(240,145,'I\'m Blue',.9)+T(80,75,'True',.5,{s:18})+T(240,75,'A lie',1.2,{s:18})],
+ ['Mimes can\'t talk or make any noise. They have to act it out.',p(160,190,'Mime',B)+s(160,130,'...',.4,{s:24})],
+ ['Ambassadors are public, so everyone knows their team. They can walk between rooms any time, but can\'t vote, lead or be a hostage.',box(8,60,146,150,'Room 1')+box(166,60,146,150,'Room 2')+mv(p(80,150,'Ambass.',B),155,0,.6,1)],
+ ['Shy players can\'t trade at all. Not cards, and not colors.',p(80,180,'You',N)+ar(118,170,200,170,.4)+X(160,170,.9,20)+p(240,180,'Shy',R)],
+ ['With more than 10 players, people can also trade just their color. A Spy\'s color shows up as the other team.',p(160,205,'Red Spy',R)+fl(160,110,'BLUE',.6,{w:110,h:80,b:B,t:.2})],
+ ['Coys can only trade colors, never cards. Negotiators can only trade cards, never colors.',p(80,205,'Coy',B)+k(80,110,'Color',.3,{w:90,h:60,s:18})+p(240,205,'Negotiator',R)+k(240,110,'Card',.8,{w:90,h:60,s:18})],
+ ['Grey characters aren\'t on a team. The Survivor wins by ending away from the Bomber. The Victim wins by ending with the Bomber.',box(8,60,146,140,'Room 1')+box(166,60,146,140,'Room 2')+p(81,145,'Survivor',N)+p(205,145,'Victim',N,.5)+p(272,145,'Bomber',R)],
+ ['The Traveler wins if they\'re sent as a hostage in more than half of the rounds.',box(8,60,146,140,'Room 1')+box(166,60,146,140,'Room 2')+mv(p(80,145,'Traveler',N),155,0,.6,1)],
+ ['MI6 wins by trading cards with both the President and the Bomber.',p(160,205,'MI6',N)+p(60,110,'President',B)+p(260,110,'Bomber',R)+ar(140,160,90,110,.4)+ar(180,160,230,110,1)],
+ ['The Mastermind wins by leading both rooms during the game, and still being a leader at the end.',box(8,60,146,140,'Room 1')+box(166,60,146,140,'Room 2')+p(81,145,'Leader',Y)+p(239,145,'Leader',Y,.9)],
+ ['Ahab and Moby each win if the other one ends with the Bomber and they don\'t.',box(8,60,146,140,'Ahab wins')+box(166,60,146,140,'')+p(81,145,'Ahab',N)+p(205,145,'Moby',N)+p(272,145,'Bomber',R)],
+ ['Romeo and Juliet win by both ending with the Bomber. The Butler and the Maid win by both ending with the President.',box(4,60,152,140,'')+box(164,60,152,140,'')+p(30,145,'Romeo',N)+p(80,145,'Juliet',N)+p(130,145,'Bomber',R)+p(190,145,'Butler',N)+p(240,145,'Maid',N)+p(290,145,'Pres.',B)]],
 'tr.cards':()=>[
  ['You can only show your whole card. Nobody can show just their color.',k(85,95,'President',.2,{w:110,h:70,s:18,b:B,c:W})+T(85,165,'Whole card',.3,{s:16})+k(235,95,'Blue',.8,{w:110,h:70,s:22,b:B,c:W})+X(235,95,1.4,34)+T(235,165,'Only the color',.9,{s:16})],
  ['Spies, Coys and Negotiators only matter when colors can be shown, so they\'re left out.',['Spy','Coy','Negotiator'].map((t,i)=>k(58+i*102,110,t,.2+i*.3,{w:94,h:62,s:15})+X(58+i*102,178,1+i*.3,20)).join('')]],
 'tr.bury':()=>[
  ['One card is left out of the game. Nobody knows which one until the end.',k(160,100,'?',.2,{w:80,h:104,s:44})+X(160,100,1.1,34)+r(['You','Ana','Ben'],225,{c:[B,N,N]})],
  ['If the President is buried, the President\'s Daughter takes over. If the Bomber is buried, the Martyr does.',k(75,90,'President',.2,{w:100,h:60,s:17,b:B,c:W})+ar(130,90,180,90,.7)+p(245,110,'Daughter',B)+k(75,190,'Bomber',1,{w:100,h:60,s:17,b:R,c:W})+ar(130,190,180,190,1.5)+p(245,210,'Martyr',R)],
+ ['The Nurse takes over for a buried Doctor, and the Tinkerer for a buried Engineer.',k(75,90,'Doctor',.2,{w:100,h:60,s:17,b:B,c:W})+ar(130,90,180,90,.7)+p(245,110,'Nurse',B)+k(75,190,'Engineer',1,{w:100,h:60,s:17,b:R,c:W})+ar(130,190,180,190,1.5)+p(245,210,'Tinkerer',R)],
  ['So you can\'t be sure the President is even here. Everyone finds out at the end.',p(80,210,'You',B)+p(240,210,'Ana',N)+s(170,130,'What if he\'s buried?',.4,{s:19})]],
 'su.full':()=>[
  ['Each spirit has two tracks: energy per round, and cards per round. They start covered by presence.',T(60,70,'Energy',.1,{s:18})+[1,1,2,3,4].map((v,i)=>at(125+i*42,65,maybe(.2+i*.15,`<circle r="17" fill="${i?'#40365e':Y}"/><text y="6" text-anchor="middle" font-size="17" font-weight="700" fill="${i?'#fff':K}">${v}</text>`))).join('')+T(60,150,'Cards',.1,{s:18})+[2,2,3,3,4].map((v,i)=>at(125+i*42,145,maybe(.3+i*.15,`<circle r="17" fill="${i?'#40365e':'#8fd0ff'}"/><text y="6" text-anchor="middle" font-size="17" font-weight="700" fill="${i?'#fff':K}">${v}</text>`))).join('')],
@@ -7081,11 +7096,6 @@ return {
  ['Then pick one secret move. Dig gets you an extra clue next round.',k(80,110,'Clue',.3,{w:90,h:60})+k(200,110,'Extra|clue',1.2,{w:100,h:66,b:Y})+T(160,205,'Dig',.4,{s:28})],
  ['Red players can tamper with someone, so one of their clues next round is false.',p(70,190,'Dee',R)+p(240,190,'You',B)+ar(105,180,200,180,.4,R)+fl(240,95,'False clue',1.6,{w:120,h:60,b:R,t:.9,bt:'Clue'})],
  ['Lie low gets you no extra clue, but nobody can tamper with you.',p(160,180,'You',B)+shield(160,165,.6)+ar(40,165,115,165,1.4,R)+X(118,165,1.9,12)+T(160,80,'Lie low',.3,{s:26})]],
-'tr.roles':()=>[
- ['The Doctor is on Blue. If they never reach the President, Blue loses.',p(80,150,'Doctor',B)+p(240,150,'President',B)+mv(at(110,140,g('pop',.3,'<path d="M-9-3h6v-6h6v6h6v6h-6v6h-6v-6h-6z" fill="#fff"/>')),95,0,.8,1)+V(160,215,2)],
- ['The Engineer is on Red. If they never reach the Bomber, Red loses.',p(80,150,'Engineer',R)+p(240,150,'Bomber',R)+ar(115,140,200,140,.6)+V(160,215,1.6)],
- ['You reach someone by showing them your card, or by ending a round in their room if you\'re on separate phones.',box(10,60,145,130,'One phone')+box(165,60,145,130,'Own phones')+p(45,130,'',B)+p(120,130,'',B)+k(82,150,'Card',.6,{w:44,h:32})+p(210,130,'',B)+mv(p(265,130,'',B,1),-15,0,1.6)],
- ['The Gambler is on neither team. Before the reveal, they guess who won. If they\'re right, they win too.',p(160,200,'Gambler',N)+s(160,145,'Red won!',.5,{s:20})+big('Right!',1.8,G,75)]],
 'mb.pow':()=>[
  ['Powers work once each. These three mess with the price.',rows([['Screw',P,'Force someone to raise|the bid by $100'],['Shill|Puppet',P,'Raise $100 secretly and|earn a cut of the sale'],['Markup|Gun',P,'Whoever wins pays|$200 extra']])],
  ['These change who gets the box, and when.',rows([['Freeze Ray',B,'Take over the high bid.|They can\'t bid back yet'],['Gavel',B,'You\'re winning: cut|the clock to 3 seconds'],['Last Call',B,'Add 10 seconds']])],
@@ -7443,11 +7453,11 @@ mmx:()=>{const room=(x,y,n,c)=>box(x,y,94,82,n,c||'rgba(255,255,255,.12)');const
  ['Then everyone meets to share, question and lie. After the last round, vote for the killer.',r(F,210,{c:[B,N,N,R]})+s(45,150,'The killer|wore red...',.4)+s(200,150,'Cam has a|red scarf!',1.6)+O(280,202,34,2.8,R)]]}
 }})();
 /* chapters after the basics: [key, name] */
-const HWX={bomb:[['mods','The modules'],['needy','Needy modules'],['bdm','Bombanana!'],['dm','Bombanana! for two']],coup:[['chars','Characters'],['ref','Reformation'],['inq','Inquisitor']],sh:[['pow','President powers']],av:[['chars','Special characters'],['lady','Lady of the Lake'],['more','Close calls']],maf:[['town','Town roles'],['maf','Mafia roles'],['neu','Neutral roles']],botc:[['types','Character types']],wl:[['coop','One team']],cn:[['coop','2–3 players']],ld:[['wild','Wild 1s'],['spot','Spot on']],imp:[['own','Own phones']],tr:[['moves','Secret moves'],['roles','Extra roles']],mb:[['pow','Powers'],['loan','Loans']],mm:[['mmx','Expanded mansion'],['cx','Complex clues'],['goals','Goals and secrets']],ll:[['cards','Every card']],bl:[['duo','2 players']],pb:[['tests','Tests and hacks']],bc:[['dang','Dangers'],['pow','Crew powers']],vc:[['locks','The locks']],bp:[['jobs','Jobs and tools']]};
+const HWX={bomb:[['mods','The modules'],['needy','Needy modules'],['bdm','Bombanana!'],['dm','Bombanana! for two']],coup:[['chars','Characters'],['ref','Reformation'],['inq','Inquisitor']],sh:[['pow','President powers']],av:[['chars','Special characters'],['lady','Lady of the Lake'],['more','Close calls']],maf:[['town','Town roles'],['maf','Mafia roles'],['neu','Neutral roles']],botc:[['types','Character types']],wl:[['coop','One team']],cn:[['coop','2–3 players']],ld:[['wild','Wild 1s'],['spot','Spot on']],imp:[['own','Own phones']],tr:[['de','Doctor, Engineer and Gambler'],['moves','Secret moves'],['roles','Extra roles']],mb:[['pow','Powers'],['loan','Loans']],mm:[['mmx','Expanded mansion'],['cx','Complex clues'],['goals','Goals and secrets']],ll:[['cards','Every card']],bl:[['duo','2 players']],pb:[['tests','Tests and hacks']],bc:[['dang','Dangers'],['pow','Crew powers']],vc:[['locks','The locks']],bp:[['jobs','Jobs and tools']]};
 for(const k in XPK)HWX[k]=[...(HWX[k]||[]).filter(z=>!XPK[k].some(q=>q[0]===z[0])),...XPK[k].map(z=>[z[0],z[1]])];
 /* which chapters match what's switched on, n = number of players */
 function hwOpts(id,n){const c=S.coup||{},t=S.tr||{},m=S.mmx||{},a=S.av||{},r=S.r||{},has=q=>ROLES.some(x=>x.team===q&&x.id!=='mafia'&&r[x.id]>0),mp=!(S.mpOff||{})[id];
-  return id==='coup'?[c.ref&&'ref',c.inq&&'inq']:id==='tr'?[mp&&xpOn('tr','moves')&&'moves',(t.de||t.gm||xpOn('tr','roles'))&&'roles',mp&&xpOn('tr','bury')&&'bury',xpOn('tr','cards')&&'cards']:id==='mm'?[m.on&&'mmx',m.on&&m.cx&&'cx']:id==='av'?[AV_OPT.some(k=>a[k])&&'chars',a.lady&&'lady']:id==='maf'?[has('town')&&'town',has('mafia')&&'maf',has('neutral')&&'neu']:id==='wl'?[S.wlTeams===1&&'coop']:id==='ld'?[S.wild&&'wild',mp&&S.spot!==false&&'spot']:id==='imp'?[mp&&'own']:id==='cn'?[n<4&&'coop']:id==='bl'?[n===2&&'duo']:(XPK[id]||[]).map(z=>xpOn(id,z[0])&&z[0])}
+  return id==='coup'?[c.ref&&'ref',c.inq&&'inq']:id==='tr'?[mp&&xpOn('tr','moves')&&'moves',(t.de||t.gm||xpOn('tr','roles'))&&'de',xpOn('tr','roles')&&'roles',mp&&xpOn('tr','bury')&&'bury',xpOn('tr','cards')&&'cards']:id==='mm'?[m.on&&'mmx',m.on&&m.cx&&'cx']:id==='av'?[AV_OPT.some(k=>a[k])&&'chars',a.lady&&'lady']:id==='maf'?[has('town')&&'town',has('mafia')&&'maf',has('neutral')&&'neu']:id==='wl'?[S.wlTeams===1&&'coop']:id==='ld'?[S.wild&&'wild',mp&&S.spot!==false&&'spot']:id==='imp'?[mp&&'own']:id==='cn'?[n<4&&'coop']:id==='bl'?[n===2&&'duo']:(XPK[id]||[]).map(z=>xpOn(id,z[0])&&z[0])}
 const hwList=(id,on)=>{const L=[['','Basics'],...(HWX[id]||[])];if(id==='mm'){L[0][1]='Simple';if(on.includes('mmx'))return [L[1],...L.slice(2).filter(x=>x[0]!=='cx'||on.includes('cx')),L[0]]}if(id==='ab'&&on.includes('full')||id==='bc'&&on.includes('camp')||id==='mb'&&on.includes('box')||id==='fb'&&on.includes('eay')||id==='hd'&&on.includes('orig')){const M=['full','camp','box','eay','orig'];L[0][1]=id==='ab'?'Short version':id==='mb'?'Bidiots':'Original';return [L.find(x=>M.includes(x[0])),...L.slice(1).filter(x=>!M.includes(x[0])),L[0]]}return [L[0],...L.slice(1).filter(x=>on.includes(x[0])),...L.slice(1).filter(x=>!on.includes(x[0]))]};
 const hwScenes=(id,k)=>HWL[k===''?id:k==='mmx'?'mmx':id+'.'+k]();
 const hwName=id=>(GAMES.find(g=>g.id===id)||{}).name||'';
@@ -8967,11 +8977,11 @@ const BC_AN={ast:['Asteroids','Shake your phone!','Shake'],wor:['Wormhole','Turn
  window.abFull=()=>on;setInterval(()=>{if((MP.r?MP.g:S.game)!=='ab')return;const o=on;abLook();if(o!==on){gtApply('ab');if(MP.r)mpRender()}},500)}
 /* ===== Two Rooms and a Boom by the book: share cards or colors, phone to phone ===== */
 Object.assign(TRR,{
- s:{team:'blue',name:'Blue Spy',desc:'You\'re on Blue, but when you share your color, it shows Red.'},S:{team:'red',name:'Red Spy',desc:'You\'re on Red, but when you share your color, it shows Blue.'},
- h:{team:'blue',name:'Shy Blue',desc:'You\'re on Blue. You can\'t share or show your card at all.'},H:{team:'red',name:'Shy Red',desc:'You\'re on Red. You can\'t share or show your card at all.'},
- c:{team:'blue',name:'Coy Blue',desc:'You\'re on Blue. You can only share your color, never your card.'},C:{team:'red',name:'Coy Red',desc:'You\'re on Red. You can only share your color, never your card.'},
- n:{team:'blue',name:'Blue Negotiator',desc:'You\'re on Blue. You can only do full card shares.'},N:{team:'red',name:'Red Negotiator',desc:'You\'re on Red. You can only do full card shares.'},
- T:{team:'grey',name:'Traveler',desc:'No team. You win if you\'re sent as a hostage in more than half of the rounds.'},M:{team:'grey',name:'MI6',desc:'No team. You win if you share cards with both the President and the Bomber.'},
+ s:{team:'blue',name:'Blue Spy',desc:'Blue team. When you trade colors, yours shows Red.'},S:{team:'red',name:'Red Spy',desc:'Red team. When you trade colors, yours shows Blue.'},
+ h:{team:'blue',name:'Shy Blue',desc:'Blue team. You can\'t trade cards or colors at all.'},H:{team:'red',name:'Shy Red',desc:'Red team. You can\'t trade cards or colors at all.'},
+ c:{team:'blue',name:'Coy Blue',desc:'Blue team. You can only trade colors, never cards.'},C:{team:'red',name:'Coy Red',desc:'Red team. You can only trade colors, never cards.'},
+ n:{team:'blue',name:'Blue Negotiator',desc:'Blue team. You can only trade cards, never colors.'},N:{team:'red',name:'Red Negotiator',desc:'Red team. You can only trade cards, never colors.'},
+ T:{team:'grey',name:'Traveler',desc:'No team. You win if you\'re sent as a hostage in more than half of the rounds.'},M:{team:'grey',name:'MI6',desc:'No team. You win if you trade cards with both the President and the Bomber.'},
  V:{team:'grey',name:'Survivor',desc:'No team. You win if you\'re not in the Bomber\'s room at the end.'},W:{team:'grey',name:'Victim',desc:'No team. You win if you\'re in the Bomber\'s room at the end.'},X:{team:'grey',name:'Mastermind',desc:'No team. You win if you\'re a leader at the end and have led both rooms.'},
  A:{team:'grey',name:'Ahab',desc:'No team. You win if Moby is with the Bomber at the end, and you aren\'t.'},O:{team:'grey',name:'Moby',desc:'No team. You win if Ahab is with the Bomber at the end, and you aren\'t.'},
  R:{team:'grey',name:'Romeo',desc:'No team. You win if you, Juliet and the Bomber all end in the same room.'},J:{team:'grey',name:'Juliet',desc:'No team. You win if you, Romeo and the Bomber all end in the same room.'},
@@ -9381,7 +9391,7 @@ Object.assign(TRR,{a:{team:'blue',name:'Blue Agent',desc:'Blue team. Once per ro
  l:{team:'blue',name:'Blue Ambassador',desc:'Blue team, and everyone knows it. You can walk between rooms any time. You can\'t vote, lead or be a hostage.'},L:{team:'red',name:'Red Ambassador',desc:'Red team, and everyone knows it. You can walk between rooms any time. You can\'t vote, lead or be a hostage.'},
  p:{team:'blue',name:'President\'s Daughter',desc:'Blue team. If the President is the buried card, you\'re the President.'},j:{team:'red',name:'Martyr',desc:'Red team. If the Bomber is the buried card, you\'re the Bomber.'},
  u:{team:'blue',name:'Nurse',desc:'Blue team. If the Doctor is the buried card, you have to trade cards with the President, or Blue loses.'},i:{team:'red',name:'Tinkerer',desc:'Red team. If the Engineer is the buried card, you have to trade cards with the Bomber, or Red loses.'}});
-TRR.D.desc='Blue team. You have to trade cards with the President, or Blue loses.';TRR.E.desc='Red team. You have to trade cards with the Bomber, or Red loses.';
+TRR.D.desc='Blue team. You have to trade cards with the President at least once, or Blue loses.';TRR.E.desc='Red team. You have to trade cards with the Bomber at least once, or Red loses.';
 const TR_AG=30000,TR_PL=40000,TR_CD=3200,TR_LK=5200,trAmb=(st,k)=>'lL'.includes(st.ro[k]),trIn=(st,R)=>g6Idx(st.seats.length,k=>st.room[k]===R&&!trAmb(st,k)),
  trWho=(st,r)=>{const i=st.ro.indexOf(r);return i>=0?i:st.bu===r?st.ro.indexOf({P:'p',B:'j',D:'u',E:'i'}[r]):-1},trBig=n=>n>10,trHue=n=>n>10;
 /* a full table of characters: nobody is left with a plain card until the pairs run out */
@@ -9431,7 +9441,7 @@ function trDeck(n,bury,full){const N=bury?n+1:n,ro=['P','B'];if(bury)ro.push('p'
  bot(st,k){const m=trIn(st,st.room[k]).filter(j=>j!==k);if(st.ph==='elect')return trAmb(st,k)||!m.length?null:{ld:pick(m)};if(st.ph==='pick')return st.lead.includes(k)&&!st.hp[st.lead.indexOf(k)]?{h:shuffle(m).slice(0,this.cnt(st,st.room[k]))}:null;if(st.ph==='gamble'&&st.ro[k]==='G')return {g:1+rnd(2)};if(st.ph==='swap'&&!st.dn[k])return {dn:1};return null},
  roleCard(st,me){return me>=0&&st.ro?trCardHTML(st.ro[me],st.room[me]):''},
  head(st,n,x){if(st.ph==='end'||st.ph==='roles')return '';const me=MP.proxyOpen&&MP.proxy!=null?MP.proxy:st.seats.findIndex(z=>z[0]===MP.id),R=me>=0?st.room[me]:0;return `<div class="meta"><span>Round ${st.r+1} of ${st.pl.mins.length}</span><span class="trrm r${R}">Room ${R+1}</span></div>`},
- peek(st,me){const R=TRR[st.ro[me]];return `<button class="trpk" data-pk aria-label="Hold to see your card"><span class="a">Hold to see your card</span><span class="b ${R.team}"><b>${R.name}</b><small>${R.desc}</small></span></button>`},
+ peek(st,me){const R=TRR[st.ro[me]];return `<button class="trpk" data-pk aria-label="Hold to see your card"><span class="a">Hold to see your card</span><span class="b ${R.team}"><b>${R.name}</b><small>${trDesc(st.ro[me])}</small></span></button>`},
  tile(st,x,j,at,cls){const R=st.room[j],h=(st.us||[]).filter(z=>z===j).length;return `<button class="trti ${cls||''} ${trAmb(st,j)?'amb':''}" ${at||''}>${st.lead[R]===j?'<svg class="cr" viewBox="0 0 30 20" aria-label="Leader"><path d="M2 18L1 4l8 6 6-9 6 9 8-6-1 14z" fill="#ffd23f" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/></svg>':''}${fxFig(j)}<b>${x.nm(j)}</b>${trAmb(st,j)?`<small>${TRR[st.ro[j]].name}</small>`:''}${h?`<i class="hv">${h}</i>`:''}</button>`},
  body(st,n,x){const {me,isHost,nm}=x,ui=MP.ui;if(me<0)return '';const R=st.room[me],A=trAmb(st,me),mem=trIn(st,R).filter(j=>j!==me),all=g6Idx(n,j=>j!==me&&st.room[j]===R),ro=st.ro[me];if(ui.trstep!==st.step){ui.trstep=st.step;ui.trH=[];ui.trO=null;ui.trE=null}
   const ci=curIn(st),mine=ci&&ci.s===st.step?ci:{},ti=(j,a,c)=>this.tile(st,x,j,a,c);
@@ -9471,6 +9481,17 @@ function trDeck(n,bury,full){const N=bury?n+1:n,ro=['P','B'];if(bury)ro.push('p'
    L.push({c:'out pr',ms:3000,s:[['heart',300],['heart',1000],['slam',1500]],h:`<div class="spot"></div><div class="drf">${fxFig(X)}</div>${drSlam(N(X),1100,'nm')}<p class="drw b" style="--a:1500ms">THE PRESIDENT</p><p class="drw" style="--a:1700ms">Room ${s.room[X]+1}</p>`});
    L.push({c:'out bo',ms:3800,s:[['heart',300],['heart',800],['heart',1250],['slam',2000]],h:`<div class="spot"></div><div class="drf">${fxFig(Y)}</div>${drSlam(N(Y),1100,'nm')}<p class="drw b" style="--a:1500ms">THE BOMBER</p><p class="drw" style="--a:2300ms">Room ${s.room[Y]+1}</p>`});
    const w=s.win,T=1700;L.push({c:w==='red'?'boom':w==='blue'?'safe':'no',ms:6000,s:[['roll',300,20],[w==='red'?'crumble':w==='blue'?'good':'bad',T],[w==='red'?'ko':'slam',T],['fan',T+900]],h:`<svg class="trbb" viewBox="0 0 220 150" aria-hidden="true"><path d="M146 38q14-26 40-18" fill="none" stroke="#c9a26a" stroke-width="7"/><circle cx="104" cy="88" r="58" fill="#1d2127" stroke="#000" stroke-width="5"/></svg>${w==='red'?'<i class="ex"></i><i class="ex b"></i>':''}${drSlam(w==='red'?'BOOM':w==='blue'?'SAFE':'NOTHING',T)}<p class="drw b" style="--a:${T+900}ms">${w==='red'?'RED WINS':w==='blue'?'BLUE WINS':'NOBODY WINS'}</p><p class="drw" style="--a:${T+1200}ms">${esc(s.why)}</p>`});drPlay(L)}}}
+/* ===== Two Rooms: what every character does, for anyone to look up ===== */
+/* with clues and secret moves nobody can trade, so reaching someone means ending a round in their room */
+function trMv(){const st=MP.r&&MP.g==='tr'?hostSt():null;return st&&st.ro?!st.og:xpOn('tr','moves')&&!(S.mpOff||{}).tr}
+function trDesc(r){const mv=trMv();return mv&&r==='D'?'Blue team. You have to end a round in the President\'s room, or Blue loses. Any round counts.':mv&&r==='E'?'Red team. You have to end a round in the Bomber\'s room, or Red loses. Any round counts.':TRR[r].desc}
+const TR_ORD=[['Blue and Red',['P','B','b','r','D','E']],['Blue and Red powers',['ae','fF','t','k']],['How they talk',['yY','zZ','mK']],['Trading limits',['hH','sS','cC','nN']],['Public',['lL']],['If a card is buried',['p','j','u','i']],['Grey, no team',['G','V','W','T','M','X','A','O','R','J','U','I']]];
+function trList(has,note){const nm=q=>q.length>1?TRR[q[0]].name.replace(/^Blue |^Shy Blue$|^Coy Blue$/,m=>m==='Blue '?'':m.slice(0,3)):TRR[q].name,ds=q=>{const d=trDesc(q[0]).replace(/^(Blue team|Red team|No team)(\. |, )/,(m,a,b)=>b===', '?'Team is public, ':'');return (q==='sS'?'When they trade colors, theirs shows the other team.':d.charAt(0).toUpperCase()+d.slice(1))};
+ return `<details class="brld trl" data-dk="trl"><summary>What every character does</summary>${note?`<p class="note">${note}</p>`:''}${TR_ORD.map(([t,L])=>{const Q=L.filter(q=>!has||[...q].some(c=>has.includes(c)));return Q.length?`<p class="kick">${t}</p>${Q.map(q=>`<p><b class="${q.length>1?'both':TRR[q].team}">${nm(q)}</b>${q.length>1?' <small>one on each team</small>':''}<br>${ds(q)}</p>`).join('')}`:''}).join('')}</details>`}
+{const s0=GM.tr.start,b0=GM.tr.body;GM.tr.start=function(st,n){const r=s0.call(this,st,n),c=new Set(st.ro+(st.bu||''));for(let i=0;i<150;i++){const D=st.og&&(xpOn('tr','roles')||xpOn('tr','bury'))?trDeck(n,xpOn('tr','bury')?1:0,xpOn('tr','roles')?1:0):trSetup(n);for(const q of D.ro)c.add(q);if(D.bu)c.add(D.bu)}st.cl=[...c].sort().join('');return r};
+ GM.tr.body=function(st,n,x){const h=b0.call(this,st,n,x);return st.cl&&['elect','run','pick','parley','swap','gamble'].includes(st.ph)?h+trList(st.cl,st.cl.length>9?'These could be in this game. Not all of them are.':''):h}}
+/* lists you opened stay open when the screen updates */
+{const K=new Set();document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.dk)d.open?K.add(d.dataset.dk):d.isConnected&&K.delete(d.dataset.dk)},true);new MutationObserver(()=>{if(K.size)document.querySelectorAll('details[data-dk]:not([open])').forEach(d=>{if(K.has(d.dataset.dk)&&!d._k)d.open=true;d._k=1})}).observe(document.body,{childList:true,subtree:true});const f=()=>{const a=$('trAll');if(a)a.innerHTML=trList().replace('data-dk="trl"','data-dk="trs"')};f();document.addEventListener('change',()=>setTimeout(f,0))}
 /* press and hold to peek */
 {const off=()=>document.querySelectorAll('.trpk.on').forEach(e=>e.classList.remove('on'));document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-pk]');if(b)b.classList.add('on')});['pointerup','pointercancel','blur'].forEach(k=>addEventListener(k,off));document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('[data-pk]'))e.preventDefault()})}
 /* ===== Mafia on everyone's own phone, no narrator. Every player taps two names every night, so nobody can tell who has a power ===== */
