@@ -1316,7 +1316,7 @@ body.stgon{overflow:hidden}body.stgon #mp,body.stgon #mpBody,body.stgon :has(>#m
 <section id="setup">
   <h1>Party Games</h1>
   <p class="sub">Pick a game, set it up, then pass the phone.</p>
-  <p class="verl">Version 100 &middot; updated Dec 31, 10:10 PM</p>
+  <p class="verl">Version 101 &middot; updated Dec 31, 10:55 PM</p>
   <div class="panel joinp" id="joinPanel">
     <span class="h">Join a friend's game</span>
     <div class="joinr"><div class="field"><label for="joinName">Your name</label><input id="joinName" type="text" maxlength="20" autocomplete="off" placeholder="Type your name"></div>
@@ -2919,7 +2919,7 @@ const XPK={
  ab:[['full','Full game','The original game: wrong answers send you to the killing floor, where you can die. Ghosts keep playing, and it ends with a run for the exit. Off is the short version on a sinking ship.']],
  bc:[['camp','Campaign','Four sectors with crew powers, a route to vote on, new dangers and a boss at the end. Off is the original game, which goes until the ship falls apart.']],
  mb:[['box','Mystery Box Auction','Bid on sealed boxes instead of drawings, using hints and a secret price list. Adds loan offices and power items.']],
- tr:[['roles','Full characters','Nearly everyone gets a character with a power, a rule or their own way to win. Doctor and Engineer are always in.'],['bury','Buried card','One card is left out and nobody knows which. If it\'s the President or the Bomber, a backup takes over. Own phones only.'],['moves','Clues and secret moves','Nobody shares cards. Everyone gets private clues each round and picks a secret move, and Red can tamper. Own phones only.']],
+ tr:[['roles','Full characters','Nearly everyone gets a character with a power, a rule or their own way to win. Doctor and Engineer are always in.'],['bury','Buried card','One card is left out and nobody knows which. If it\'s the President or the Bomber, a backup takes over. Own phones only.'],['cards','Cards only','Players can only show each other their whole card, never just their color, no matter how many are playing. Off means colors are allowed with 11 or more.'],['moves','Clues and secret moves','Nobody shares cards. Everyone gets private clues each round and picks a secret move, and Red can tamper. Own phones only.']],
  su:[['full','Full rules','Every spirit has its own growth choices and two presence tracks. Adds major powers, blight that spreads, a blighted island card and 5 more fear cards. A lot harder to learn.']]};
 const xpOn=(id,k)=>!!(S.xp&&S.xp[id]&&S.xp[id][k]),xpAny=id=>(XPK[id]||[]).some(z=>xpOn(id,z[0]));
 function xpPanel(id){const L=XPK[id];$('xpPanel').hidden=!L;if(L)$('xpRows').innerHTML=L.map(([k,t,d])=>`<label class="chk"><input type="checkbox" data-xp="${k}" ${xpOn(id,k)?'checked':''}><span> <b>${t}</b>: ${d}</span></label>`).join('')}
@@ -4770,7 +4770,7 @@ function initBoard(){
   return true}
 
 /* ---------- MULTI-PHONE (Avalon, Secret Hitler, Liar's Dice, Wavelength) ---------- */
-const BUILD='b100';
+const BUILD='b101';
 const MP={r:null,code:'',g:'av',host:false,id:'',name:'',st:null,myIn:{},showRole:false,peers:[],conn:false,err:'',ui:{}};
 try{MP.id=sessionStorage.getItem('pr-mid')||'';if(!MP.id){MP.id='u'+Math.random().toString(36).slice(2,10);sessionStorage.setItem('pr-mid',MP.id)}}catch(e){MP.id='u'+Math.random().toString(36).slice(2,10)}
 MP.botIn={};MP.botT={};MP.px={};MP.proxy=null;MP.proxyOpen=false;MP.auto=false;MP.spoil=false;MP.tt=false;MP.dbg=false;
@@ -6878,6 +6878,9 @@ tr:()=>[
  ['Ambassadors are public. They can walk between rooms whenever they want.',box(8,60,146,150,'Room 1')+box(166,60,146,150,'Room 2')+mv(p(80,150,'Ambass.',B),155,0,.6,1)],
  ['Shy players can\'t trade at all. With more than 10 players, Spies can show the wrong color.',p(80,200,'Shy',B)+X(80,150,.5,22)+p(240,200,'Red Spy',R)+fl(240,115,'BLUE',1,{w:90,h:70,b:B,t:.2})],
  ['Grey players aren\'t on a team. Each has their own way to win, like being with the Bomber, or being sent back and forth.',r(['Survivor','Victim','Traveler'],150,{c:N})+T(53,215,'Avoid him',.5,{s:15})+T(160,215,'Find him',.8,{s:15})+T(267,215,'Keep moving',1.1,{s:15})]],
+'tr.cards':()=>[
+ ['You can only show your whole card. Nobody can show just their color.',k(85,95,'President',.2,{w:110,h:70,s:18,b:B,c:W})+T(85,165,'Whole card',.3,{s:16})+k(235,95,'Blue',.8,{w:110,h:70,s:22,b:B,c:W})+X(235,95,1.4,34)+T(235,165,'Only the color',.9,{s:16})],
+ ['Spies, Coys and Negotiators only matter when colors can be shown, so they\'re left out.',['Spy','Coy','Negotiator'].map((t,i)=>k(58+i*102,110,t,.2+i*.3,{w:94,h:62,s:15})+X(58+i*102,178,1+i*.3,20)).join('')]],
 'tr.bury':()=>[
  ['One card is left out of the game. Nobody knows which one until the end.',k(160,100,'?',.2,{w:80,h:104,s:44})+X(160,100,1.1,34)+r(['You','Ana','Ben'],225,{c:[B,N,N]})],
  ['If the President is buried, the President\'s Daughter takes over. If the Bomber is buried, the Martyr does.',k(75,90,'President',.2,{w:100,h:60,s:17,b:B,c:W})+ar(130,90,180,90,.7)+p(245,110,'Daughter',B)+k(75,190,'Bomber',1,{w:100,h:60,s:17,b:R,c:W})+ar(130,190,180,190,1.5)+p(245,210,'Martyr',R)],
@@ -7444,7 +7447,7 @@ const HWX={bomb:[['mods','The modules'],['needy','Needy modules'],['bdm','Bomban
 for(const k in XPK)HWX[k]=[...(HWX[k]||[]).filter(z=>!XPK[k].some(q=>q[0]===z[0])),...XPK[k].map(z=>[z[0],z[1]])];
 /* which chapters match what's switched on, n = number of players */
 function hwOpts(id,n){const c=S.coup||{},t=S.tr||{},m=S.mmx||{},a=S.av||{},r=S.r||{},has=q=>ROLES.some(x=>x.team===q&&x.id!=='mafia'&&r[x.id]>0),mp=!(S.mpOff||{})[id];
-  return id==='coup'?[c.ref&&'ref',c.inq&&'inq']:id==='tr'?[mp&&xpOn('tr','moves')&&'moves',(t.de||t.gm||xpOn('tr','roles'))&&'roles',mp&&xpOn('tr','bury')&&'bury']:id==='mm'?[m.on&&'mmx',m.on&&m.cx&&'cx']:id==='av'?[AV_OPT.some(k=>a[k])&&'chars',a.lady&&'lady']:id==='maf'?[has('town')&&'town',has('mafia')&&'maf',has('neutral')&&'neu']:id==='wl'?[S.wlTeams===1&&'coop']:id==='ld'?[S.wild&&'wild',mp&&S.spot!==false&&'spot']:id==='imp'?[mp&&'own']:id==='cn'?[n<4&&'coop']:id==='bl'?[n===2&&'duo']:(XPK[id]||[]).map(z=>xpOn(id,z[0])&&z[0])}
+  return id==='coup'?[c.ref&&'ref',c.inq&&'inq']:id==='tr'?[mp&&xpOn('tr','moves')&&'moves',(t.de||t.gm||xpOn('tr','roles'))&&'roles',mp&&xpOn('tr','bury')&&'bury',xpOn('tr','cards')&&'cards']:id==='mm'?[m.on&&'mmx',m.on&&m.cx&&'cx']:id==='av'?[AV_OPT.some(k=>a[k])&&'chars',a.lady&&'lady']:id==='maf'?[has('town')&&'town',has('mafia')&&'maf',has('neutral')&&'neu']:id==='wl'?[S.wlTeams===1&&'coop']:id==='ld'?[S.wild&&'wild',mp&&S.spot!==false&&'spot']:id==='imp'?[mp&&'own']:id==='cn'?[n<4&&'coop']:id==='bl'?[n===2&&'duo']:(XPK[id]||[]).map(z=>xpOn(id,z[0])&&z[0])}
 const hwList=(id,on)=>{const L=[['','Basics'],...(HWX[id]||[])];if(id==='mm'){L[0][1]='Simple';if(on.includes('mmx'))return [L[1],...L.slice(2).filter(x=>x[0]!=='cx'||on.includes('cx')),L[0]]}if(id==='ab'&&on.includes('full')||id==='bc'&&on.includes('camp')||id==='mb'&&on.includes('box')||id==='fb'&&on.includes('eay')||id==='hd'&&on.includes('orig')){const M=['full','camp','box','eay','orig'];L[0][1]=id==='ab'?'Short version':id==='mb'?'Bidiots':'Original';return [L.find(x=>M.includes(x[0])),...L.slice(1).filter(x=>!M.includes(x[0])),L[0]]}return [L[0],...L.slice(1).filter(x=>on.includes(x[0])),...L.slice(1).filter(x=>!on.includes(x[0]))]};
 const hwScenes=(id,k)=>HWL[k===''?id:k==='mmx'?'mmx':id+'.'+k]();
 const hwName=id=>(GAMES.find(g=>g.id===id)||{}).name||'';
@@ -8975,7 +8978,7 @@ Object.assign(TRR,{
  U:{team:'grey',name:'Butler',desc:'No team. You win if you, the Maid and the President all end in the same room.'},I:{team:'grey',name:'Maid',desc:'No team. You win if you, the Butler and the President all end in the same room.'}});
 const TR_AB=['sS','hH','cC','nN'],TR_G1=['T','M','V','W','X'],TR_G2=['AO','RJ','UI'];
 /* swap plain team members for characters, always in fair pairs */
-function trExtra(ro,n){const o=[...ro],A=shuffle([...TR_AB]);let q=Math.max(1,Math.floor((n-4)/4));for(const [a,b] of A){if(q--<1)break;const i=o.indexOf('b'),j=o.indexOf('r');if(i<0||j<0)break;o[i]=a;o[j]=b}
+function trExtra(ro,n){const o=[...ro],A=shuffle(xpOn('tr','cards')?['hH']:[...TR_AB]);let q=Math.max(1,Math.floor((n-4)/4));for(const [a,b] of A){if(q--<1)break;const i=o.indexOf('b'),j=o.indexOf('r');if(i<0||j<0)break;o[i]=a;o[j]=b}
   const d=o.filter(r=>TRR[r].team==='blue').length-o.filter(r=>TRR[r].team==='red').length;if(d&&!o.includes('G')){const i=o.indexOf(d>0?'b':'r');if(i>=0)o[i]=pick(TR_G1)}
   if(n>9){const i=o.indexOf('b'),j=o.indexOf('r');if(i>=0&&j>=0){const g=pick(TR_G2);o[i]=g[0];o[j]=g[1]}}return o}
 const trCol=r=>r==='s'?'red':r==='S'?'blue':TRR[r].team,trCan=(r,k)=>!('hH'.includes(r)||k==='f'&&'cC'.includes(r)||k==='c'&&'nN'.includes(r));
@@ -9383,11 +9386,11 @@ const TR_AG=30000,TR_PL=40000,TR_CD=3200,TR_LK=5200,trAmb=(st,k)=>'lL'.includes(
  trWho=(st,r)=>{const i=st.ro.indexOf(r);return i>=0?i:st.bu===r?st.ro.indexOf({P:'p',B:'j',D:'u',E:'i'}[r]):-1},trBig=n=>n>10,trHue=n=>n>10;
 /* a full table of characters: nobody is left with a plain card until the pairs run out */
 function trDeck(n,bury,full){const N=bury?n+1:n,ro=['P','B'];if(bury)ro.push('p','j');if(full&&(!bury||N>=10)){ro.push('D','E');if(bury)ro.push('u','i')}
- if(full){if((N-ro.length)%2)ro.push(pick(['G','T','V','W','X','M']));const A=shuffle(['ae','fF','tk',...(n>7?['lL']:[])]),C=shuffle([...A.splice(1),'yY','zZ','mK','hH',...(trHue(n)?['sS','cC','nN']:[]),...(n>13?[pick(TR_G2)]:[])]);for(const q of [A[0],...C]){if(ro.length+2>N)break;ro.push(...q)}}
+ if(full){if((N-ro.length)%2)ro.push(pick(['G','T','V','W','X','M']));const A=shuffle(['ae','fF','tk',...(n>7?['lL']:[])]),C=shuffle([...A.splice(1),'yY','zZ','mK','hH',...(trHue(n)&&!xpOn('tr','cards')?['sS','cC','nN']:[]),...(n>13?[pick(TR_G2)]:[])]);for(const q of [A[0],...C]){if(ro.length+2>N)break;ro.push(...q)}}
  while(ro.length+1<N)ro.push('b','r');if(ro.length<N)ro.push(Math.random()<.5?'b':'r');const D=shuffle(ro);let bu=null;if(bury){const c=g6Idx(N,i=>!'lL'.includes(D[i])),i=pick(c);bu=D[i];D.splice(i,1)}
  let q=0;const s=rnd(2);return {ro:D,bu,room:D.map(r=>'lL'.includes(r)?(r==='l'?0:1):(q+++s)%2)}}
 {const Q={...GM.tr},on=st=>!!(st&&st.og);const V={
- start(st,n){const r=Q.start.call(this,st,n);if(!st.og)return r;const F=xpOn('tr','roles')?1:0,U=xpOn('tr','bury')?1:0;if(F||U){const D=trDeck(n,U,F);st.ro=D.ro.join('');st.room=D.room;st.bu=D.bu}const pl=F&&trBig(n)?{mins:[5,4,3,2,1],hos:n<=21?[2,2,2,1,1]:[3,3,2,2,1]}:trPlan(n);Object.assign(st,{pl,td:[],ti:0,nz:Array(n).fill(0),pw:Array(n).fill(-1),dn:Array(n).fill(0),us:[],ck:[],hd:/[Du]/.test(st.ro)||st.bu==='D'?1:0,he:/[Ei]/.test(st.ro)||st.bu==='E'?1:0});delete st.of;return r},
+ start(st,n){const r=Q.start.call(this,st,n);if(!st.og)return r;const F=xpOn('tr','roles')?1:0,U=xpOn('tr','bury')?1:0;if(F||U){const D=trDeck(n,U,F);st.ro=D.ro.join('');st.room=D.room;st.bu=D.bu}const pl=F&&trBig(n)?{mins:[5,4,3,2,1],hos:n<=21?[2,2,2,1,1]:[3,3,2,2,1]}:trPlan(n);Object.assign(st,{nc:xpOn('tr','cards')?1:0,pl,td:[],ti:0,nz:Array(n).fill(0),pw:Array(n).fill(-1),dn:Array(n).fill(0),us:[],ck:[],hd:/[Du]/.test(st.ro)||st.bu==='D'?1:0,he:/[Ei]/.test(st.ro)||st.bu==='E'?1:0});delete st.of;return r},
  busy:(st,k)=>st.td.some(t=>(t[1]===k||t[2]===k)&&t[4]!=='q'),
  go(st,a,b,k,f){st.td=st.td.filter(t=>t[4]!=='q'||![a,b].includes(t[1])&&![a,b].includes(t[2]));st.td.push([++st.ti,a,b,k,'c',Date.now(),f||0])},
  cnt:(st,R)=>Math.min(st.pl.hos[st.r],Math.max(0,trIn(st,R).length-1)),
@@ -9396,7 +9399,7 @@ function trDeck(n,bury,full){const N=bury?n+1:n,ro=['P','B'];if(bury)ro.push('p'
    if(v.every(z=>z!=null)){[0,1].forEach(R=>{const m=trIn(st,R),q=j=>m.filter(k=>v[k]===j).length,b=Math.max(0,...m.map(q));st.lead[R]=m.length?pick(m.filter(j=>q(j)===b)):-1});this.led(st);st.end=now+st.pl.mins[0]*60000;return next('run')}if(ch)c.changed();return}
   if(st.ph==='run'){
    for(let k=0;k<n;k++){const x=inOf(k);if(!x)continue;const o=x.of;
-    if(Array.isArray(o)&&o[2]>st.nz[k]&&st.ro[o[0]]&&o[0]!==k&&st.room[o[0]]===st.room[k]){st.nz[k]=o[2];ch=true;const t=o[1]==='c'&&trHue(n)?'c':'f';if(o[3]===1&&'ae'.includes(st.ro[k])&&st.pw[k]!==st.r&&!this.busy(st,o[0])&&!this.busy(st,k)){st.pw[k]=st.r;this.go(st,k,o[0],'f',1)}
+    if(Array.isArray(o)&&o[2]>st.nz[k]&&st.ro[o[0]]&&o[0]!==k&&st.room[o[0]]===st.room[k]){st.nz[k]=o[2];ch=true;const t=o[1]==='c'&&trHue(n)&&!st.nc?'c':'f';if(o[3]===1&&'ae'.includes(st.ro[k])&&st.pw[k]!==st.r&&!this.busy(st,o[0])&&!this.busy(st,k)){st.pw[k]=st.r;this.go(st,k,o[0],'f',1)}
      else if(o[3]===2&&'fF'.includes(st.ro[k])&&st.pw[k]!==st.r&&st.ro[o[4]]&&o[4]!==o[0]&&o[4]!==k&&st.room[o[4]]===st.room[k]&&!this.busy(st,o[0])&&!this.busy(st,o[4])){st.pw[k]=st.r;this.go(st,o[0],o[4],'f',2)}
      else if(!o[3]&&!this.busy(st,k)&&trCan(st.ro[k],t)){const w=st.td.find(z=>z[4]==='q'&&z[1]===o[0]&&z[2]===k&&z[3]===t);if(w)this.go(st,o[0],k,t);else if(!(st.ck||[]).some(z=>z[0]===k&&z[1]===o[0])){st.ck=[...(st.ck||[]),[k,o[0],now]];st.td=st.td.filter(z=>!(z[4]==='q'&&z[1]===k));st.td.push([++st.ti,k,o[0],t,'q',now,0])}}}
     if(Array.isArray(x.an)){const z=st.td.find(z=>z[0]===x.an[0]);if(z&&z[4]==='q'&&z[2]===k){ch=true;if(x.an[1]&&trCan(st.ro[k],z[3])&&!this.busy(st,z[1]))this.go(st,z[1],k,z[3]);else if(!x.an[1])st.td=st.td.filter(q=>q!==z)}else if(z&&z[4]==='c'&&!z[6]&&!x.an[1]&&(z[1]===k||z[2]===k)&&x.an[2]){st.td=st.td.filter(q=>q!==z);ch=true}}
@@ -9433,7 +9436,7 @@ function trDeck(n,bury,full){const N=bury?n+1:n,ro=['P','B'];if(bury)ro.push('p'
  body(st,n,x){const {me,isHost,nm}=x,ui=MP.ui;if(me<0)return '';const R=st.room[me],A=trAmb(st,me),mem=trIn(st,R).filter(j=>j!==me),all=g6Idx(n,j=>j!==me&&st.room[j]===R),ro=st.ro[me];if(ui.trstep!==st.step){ui.trstep=st.step;ui.trH=[];ui.trO=null;ui.trE=null}
   const ci=curIn(st),mine=ci&&ci.s===st.step?ci:{},ti=(j,a,c)=>this.tile(st,x,j,a,c);
   if(st.ph==='elect'){if(A)return `<div class="first">Pick a room to start in</div><p>You're the ${TRR[ro].name}, and everyone can see it.</p>${this.peek(st,me)}`;return `<div class="first">Go to Room ${R+1}</div>${this.peek(st,me)}<div class="kick">Vote for a leader</div><p class="note">You can vote for yourself. Most votes wins.</p><div class="trgr">${[me,...mem].map(j=>ti(j,`data-m="trL" data-v="${j}"`,mine.ld===j?'on':'')).join('')}</div>${mine.ld!=null?`<p class="note">Waiting for everyone to vote.</p>`:''}`}
-  if(st.ph==='run'){const my=st.td.filter(z=>z[1]===me||z[2]===me),act=my.find(z=>z[4]!=='q'),ask=!act&&my.find(z=>z[4]==='q'&&z[2]===me),out=my.find(z=>z[4]==='q'&&z[1]===me),big=trHue(n),pw=st.pw[me]!==st.r,W={c:'colors',f:'cards'};let ov='';
+  if(st.ph==='run'){const my=st.td.filter(z=>z[1]===me||z[2]===me),act=my.find(z=>z[4]!=='q'),ask=!act&&my.find(z=>z[4]==='q'&&z[2]===me),out=my.find(z=>z[4]==='q'&&z[1]===me),big=trHue(n)&&!st.nc,pw=st.pw[me]!==st.r,W={c:'colors',f:'cards'};let ov='';
    if(act){const j=act[1]===me?act[2]:act[1],r=st.ro[j];if(act[4]==='c')ov=`<div class="trov cd" data-ak="cd${act[0]}"><p>${act[6]===1&&act[2]===me?`${nm(j)} is an Agent. You have to trade cards`:act[6]===2?`An Enforcer is making you trade cards with ${nm(j)}`:`Trading ${W[act[3]]} with ${nm(j)}`}</p>${fxFig(j)}<b class="n" data-till="${act[5]+TR_CD}">3</b>${act[6]?'':`<button class="ghost" data-m="trB" data-v="${act[0]}">Back out</button>`}</div>`;
     else ov=act[3]==='c'?`<div class="trov fl ${trCol(r)}" data-ak="fl${act[0]}"><p>${nm(j)} is</p><b class="wd">${trCol(r).toUpperCase()}</b><i class="br"></i></div>`:`<div class="trov fl ${TRR[r].team}" data-ak="fl${act[0]}"><p>${nm(j)} is the</p><b class="wd">${TRR[r].name}</b><small>${TRR[r].desc}</small><i class="br"></i></div>`}
    else if(ask)ov=`<div class="trask" role="status" data-ak="as${ask[0]}">${fxFig(ask[1])}<p><b>${nm(ask[1])}</b> wants to trade ${W[ask[3]]}</p>${trCan(ro,ask[3])?`<button class="big" data-m="trY" data-v="${ask[0]}">Trade</button>`:`<small>Your character can't trade ${W[ask[3]]}.</small>`}<button class="ghost" data-m="trN" data-v="${ask[0]}">No</button></div>`;
