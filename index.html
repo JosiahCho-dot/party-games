@@ -1308,6 +1308,8 @@ body.stgon{overflow:hidden}body.stgon #mp,body.stgon #mpBody,body.stgon :has(>#m
 .cvl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px;margin:6px 0 12px}.cvl>div{display:grid;justify-items:center;align-content:start;gap:3px;text-align:center}.cvl svg{width:40px;height:56px;border-radius:5px}.cvl svg[viewBox='0 0 60 60']{width:46px;height:46px}.cvl small{font-size:13px;line-height:1.1}
 .cvt2{display:inline-block;padding:2px 7px;border-radius:8px;color:#fff;font-size:13px;font-weight:700;vertical-align:1px}
 .trl p{margin:8px 0;line-height:1.35}.trl p.kick{margin-top:16px}.trl b.blue,.trl b.red,.trl b.grey,.trl b.both{display:inline-block;padding:2px 9px;border-radius:8px;color:#fff;background:#666}.trl b.blue{background:#2f6fd6}.trl b.red{background:#c5302a}.trl b.both{background:linear-gradient(100deg,#2f6fd6 50%,#c5302a 50%)}.trl small{opacity:.8}
+.hmg>div{color:#fff;background:rgba(255,255,255,.14);border:2.5px solid transparent;border-radius:14px;padding:9px 14px;display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:0 10px;animation:siUp .4s var(--a) backwards}.hmg>div.top{background:#fff;color:#173314}.hmg>div.cow{background:#a83a6c}
+.hmc{display:grid;gap:8px;margin:6px 0 14px}.hmc>div{display:flex;gap:8px;align-items:stretch}.hmc button{margin:0;width:auto}.hmc button:first-child{flex:1;min-width:0;display:grid;gap:2px;text-align:left;padding:10px 14px}.hmc b{font-size:19px;overflow-wrap:anywhere}.hmc small{font-size:14px;opacity:.85}.hmc .on{outline:4px solid #ffd23f;outline-offset:-1px}.hmc .sp{flex:0 0 auto;padding:0 14px;font-size:15px}
 </style>
 </head>
 <body>
@@ -1317,7 +1319,7 @@ body.stgon{overflow:hidden}body.stgon #mp,body.stgon #mpBody,body.stgon :has(>#m
 <section id="setup">
   <h1>Party Games</h1>
   <p class="sub">Pick a game, set it up, then pass the phone.</p>
-  <p class="verl">Version 102 &middot; updated Jan 1, 12:20 AM</p>
+  <p class="verl">Version 103 &middot; updated Jan 1, 12:45 AM</p>
   <div class="panel joinp" id="joinPanel">
     <span class="h">Join a friend's game</span>
     <div class="joinr"><div class="field"><label for="joinName">Your name</label><input id="joinName" type="text" maxlength="20" autocomplete="off" placeholder="Type your name"></div>
@@ -3352,7 +3354,7 @@ function render(){
   if(id==='fb'){split='<span class="pill">7 questions</span><span class="pill">2 to 8 players</span>';note='Multi-phone only. Everyone makes up an answer to a strange but true fact. Find the real one, and score when people fall for yours.';}
   if(id==='dr'){split='<span class="pill">3 to 8 players</span><span class="pill">'+(S.p<=4?'2 drawings':'1 drawing')+' each</span>';note='Multi-phone only. Everyone draws a ridiculous title. For each drawing, the others make up fake titles and try to find the real one.';}
   if(id==='jo'){split='<span class="pill">3 to 8 players</span><span class="pill">Co-op</span><span class="pill">'+(S.p<=4?S.p*2:S.p)+' words</span>';note='Multi-phone only. One player guesses a word from one-word clues. Matching clues cancel out, so don\'t be too obvious.';}
-  if(id==='hm'){split='<span class="pill">3 to 10 players</span><span class="pill">First to 6</span>';note='Multi-phone only. Write what you think everyone else will write. The biggest group scores, and the odd one out gets the pink cow.';}
+  if(id==='hm'){split='<span class="pill">3 to 20 players</span><span class="pill">First to 6</span>';note='Multi-phone only. Write what you think everyone else will write. The biggest group scores, and the odd one out gets the pink cow.';}
   if(id==='sk'){split='<span class="pill">3 to 6 players</span><span class="pill">2 bets to win</span>';note='Multi-phone only. Three flowers and one skull each. Put cards face down, bet how many flowers you can flip, and don\'t hit a skull.';}
   if(id==='dm'){split='<span class="pill">2 to 8 players</span><span class="pill">4 caves</span>';note='Multi-phone only. Go deeper into the cave for more gems, or leave with what you have. Two of the same danger and everyone inside loses it all.';}
   if(id==='md'){split='<span class="pill">2 to 4 players</span><span class="pill">Co-op</span><span class="pill">'+({2:8,3:7}[S.p]||6)+' levels</span>';note='Multi-phone only. Play everyone\'s cards from lowest to highest without talking. All you have is timing.';}
@@ -4771,7 +4773,7 @@ function initBoard(){
   return true}
 
 /* ---------- MULTI-PHONE (Avalon, Secret Hitler, Liar's Dice, Wavelength) ---------- */
-const BUILD='b102';
+const BUILD='b103';
 const MP={r:null,code:'',g:'av',host:false,id:'',name:'',st:null,myIn:{},showRole:false,peers:[],conn:false,err:'',ui:{}};
 try{MP.id=sessionStorage.getItem('pr-mid')||'';if(!MP.id){MP.id='u'+Math.random().toString(36).slice(2,10);sessionStorage.setItem('pr-mid',MP.id)}}catch(e){MP.id='u'+Math.random().toString(36).slice(2,10)}
 MP.botIn={};MP.botT={};MP.px={};MP.proxy=null;MP.proxyOpen=false;MP.auto=false;MP.spoil=false;MP.tt=false;MP.dbg=false;
@@ -7278,6 +7280,7 @@ hm:()=>{const cw=(x,y,d)=>at(x,y,g('pop',d,HM_COW.replace('<svg ','<svg x="-40" 
  ['Everyone answers the same question in secret.',k(160,85,'Name a|pizza topping',.2,{w:220,h:84,s:23})+r(['You','Ana','Ben','Cam'],215,{c:[B,N,N,N]})],
  ['Don\'t write your favorite. Write what you think most people will write.',p(160,215,'You',B)+s(100,140,'I love olives',.3)+X(100,120,1.2,18)+s(230,140,'Pepperoni',1.8)],
  ['The biggest group gets a point each. A tie for biggest gets nothing.',k(160,55,'PEPPERONI',.2,{w:200,h:48,s:21,b:G})+['You','Ana','Ben'].map((n,i)=>p(80+i*80,130,n,i?N:B,.6+i*.2)).join('')+T(160,225,'+1 each',1.6,{s:26,c:Y})],
+ ['Did people write the same thing in different words? Join those answers together before they\'re scored.',k(85,90,'Pepperoni',.2,{w:130,h:52,s:19})+k(235,90,'Pepperoni pizza',.5,{w:150,h:52,s:17})+ar(85,130,140,165,1)+ar(235,130,180,165,1)+k(160,195,'Same answer',1.5,{w:170,h:52,s:20,b:G})],
  ['If you\'re the only one with an odd answer, you get the pink cow.',k(100,90,'OLIVES',.2,{w:140,h:50,s:21})+p(100,170,'Cam',N,.6)+cw(230,130,1.3)],
  ['You can\'t win while you have the cow. It leaves when someone else is the odd one out.',cw(80,100,.2)+ar(130,100,195,100,1)+p(240,95,'Ana',N)+T(160,210,'First to 6 without it wins',1.7,{s:18})]]},
 md:()=>{const c=(n,x,y,d,o)=>k(x,y,n,d,{w:54,h:70,s:25,...(o||{})});return [
@@ -7742,22 +7745,34 @@ GM.hm={name:'Herd Mentality',min:3,max:20,auto:[],lobbyNote:'Don\'t write your f
  calc(st){st.gr.sort((a,b)=>b.k.length-a.k.length);const m=st.gr.length?st.gr[0].k.length:0,t=st.gr.filter(g=>g.k.length===m);st.top=m>1&&t.length===1?1:0;st.score=st.ps.map((v,k)=>v+(st.top&&st.gr[0].k.includes(k)?1:0));const s=st.gr.filter(g=>g.k.length===1);st.nc=s.length===1&&st.gr.length>1?s[0].k[0]:-1;st.cow=st.nc>=0?st.nc:st.pc},
  tick(c){const {st,inOf,next,n}=c;let ch=false;
   if(st.ph==='act'){for(let k=0;k<n;k++){const x=inOf(k);if(st.an[k]==null&&x&&typeof x.t==='string'){const t=siClean(x.t,28);if(t||x.z){st.an[k]=t;ch=true}}}
-   if(st.an.every(z=>z!=null)){st.an.forEach((t,k)=>{if(!t)return;const g=st.gr.find(g=>g6Same(g.t,t));if(g)g.k.push(k);else st.gr.push({t,k:[k]})});st.an=st.an.map(()=>'');this.calc(st);st.ri=0;st.dur=5200+st.gr.length*500;st.end=Date.now()+st.dur;return next('rev')}}
-  else if(st.ph==='rev'){if(!st.ri)for(let k=0;k<n;k++){const x=inOf(k),m=x&&x.m;if(Array.isArray(m)&&m[0]!==m[1]&&st.gr[m[0]]&&st.gr[m[1]]){const [a,b]=[Math.min(...m),Math.max(...m)];st.gr[a].k.push(...st.gr[b].k);st.gr.splice(b,1);st.mg=1;this.calc(st);st.dur=5000;st.end=Date.now()+st.dur;return next('rev')}}
-   if(stgTick(c)||Date.now()>=st.end)return this.cont(st,n,next)}if(ch)c.changed()},
- cont(st,n,next){if(st.ph!=='rev')return;if(!st.ri){st.ri=1;st.dur=4200;st.end=Date.now()+st.dur;return next('rev')}
+   if(st.an.every(z=>z!=null)){st.gr=this.sort(this.bunch(st.an.map((t,k)=>[k,t]).filter(z=>z[1])));st.an=st.an.map(()=>'');return st.gr.length>1?this.check(st,n,next):this.score(st,next)}}
+  else if(st.ph==='chk'){for(let k=0;k<n;k++){const x=inOf(k);if(!x)continue;const m=x.m;
+    if(Array.isArray(m)&&m[0]!==m[1]&&st.gr[m[0]]&&st.gr[m[1]]){const [a,b]=m.map(i=>st.gr[i]);a.k.push(...b.k);a.i.push(...b.i);st.gr=st.gr.filter(g=>g!==b);return this.check(st,n,next)}
+    if(Number.isInteger(x.u)&&st.gr[x.u]){const g=st.gr[x.u],L=this.bunch(g.i);if(L.length>1){st.gr=[...st.gr.filter(z=>z!==g),...L];return this.check(st,n,next)}}
+    if(x.r&&!st.rk[k]){st.rk[k]=1;ch=true}}
+   if(st.rk.every(Boolean))return this.score(st,next)}
+  else if(st.ph==='rev'&&(stgTick(c)||Date.now()>=st.end))return this.cont(st,n,next);if(ch)c.changed()},
+ /* put answers that are spelled the same together; people join the rest by hand */
+ bunch(L){const G=[];L.forEach(([k,t])=>{const g=G.find(g=>g6Same(g.t,t));if(g){g.k.push(k);g.i.push([k,t])}else G.push({t,k:[k],i:[[k,t]]})});return G},
+ sort:G=>G.sort((a,b)=>b.k.length-a.k.length||a.t.toLowerCase().localeCompare(b.t.toLowerCase())),
+ words:g=>[...new Map(g.i.map(([,t])=>[t.toLowerCase(),t])).values()].map(fbUp),
+ check(st,n,next){this.sort(st.gr);st.rk=Array(n).fill(0);return next('chk')},
+ score(st,next){this.calc(st);st.ri=0;st.dur=5200+st.gr.length*500;st.end=Date.now()+st.dur;return next('rev')},
+ cont(st,n,next){if(st.ph==='chk')return this.score(st,next);if(st.ph!=='rev')return;if(!st.ri){st.ri=1;st.dur=4200;st.end=Date.now()+st.dur;return next('rev')}
   const E=st.score.map((v,k)=>k===st.cow?-1:v),m=Math.max(...E);if(m>=HM_T||st.rn>=HM_R){st.win=g6Best(E);return next('end')}this.turn(st);next('act')},
- bot(st,k){return st.ph==='act'&&st.an[k]==null?(st.seats[k][0].startsWith('bot')?{t:pick(['Pizza','Dog','Pizza','Water','Car'])}:{t:'',z:1}):null},
+ bot(st,k){if(st.ph==='chk')return st.rk[k]?null:{r:1};return st.ph==='act'&&st.an[k]==null?(st.seats[k][0].startsWith('bot')?{t:pick(['Pizza','Dog','Pizza','Water','Car'])}:{t:'',z:1}):null},
  spoil(){return ''},roleCard(){return ''},
  head(st,n,x){return st.ph==='end'?'':`<div class="meta"><span>First to ${HM_T}</span>${st.pc>=0?`<span>Pink cow: <b>${x.nm(st.pc)}</b></span>`:''}</div><div class="split">${st.seats.map((_,j)=>`${pTok(x.nm(j),j,st.ps[j],st.ps)}`).join('')}</div>`},
  body(st,n,x){const {me,nm}=x,ui=MP.ui;if(me<0)return '';
   if(st.ph==='end')return g6Rank(st,x,st.score)+(st.cow>=0?`<p class="note">${nm(st.cow)} ended with the pink cow</p>`:'')+g6Again(x);
   const Q=`<p class="fbq">${esc(HM_Q[st.q])}</p>`;
   if(st.ph==='act'){const w=g6Idx(n,k=>st.an[k]==null);if(st.an[me]!=null)return `${Q}<div class="fbmine">${esc(fbUp(st.an[me]))}</div>${g6Wait(x,w)}`;return `${Q}<div class="kick">Match the group</div><input id="hmI" data-kp="hm${st.step}" data-go="hmT" type="text" maxlength="28" autocomplete="off" enterkeyhint="send" placeholder="What will everyone say?" aria-label="Your answer"><button class="big" data-m="hmT">Send</button>`}
+  if(st.ph==='chk'){const S=ui.hmK===st.step?ui.hmS:null,w=g6Idx(n,k=>!st.rk[k]),rd=st.rk[me];
+   return `${Q}<div class="kick">Do any of these match?</div><p class="note">${S==null?'Tap two answers that mean the same thing to join them.':'Now tap the one that matches it.'}</p><div class="hmc">${st.gr.map((g,i)=>{const W=this.words(g);return `<div><button data-m="hmG" data-v="${i}" class="${S===i?'on':''}" aria-pressed="${S===i}"><b>${esc(W.join(', '))}</b><small>${g.k.map(nm).join(', ')}</small></button>${this.bunch(g.i).length>1?`<button class="sp" data-m="hmU" data-v="${i}">Split</button>`:''}</div>`}).join('')}</div>${rd?g6Wait(x,w):'<button class="big" data-m="hmR">Looks right</button>'}${x.isHost?'<button class="lnk" data-m="cont">Score it now</button>':''}`}
   if(st.ri)return stgAll(st,x,'Herd Mentality',`First to ${HM_T}`,g6Sc(nm,st.ps,st.score,j=>j===st.cow?HM_COW:''),'Next','#3f8f3a','#12300f','s-hm');
-  const S=ui.hmK===st.step?ui.hmS:null,L=st.gr.length,d=i=>st.mg?0:300+(L-1-i)*Math.min(450,4000/L);
-  return stgAll(st,x,'Herd Mentality',`First to ${HM_T}`,`<p class="fbq st">${esc(HM_Q[st.q])}</p><div class="hmg ${L>7?'big20':''}">${st.gr.map((g,i)=>`<button data-m="hmG" data-v="${i}" class="${st.top&&!i?'top':''} ${S===i?'on':''} ${st.nc>=0&&g.k[0]===st.nc&&g.k.length===1?'cow':''}" style="--a:${d(i)}ms"><b>${esc(fbUp(g.t))}</b><small>${g.k.map(nm).join(', ')}</small>${st.top&&!i?'<em>+1</em>':st.nc>=0&&g.k.length===1&&g.k[0]===st.nc?HM_COW:''}</button>`).join('')||'<p class="llw">No answers</p>'}</div>${st.nc>=0?`<p class="llw" style="--a:${st.mg?0:600+L*450}ms">${nm(st.nc)} takes the pink cow</p>`:!st.top?`<p class="llw" style="--a:${st.mg?0:600+L*450}ms">Tie, no points</p>`:''}${L>1?`<p class="hmhint">${S==null?'Same thing, different words? Tap both to join them.':'Now tap the matching answer.'}</p>`:''}`,'Next','#3f8f3a','#12300f','s-hm')},
- click(a,v,st){const ui=MP.ui;if(a==='stgS')return {sk:1};if(a==='hmT'){const t=siClean(($('hmI')||{}).value,28);return t?{t}:null}if(a==='hmG'){if(ui.hmK!==st.step||ui.hmS==null){ui.hmK=st.step;ui.hmS=v;return 'render'}const s=ui.hmS;ui.hmS=null;return s===v?'render':{m:[s,v]}}return null}};
+  const L=st.gr.length,d=i=>300+(L-1-i)*Math.min(450,4000/L);
+  return stgAll(st,x,'Herd Mentality',`First to ${HM_T}`,`<p class="fbq st">${esc(HM_Q[st.q])}</p><div class="hmg ${L>7?'big20':''}">${st.gr.map((g,i)=>`<div class="${st.top&&!i?'top':''} ${st.nc>=0&&g.k[0]===st.nc&&g.k.length===1?'cow':''}" style="--a:${d(i)}ms"><b>${esc(this.words(g).join(', '))}</b><small>${g.k.map(nm).join(', ')}</small>${st.top&&!i?'<em>+1</em>':st.nc>=0&&g.k.length===1&&g.k[0]===st.nc?HM_COW:''}</div>`).join('')||'<p class="llw">No answers</p>'}</div>${st.nc>=0?`<p class="llw" style="--a:${600+L*450}ms">${nm(st.nc)} takes the pink cow</p>`:!st.top?`<p class="llw" style="--a:${600+L*450}ms">Tie, no points</p>`:''}`,'Next','#3f8f3a','#12300f','s-hm')},
+ click(a,v,st){const ui=MP.ui;if(a==='stgS')return {sk:1};if(a==='hmT'){const t=siClean(($('hmI')||{}).value,28);return t?{t}:null}if(a==='hmG'){if(ui.hmK!==st.step||ui.hmS==null){ui.hmK=st.step;ui.hmS=v;return 'render'}const s=ui.hmS;ui.hmS=null;return s===v?'render':{m:[s,v]}}if(a==='hmU')return {u:v};if(a==='hmR')return {r:1};return null}};
 
 /* ===== The Mind ===== */
 const MD_L={2:8,3:7,4:6},MD_B={2:'s',3:'l',5:'s',6:'l'};
@@ -9226,7 +9241,7 @@ document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('[
 /* ---- short full-screen moments ---- */
 function fxOver(cls,html,ms){const e=document.createElement('div');e.className='fxo '+cls;e.setAttribute('aria-hidden','true');e.innerHTML=html;document.body.appendChild(e);setTimeout(()=>e.remove(),ms);return e}
 const fxCol=j=>`hsl(${(j*47+12)%360} 68% 52%)`,fxFig=(j,x)=>`<svg viewBox="0 0 60 84" class="fxg" aria-hidden="true"><g><path d="M12 82V56q0-16 18-16t18 16v26H38V66H22v16z" fill="${fxCol(j)}" stroke="#14141c" stroke-width="3" stroke-linejoin="round"/><circle cx="30" cy="22" r="17" fill="${fxCol(j)}" stroke="#14141c" stroke-width="3"/><g class="ey"><circle cx="24" cy="21" r="3.200" fill="#14141c"/><circle cx="36" cy="21" r="3.200" fill="#14141c"/></g><g class="xx" stroke="#14141c" stroke-width="3" stroke-linecap="round"><path d="M20 17l7 7M27 17l-7 7M33 17l7 7M40 17l-7 7"/></g><path class="mo" d="M25 31q5 3 10 0" fill="none" stroke="#14141c" stroke-width="2.500" stroke-linecap="round"/></g>${x||''}</svg>`;
-const FXT={tr:st=>st.og&&st.ph==='run'?['r'+st.r,`ROUND ${st.r+1}`,`${st.pl.mins[st.r]} minute${st.pl.mins[st.r]>1?'s':''}`]:null,zd:st=>st.rd>=2?['f','LAST LASH','3 votes each']:[st.rd,`ROUND ${st.rd+1}`,st.rd?'Double points':''],cu:st=>[st.rd,['ROUND 1','ROUND 2','ROUND 3'][st.rd],['Interview','Office life. Double points','Personal statement. Triple points'][st.rd]],tc:st=>st.rd===2?['f','TWO DOORS','Double points']:[st.rd,`ROUND ${st.rd+1}`,st.rd?'Double points':''],bm:st=>st.ph==='vote'?['m'+st.rd+'.'+st.no,'FIGHT!',st.rd===2?'Final':'']:st.rd<2?['r'+st.rd,`ROUND ${st.rd+1}`,'']:null,fb:st=>st.f&&(st.ph==='act'||st.qi===st.f0)?['f','FINAL ROUND','One true, one lie']:st.qi>=0?['q'+st.qi,`QUESTION ${st.qi+1}`,'']:null,dr:st=>st.rd!=null?['r'+st.rd,`ROUND ${st.rd+1}`,'']:null,hd:st=>st.fin?['f','FINAL QUESTION','Pick the top 3']:['q'+st.no,`QUESTION ${st.no+1}`,''],cc:st=>['r'+st.rn,`ROUND ${st.rn+1}`,''],hm:st=>st.rn!=null?['r'+st.rn,`ROUND ${st.rn+1}`,'']:null,tp:st=>st.rds>1?['r'+st.rd,`ROUND ${st.rd+1}`,'']:null,dm:st=>['c'+st.cv,`CAVE ${st.cv+1}`,''],mb:st=>st.bd&&st.ph==='bid'?['l'+st.li,`LOT ${st.li+1}`,'']:null,ab:st=>st.xp&&st.ph==='act'?['q'+st.qi,`QUESTION ${st.qi+1}`,'']:null};
+const FXT={tr:st=>st.og&&st.ph==='run'?['r'+st.r,`ROUND ${st.r+1}`,`${st.pl.mins[st.r]} minute${st.pl.mins[st.r]>1?'s':''}`]:null,zd:st=>st.rd>=2?['f','LAST LASH','3 votes each']:[st.rd,`ROUND ${st.rd+1}`,st.rd?'Double points':''],cu:st=>[st.rd,['ROUND 1','ROUND 2','ROUND 3'][st.rd],['Interview','Office life. Double points','Personal statement. Triple points'][st.rd]],tc:st=>st.rd===2?['f','TWO DOORS','Double points']:[st.rd,`ROUND ${st.rd+1}`,st.rd?'Double points':''],bm:st=>st.ph==='vote'?['m'+st.rd+'.'+st.no,'FIGHT!',st.rd===2?'Final':'']:st.rd<2?['r'+st.rd,`ROUND ${st.rd+1}`,'']:null,fb:st=>st.f&&(st.ph==='act'||st.qi===st.f0)?['f','FINAL ROUND','One true, one lie']:st.qi>=0?['q'+st.qi,`QUESTION ${st.qi+1}`,'']:null,dr:st=>st.rd!=null?['r'+st.rd,`ROUND ${st.rd+1}`,'']:null,hd:st=>st.fin?['f','FINAL QUESTION','Pick the top 3']:['q'+st.no,`QUESTION ${st.no+1}`,''],cc:st=>['r'+st.rn,`ROUND ${st.rn+1}`,''],hm:st=>st.rn?['r'+st.rn,`ROUND ${st.rn}`,'']:null,tp:st=>st.rds>1?['r'+st.rd,`ROUND ${st.rd+1}`,'']:null,dm:st=>['c'+st.cv,`CAVE ${st.cv+1}`,''],mb:st=>st.bd&&st.ph==='bid'?['l'+st.li,`LOT ${st.li+1}`,'']:null,ab:st=>st.xp&&st.ph==='act'?['q'+st.qi,`QUESTION ${st.qi+1}`,'']:null};
 /* ---- watch the game and react ---- */
 {let L=null,lob=false,stg='',cu=null,hb=0,bid=null;const amb=(k,h)=>{let e=$('fxAmb');if(!k){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='fxAmb';e.setAttribute('aria-hidden','true');document.body.appendChild(e)}if(e.dataset.k!==k){e.dataset.k=k;e.className=k;e.innerHTML=h||''}return e};
  const plan=(root,g,st)=>{const G=sxGrp(),used=[];let vt=0;if(!G)return;const at=e=>{const m=/--a:\s*(-?\d+)ms/.exec(e.getAttribute('style')||'');return m?+m[1]:null},go=(k,t,n)=>{if(used.some(u=>u[0]===k&&Math.abs(u[1]-t)<70))return;used.push([k,t]);snd(k,Math.max(0,t),n,G)};snd('whoosh',0,0,G);
